@@ -5,11 +5,11 @@
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "dev": "npm run dev --workspace=@tyc/web",
-    "build": "cd apps/web && npx opennextjs-cloudflare build",
+    "build": "cd apps/web && bunx opennextjs-cloudflare build",
     "typecheck": "npm run typecheck --workspace=@tyc/web",
     "lint": "npm run lint --workspace=@tyc/web",
-    "preview": "cd apps/web && npx opennextjs-cloudflare build && npx opennextjs-cloudflare preview",
-    "deploy": "cd apps/web && npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy"
+    "preview": "cd apps/web && bunx opennextjs-cloudflare build && bunx opennextjs-cloudflare preview",
+    "deploy": "cd apps/web && bunx opennextjs-cloudflare build && bunx opennextjs-cloudflare deploy"
   },
   "engines": { "node": ">=20.0.0" }
 }

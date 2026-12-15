@@ -1,0 +1,12 @@
+{
+  "name": "tanzania-yacht-cruising",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build": "npm run build --workspace=@tyc/web",
+    "typecheck": "npm run typecheck --workspace=@tyc/web",
+    "lint": "npm run lint --workspace=@tyc/web"
+  },
+  "engines": { "node": ">=20.0.0" }
+}

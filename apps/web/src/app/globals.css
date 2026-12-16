@@ -89,3 +89,79 @@ footer a{color:var(--cyan);font-weight:700}
  .featured-card{min-width:210px;width:210px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Responsive layout refinement: large desktop, laptop, tablet and mobile */
+@media (min-width: 1440px) {
+  .site-shell { padding: 56px clamp(48px, 5vw, 100px); }
+  .hero { height: min(820px, calc(100svh - 112px)); min-height: 720px; }
+  .hero-copy { left: 5%; top: 27%; width: min(39%, 620px); }
+  .hero-copy h1 { font-size: clamp(86px, 6vw, 112px); }
+  .hero-title-art { left: 40%; right: 3%; }
+  .hero-title-art strong { font-size: clamp(190px, 14vw, 260px); }
+  .hero-bottom { left: 5%; right: 4%; }
+  .content-section, footer { max-width: 1440px; }
+  .experience-card { height: 360px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .site-shell { padding: 18px; }
+  .hero { height: auto; min-height: 900px; max-height: none; }
+  .site-nav { height: 74px; grid-template-columns: 1fr auto auto; gap: 14px; padding: 0 24px; }
+  .mobile-menu-button { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid rgba(255,255,255,.24); border-radius: 10px; background: rgba(255,255,255,.1); }
+  .mobile-menu-button i { width: 16px; height: 2px; background: white; border-radius: 2px; }
+  .nav-links { display: none; position: absolute; top: 82px; right: 20px; width: min(320px, calc(100vw - 56px)); padding: 10px; flex-direction: column; align-items: stretch; gap: 0; background: rgba(9,24,36,.98); border: 1px solid rgba(255,255,255,.18); border-radius: 14px; box-shadow: 0 18px 42px rgba(0,0,0,.4); }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 15px 12px; font-size: 11px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav-links a:last-child { border: 0; }
+  .hero-copy { top: 19%; left: 5%; width: 55%; }
+  .hero-copy h1 { font-size: clamp(68px, 8vw, 94px); }
+  .hero-title-art { top: 35%; left: 25%; right: 2%; align-items: flex-end; }
+  .hero-title-art strong { font-size: clamp(105px, 16vw, 175px); }
+  .hero-bottom { position: absolute; left: 4%; right: 4%; bottom: 24px; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+  .booking-bar { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)) 54px; }
+  .filter-field { min-width: 0; }
+  .featured-strip { justify-content: flex-start; overflow-x: auto; padding-bottom: 5px; }
+  .featured-card { flex: 0 0 235px; }
+  .content-section { padding: 76px 3vw 48px; }
+  .experience-card { height: 270px; }
+}
+@media (min-width: 481px) and (max-width: 760px) {
+  .hero { min-height: 980px; }
+  .hero-copy { top: 16%; }
+  .hero-copy h1 { font-size: clamp(68px, 11vw, 86px); }
+  .hero-title-art { top: 39%; }
+  .hero-title-art strong { font-size: clamp(100px, 19vw, 145px); }
+  .booking-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .experience-card { height: 260px; }
+  .experience-card h3 { font-size: 19px; }
+  .content-section { padding-left: 4vw; padding-right: 4vw; }
+}
+@media (max-width: 480px) {
+  .hero { min-height: 960px; }
+  .site-nav { grid-template-columns: minmax(0,1fr) auto auto; }
+  .brand { min-width: 0; }
+  .brand b { font-size: 10px; }
+  .nav-book { white-space: nowrap; }
+  .hero-copy { top: 16%; }
+  .hero-copy h1 { font-size: clamp(52px, 13.5vw, 64px); }
+  .hero-actions { flex-wrap: wrap; }
+  .hero-actions a { min-height: 40px; padding: 0 14px; font-size: 9px; }
+  .hero-title-art { top: 40%; }
+  .hero-title-art strong { font-size: 17vw; }
+  .booking-bar { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .filter-field { min-height: 60px; }
+  .featured-card { flex-basis: 215px; }
+  .experience-grid { grid-template-columns: minmax(0,1fr); }
+  .experience-card { height: 230px; }
+  .section-intro h2, .destination-section h2, .about-section h2 { font-size: clamp(32px, 9vw, 40px); }
+  .destination-pills { gap: 7px; }
+  .destination-pills span { font-size: 8px; padding: 10px 12px; }
+  footer { align-items: flex-start; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .site-shell { padding: 8px; }
+  .hero { min-height: 720px; height: auto; }
+  .hero-copy { top: 18%; }
+  .hero-bottom { bottom: 14px; }
+}

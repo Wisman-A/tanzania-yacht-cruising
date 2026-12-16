@@ -4,13 +4,27 @@ import { useEffect, useState } from "react";
 import { gsap } from "gsap";
 
 const experiences = [
-  { title: "Private Yacht Charter", label: "PRIVATE TRIPS & CELEBRATIONS", image: "https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&q=85&w=600" },
-  { title: "Zanzibar Sunset", label: "SUNSET CRUISE EXPERIENCE", image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=85&w=600" }
+  { title: "Private Yacht Charters", label: "YOUR BOAT. YOUR EXPERIENCE.", description: "Private time on the water for family, friends, celebrations and special occasions." },
+  { title: "Island Hopping", label: "DISCOVER TANZANIA'S COAST", description: "Explore coastal escapes including Mbudya Island, Bongoyo Island and nearby sandbanks." },
+  { title: "Sunset Cruises", label: "GOLDEN HOUR AT SEA", description: "Enjoy the coastline from the water as the day draws to a close." },
+  { title: "Live-Aboard Trips", label: "MORE TIME ON THE OCEAN", description: "An extended experience at sea, available on selected catamaran charters." }
 ];
+
+const fleet = [
+  { name: "Missbeviour Catamaran", type: "CATAMARAN", capacity: "Up to 20 guests", details: "Half-day, full-day and live-aboard charter options." },
+  { name: "Fasta Fasta", type: "CATAMARAN", capacity: "Up to 20 guests", details: "Listed operating window: 11:00 AM – 6:00 PM." },
+  { name: "Buttfly Catamaran", type: "CATAMARAN", capacity: "Up to 25 guests", details: "Private group charter." },
+  { name: "Albion Catamaran", type: "CATAMARAN", capacity: "Up to 25 guests", details: "Private group charter." },
+  { name: "Wave Ride", type: "SPEEDBOAT", capacity: "Up to 10 guests", details: "TZS 1,000,000 / USD 500 without food; TZS 1,400,000 / USD 570 with food." },
+  { name: "Luxury Speed Boat", type: "SPEEDBOAT", capacity: "Up to 10 guests", details: "Listed operating window: 10:00 AM – 6:00 PM." },
+  { name: "Koba 2 – Private Boat", type: "PRIVATE BOAT", capacity: "Up to 5 guests", details: "Listed operating window: 10:00 AM – 6:00 PM." }
+];
+
+const destinations = ["Mbudya Island", "Bongoyo Island", "Sandbanks", "Tanzania Coastal Routes"];
 
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [destination, setDestination] = useState("Zanzibar / Dar es Salaam");
+  const [destination, setDestination] = useState("Dar es Salaam Coast");
   const [guests, setGuests] = useState("2 Guests");
   const [yachtType, setYachtType] = useState("Any Yacht");
   const [date, setDate] = useState("");
@@ -46,7 +60,7 @@ export default function HomePage() {
           <button className="mobile-menu-button" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><i /><i /><i /></button>
           <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
             <a href="#destinations" onClick={closeMenu}>DESTINATIONS</a>
-            <a href="#fleet" onClick={closeMenu}>FLEET</a>
+            <a href="#fleet" onClick={closeMenu}>OUR FLEET</a>
             <a href="#experiences" onClick={closeMenu}>EXPERIENCES</a>
             <a href="#about" onClick={closeMenu}>ABOUT</a>
             <a href="#contact" onClick={closeMenu}>CONTACT</a>
@@ -59,33 +73,48 @@ export default function HomePage() {
 
         <div className="hero-main">
           <div className="hero-copy" id="hero-left">
-            <div className="eyebrow"><span>EXPLORE ZANZIBAR &amp; DAR ES SALAAM</span></div>
+            <div className="eyebrow"><span>PRIVATE BOAT &amp; YACHT CHARTERS IN TANZANIA</span></div>
             <h2>FIND YOUR<br />ESCAPE,<br />LIVE IT TODAY.</h2>
-            <div className="hero-actions"><a className="btn-coral" href="#fleet">EXPLORE FLEET</a><a className="btn-glass" href="#experiences"><span aria-hidden="true">▶</span> WATCH TOUR</a></div>
+            <div className="hero-actions"><a className="btn-coral" href="#fleet">EXPLORE OUR FLEET</a><a className="btn-glass" href="#experiences">DISCOVER EXPERIENCES</a></div>
           </div>
           <div className="yacht-stage" id="yacht-wrapper">
-            <img src="https://images.boats.com/resize/1/69/34/2025-custom-omaya-50-power-catamaran-power-9526934-20250814133012886-1.jpg?t=1767809811000" alt="White luxury catamaran yacht cruising at sunset" />
+            <img src="https://images.boats.com/resize/1/69/34/2025-custom-omaya-50-power-catamaran-power-9526934-20250814133012886-1.jpg?t=1767809811000" alt="Luxury catamaran yacht at sea" />
           </div>
         </div>
 
         <div className="bottom-area" id="bottom-bar">
           <div className="booking-panel" id="booking">
-            <label className="filter-field"><small>DESTINATION</small><select value={destination} onChange={e => setDestination(e.target.value)}><option>Zanzibar / Dar es Salaam</option><option>Mbudya Island</option><option>Zanzibar</option><option>Dar es Salaam</option></select></label>
-            <label className="filter-field"><small>GUESTS</small><select value={guests} onChange={e => setGuests(e.target.value)}><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option></select></label>
-            <label className="filter-field"><small>YACHT TYPE</small><select value={yachtType} onChange={e => setYachtType(e.target.value)}><option>Any Yacht</option><option>Catamaran</option><option>Motor Yacht</option><option>Sailing Yacht</option></select></label>
+            <label className="filter-field"><small>DESTINATION</small><select value={destination} onChange={e => setDestination(e.target.value)}><option>Dar es Salaam Coast</option><option>Mbudya Island</option><option>Bongoyo Island</option><option>Sandbanks</option><option>Coastal Routes</option></select></label>
+            <label className="filter-field"><small>GUESTS</small><select value={guests} onChange={e => setGuests(e.target.value)}><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6–10 Guests</option><option>11–20 Guests</option><option>21–25 Guests</option></select></label>
+            <label className="filter-field"><small>BOAT TYPE</small><select value={yachtType} onChange={e => setYachtType(e.target.value)}><option>Any Yacht</option><option>Catamaran</option><option>Speedboat</option><option>Private Boat</option></select></label>
             <label className="filter-field"><small>DATE</small><input aria-label="Choose date" type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
             <button className="search-button" type="button" aria-label="Explore fleet" onClick={explore}>⌕</button>
           </div>
           <div className="featured-strip" aria-label="Featured experiences">
-            {experiences.map(item => <a className="featured-card" href="#experiences" key={item.title}><img src={item.image} alt="" /><span><small>{item.label}</small><b>{item.title}</b><strong>ENQUIRE NOW ↗</strong></span></a>)}
+            {experiences.slice(0, 2).map(item => <a className="featured-card" href="#experiences" key={item.title}><span><small>{item.label}</small><b>{item.title}</b><strong>EXPLORE ↗</strong></span></a>)}
           </div>
         </div>
       </section>
 
-      <section className="content-section" id="fleet"><div className="section-heading"><span>YOUR TIME ON THE WATER</span><h2>Explore the <em>fleet.</em></h2><p>Find the right setting for a private escape, a celebration or a day out on the ocean.</p></div><div className="experience-grid" id="experiences">{experiences.map(item => <article className="experience-card" key={item.title}><img src={item.image} alt={item.title} /><div><small>{item.label}</small><h3>{item.title}</h3><a href="#booking">MAKE AN ENQUIRY ↗</a></div></article>)}</div></section>
-      <section className="destination-section" id="destinations"><span>DISCOVER THE COAST</span><h2>Made for the <em>ocean.</em></h2><p>Explore island escapes, private yacht parties and special moments along Tanzania's coastline.</p><div className="destination-pills"><span>ZANZIBAR</span><span>MBUDYA ISLAND</span><span>DAR ES SALAAM</span></div></section>
-      <section className="about-section" id="about"><span>THE TANZANIA EXPERIENCE</span><h2>Make the ocean <em>your escape.</em></h2><p>From relaxed coastal trips to unforgettable celebrations at sea, start planning your time on the water.</p><a href="#booking" className="btn-coral">PLAN YOUR CRUISE ↗</a></section>
-      <footer id="contact"><b>TANZANIA YACHT CRUISING</b><a href="#booking">CONTACT &amp; ENQUIRIES ↗</a></footer>
+      <section className="content-section" id="fleet">
+        <div className="section-heading"><span>CHOOSE YOUR VESSEL</span><h2>Explore our <em>fleet.</em></h2><p>From intimate speedboat outings to spacious catamaran charters, find a boat that suits your group and your day on the ocean.</p></div>
+        <div className="fleet-grid">
+          {fleet.map((boat) => <article className="fleet-card" key={boat.name}><div className="fleet-card-top"><span>{boat.type}</span><span>{boat.capacity}</span></div><h3>{boat.name}</h3><p>{boat.details}</p><a href="#booking">ENQUIRE ABOUT THIS BOAT ↗</a></article>)}
+        </div>
+        <p className="fleet-note">Availability, final pricing, inclusions and departure details are confirmed when you enquire.</p>
+      </section>
+
+      <section className="content-section experiences-section" id="experiences">
+        <div className="section-heading"><span>MAKE THE DAY YOURS</span><h2>Time well spent <em>at sea.</em></h2><p>Choose the kind of coastal escape you want to experience.</p></div>
+        <div className="experience-grid">
+          {experiences.map(item => <article className="experience-card experience-text-card" key={item.title}><div><small>{item.label}</small><h3>{item.title}</h3><p>{item.description}</p><a href="#booking">MAKE AN ENQUIRY ↗</a></div></article>)}
+        </div>
+      </section>
+
+      <section className="destination-section" id="destinations"><span>DISCOVER THE COAST</span><h2>Explore Tanzania's <em>blue waters.</em></h2><p>Plan a day around island escapes, sandbanks and the beautiful coastline of Dar es Salaam.</p><div className="destination-pills">{destinations.map(place => <span key={place}>{place.toUpperCase()}</span>)}</div></section>
+
+      <section className="about-section" id="about"><span>THE TANZANIA YACHT CRUISING EXPERIENCE</span><h2>Your escape <em>starts here.</em></h2><p>Tanzania Yacht Cruising brings together private boat and yacht charter options for coastal exploration, celebrations and memorable days on the water.</p><a href="#booking" className="btn-coral">PLAN YOUR CRUISE ↗</a></section>
+      <footer id="contact"><div><b>TANZANIA YACHT CRUISING</b><p>Private yacht and boat charter enquiries in Tanzania.</p></div><a href="#booking">CONTACT &amp; ENQUIRIES ↗</a></footer>
     </main>
   );
 }

@@ -28,15 +28,6 @@ export default function HomePage() {
   const [guests, setGuests] = useState("2 Guests");
   const [yachtType, setYachtType] = useState("Any Yacht");
   const [date, setDate] = useState("");
-  const [mobileView, setMobileView] = useState("splash");
-  const [mobileBooking, setMobileBooking] = useState({ name: "", phone: "", service: "Dar Coast Island Trip", date: "", guests: "4" });
-  const [mobileTicket, setMobileTicket] = useState({ ...mobileBooking, code: "" });
-
-  useEffect(() => {
-    if (!window.matchMedia("(max-width: 700px)").matches) return;
-    const timer = window.setTimeout(() => setMobileView("hero"), 1850);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -57,45 +48,7 @@ export default function HomePage() {
   const explore = () => document.getElementById("fleet")?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <>
-    <main className="mobile-flow">
-      <section className={mobileView === "splash" ? "mobile-screen active" : "mobile-screen"}>
-        <div className="mobile-logo-ring"><span>⛵</span><b>TANZANIA</b><small>YACHT CRUISING</small></div>
-        <div className="mobile-loader"><i /></div>
-        <p>Inapakia safari yako ya bahari...</p>
-      </section>
-      <section className={mobileView === "hero" ? "mobile-screen mobile-hero active" : "mobile-screen mobile-hero"}>
-        <div className="mobile-hero-top"><span className="mobile-tz-mark">TZ</span><button type="button" aria-label="Open menu" onClick={() => setMobileView("booking")}>☰</button></div>
-        <div className="mobile-horizon-title"><b>TANZANIA</b><small>YACHT CRUISING</small></div>
-        <img className="mobile-yacht-image" src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&q=85&w=900" alt="Catamaran on the ocean" />
-        <div className="mobile-hero-actions"><p>Find your escape, live it today.</p><div><button type="button" onClick={() => setMobileView("booking")}>WEKA BOOKING</button><button type="button" className="mobile-outline" onClick={() => { setMobileView("booking"); }}>ANGALIA HUDUMA</button></div></div>
-      </section>
-      <section className={mobileView === "booking" ? "mobile-screen mobile-booking active" : "mobile-screen mobile-booking"}>
-        <div className="mobile-screen-heading"><button type="button" onClick={() => setMobileView("hero")}>←</button><b>Jisajili &amp; Weka Booking</b><span /></div>
-        <form onSubmit={(e) => { e.preventDefault(); setMobileTicket({ ...mobileBooking, code: "TZ-" + Math.floor(1000 + Math.random() * 9000) }); setMobileView("ticket"); }}>
-          <label>JINA KAMILI<input required value={mobileBooking.name} onChange={e => setMobileBooking({...mobileBooking,name:e.target.value})} placeholder="Mfano: Amina Salum" /></label>
-          <label>NAMBA YA SIMU<input required type="tel" value={mobileBooking.phone} onChange={e => setMobileBooking({...mobileBooking,phone:e.target.value})} placeholder="+255 712 000 000" /></label>
-          <label>CHAGUA HUDUMA<select value={mobileBooking.service} onChange={e => setMobileBooking({...mobileBooking,service:e.target.value})}><option>Dar Coast Island Trip</option><option>Private Catamaran Charter</option><option>Sunset Cruise</option><option>Sandbank Experience</option></select></label>
-          <div className="mobile-form-row"><label>TAREHE<input required type="date" value={mobileBooking.date} onChange={e => setMobileBooking({...mobileBooking,date:e.target.value})} /></label><label>WAGENI<input required type="number" min="1" max="25" value={mobileBooking.guests} onChange={e => setMobileBooking({...mobileBooking,guests:e.target.value})} /></label></div>
-          <button className="mobile-submit" type="submit">ENDELEA &amp; PATA MUHTASARI</button>
-          <p className="mobile-booking-note">Huu ni muhtasari wa ombi. Upatikanaji na uthibitisho wa safari utathibitishwa na timu yetu.</p>
-        </form>
-      </section>
-      <section className={mobileView === "ticket" ? "mobile-screen mobile-ticket active" : "mobile-screen mobile-ticket"}>
-        <div className="mobile-ticket-title"><b>MUHTASARI WA BOOKING</b><span>✓</span></div>
-        <div className="mobile-ticket-card">
-          <div className="mobile-ticket-brand"><b>TANZANIA YACHT CRUISING</b><strong>#{mobileTicket.code || "TZ-0000"}</strong></div>
-          <div><small>JINA</small><b>{mobileTicket.name}</b></div>
-          <div><small>SIMU</small><b>{mobileTicket.phone}</b></div>
-          <div><small>HUDUMA</small><b>{mobileTicket.service}</b></div>
-          <div><small>TAREHE</small><b>{mobileTicket.date}</b></div>
-          <div><small>WAGENI</small><b>{mobileTicket.guests} PAX</b></div>
-          <p>Huu ni muhtasari wa ombi lako, si tiketi ya safari iliyolipiwa au kuthibitishwa.</p>
-        </div>
-        <button className="mobile-submit" type="button" onClick={() => setMobileView("hero")}>RUDI NYUMBANI</button>
-      </section>
-    </main>
-    <main className="site-shell desktop-site">
+    <main className="site-shell">
       <section className="hero-section" id="home">
         <div className="hero-background" aria-hidden="true" />
         <div className="hero-shade" aria-hidden="true" />
@@ -163,6 +116,5 @@ export default function HomePage() {
       <section className="about-section" id="about"><span>THE TANZANIA YACHT CRUISING EXPERIENCE</span><h2>Your escape <em>starts here.</em></h2><p>Tanzania Yacht Cruising brings together private boat and yacht charter options for coastal exploration, celebrations and memorable days on the water.</p><a href="#booking" className="btn-coral">PLAN YOUR CRUISE ↗</a></section>
       <footer id="contact"><div><b>TANZANIA YACHT CRUISING</b><p>Private yacht and boat charter enquiries in Tanzania.</p></div><a href="#booking">CONTACT &amp; ENQUIRIES ↗</a></footer>
     </main>
-    </>
   );
 }

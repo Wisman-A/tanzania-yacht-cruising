@@ -121,3 +121,71 @@ footer{padding:28px clamp(16px,3vw,42px);display:flex;justify-content:space-betw
  .yacht-stage img{width:100%;max-height:none}
 }
 @media(prefers-reduced-motion:reduce){.yacht-stage{animation:none}}
+
+/* Desktop composition: fixed visual zones, fluid widths, no squeezing */
+.hero-section{
+  min-height:clamp(820px,100svh,1040px);
+  height:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+}
+.site-nav{flex:0 0 auto;min-height:76px}
+.hero-main{
+  flex:1 1 auto;
+  width:min(92%,1480px);
+  min-height:clamp(540px,66svh,700px);
+  margin:0 auto;
+  padding:clamp(175px,21vh,230px) 0 clamp(150px,18vh,190px);
+  display:grid;
+  grid-template-columns:minmax(320px,.82fr) minmax(0,1.18fr);
+  align-items:center;
+  column-gap:clamp(28px,4vw,64px);
+}
+.hero-copy{grid-column:1;grid-row:1;z-index:31;width:100%;max-width:520px;justify-self:start}
+.hero-copy h2{font-size:clamp(42px,4.15vw,68px);line-height:.99;max-width:9ch;overflow-wrap:normal}
+.hero-actions{gap:12px}
+.yacht-stage{
+  grid-column:2;grid-row:1;
+  width:100%;min-width:0;max-width:800px;min-height:0;
+  margin:0;justify-self:end;align-self:center;
+  overflow:visible;z-index:22;
+}
+.yacht-stage img{
+  display:block;width:100%;max-width:100%;height:auto;max-height:clamp(300px,39vw,510px);
+  object-fit:contain;object-position:center;transform:none;
+}
+.bottom-area{
+  flex:0 0 auto;width:min(92%,1480px);
+  margin:0 auto clamp(18px,2.2vh,28px);
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.95fr);
+  gap:clamp(12px,1.5vw,22px);align-items:stretch;
+}
+.booking-panel{grid-template-columns:repeat(4,minmax(0,1fr)) 46px}
+.featured-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+.featured-card{min-width:0;flex:initial}
+.brand{gap:12px}
+.brand-logo{width:58px;height:58px;flex:0 0 58px;object-fit:contain;background:#fff;border:2px solid rgba(255,255,255,.8);border-radius:50%;padding:0}
+.brand-copy b{font-size:14px;letter-spacing:.1em}
+.brand-copy small{font-size:9px;letter-spacing:.2em}
+@media(max-width:1200px) and (min-width:681px){
+ .hero-section{min-height:900px}
+ .hero-main{width:92%;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);column-gap:20px;padding-top:195px;padding-bottom:150px}
+ .hero-copy h2{font-size:clamp(40px,4.6vw,56px)}
+ .bottom-area{grid-template-columns:minmax(0,1fr)}
+ .featured-strip{display:flex;overflow-x:auto}
+ .featured-card{flex:1 0 230px}
+}
+@media(max-width:680px){
+ .hero-section{height:auto;min-height:0}
+ .hero-main{flex:initial;min-height:0;width:90%;padding:clamp(185px,52vw,245px) 0 12px;margin:0 auto;display:flex;flex-direction:column;gap:0}
+ .hero-copy{width:100%;max-width:none;grid-column:auto;grid-row:auto}
+ .hero-copy h2{font-size:clamp(2.7rem,11.5vw,4.2rem);max-width:9ch}
+ .yacht-stage{width:112%;max-width:none;min-height:0;margin:-4px 0 0 -6%;grid-column:auto;grid-row:auto}
+ .yacht-stage img{width:100%;max-height:none}
+ .bottom-area{width:90%;margin:10px auto 0;display:flex;flex-direction:column}
+ .featured-strip{display:flex;overflow-x:auto}
+ .featured-card{flex:0 0 min(78vw,255px)}
+ .brand-logo{width:40px;height:40px;flex-basis:40px}
+ .brand-copy b{font-size:10px}.brand-copy small{font-size:7px}
+}

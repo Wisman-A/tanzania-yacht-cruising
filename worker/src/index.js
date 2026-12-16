@@ -269,6 +269,7 @@ async function fsRunQuery(env, collection, filters, limit = 50) {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PHONE_RE = /^\+?[0-9\s\-()]{7,20}$/;
+const CRUISE_TYPES = ["sunset", "private", "events", "custom"];
 
 function validateBooking(body) {
   const errors = [];
@@ -276,6 +277,7 @@ function validateBooking(body) {
   const email = String(body.email ?? "").trim().toLowerCase();
   const phone = String(body.phone ?? "").trim();
   const yachtId = String(body.yachtId ?? "").trim();
+  const cruiseType = String(body.cruiseType ?? "sunset").trim();
   const date = String(body.date ?? "").trim();
   const guests = Number(body.guests);
   const notes = String(body.notes ?? "").trim().slice(0, 1000);
@@ -284,6 +286,7 @@ function validateBooking(body) {
   if (!EMAIL_RE.test(email)) errors.push("invalid email");
   if (phone && !PHONE_RE.test(phone)) errors.push("invalid phone");
   if (!yachtId || yachtId.length > 100) errors.push("yachtId is required");
+  if (!CRUISE_TYPES.includes(cruiseType)) errors.push(`cruiseType must be one of ${CRUISE_TYPES.join(", ")}`);
   if (!DATE_RE.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
     errors.push("date must be YYYY-MM-DD");
   } else {
@@ -293,7 +296,7 @@ function validateBooking(body) {
   if (!Number.isInteger(guests) || guests < 1 || guests > 50) {
     errors.push("guests must be an integer between 1 and 50");
   }
-  return { errors, clean: { name, email, phone, yachtId, date, guests, notes } };
+  return { errors, clean: { name, email, phone, yachtId, cruiseType, date, guests, notes } };
 }
 
 function makeRef() {

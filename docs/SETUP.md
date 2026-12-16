@@ -141,6 +141,23 @@ Baada ya kuweka secrets zote:
 
 ---
 
+## SEHEMU C2 — Kuoanisha UI na API (baada ya Worker ku-deploy)
+
+1. Fungua `public/js/config.js`, weka URL ya Worker:
+   ```js
+   window.TYC_API_BASE = "https://tanzania-yacht-api.<subdomain-yako>.workers.dev";
+   ```
+   (Acha `""` kama unataka fomu itumie WhatsApp pekee.)
+2. Fungua `public/js/app.js`, badilisha `WHATSAPP="255XXXXXXXXX"` na namba halisi ya biashara
+   (mtindo wa kimataifa, tarakimu tu — mf. `255712345678`).
+3. Kumbuka: fomu ya booking ya kamili ina sehemu ya **barua pepe** (si lazima kujaza).
+   - Barua pepe imejazwa + `TYC_API_BASE` imewekwa → booking inatumwa kwa Worker, inahifadhiwa
+     Firestore (`bookings`), na mtumiaji anapata **kumbukumbu (TYC-XXXXXX)** + link ya WhatsApp.
+   - Bila barua pepe / bila API / nje ya mtandao → booking inafunguka WhatsApp kama kawaida.
+4. `yachtId` ya sasa inayotumwa na UI ni `main-catamaran`. Kama unataka boti nyingi,
+   ongeza nyaraka kwenye collection ya `fleet` (ID kama `main-catamaran`, `zanzibar-sunset`) na
+   sasisha UI ipitishe `yachtId` sahihi.
+
 ## SEHEMU D — Local development (hiari)
 
 ```bash
@@ -165,7 +182,7 @@ npx wrangler dev
 | GET | `/health` | Health check |
 | GET | `/api/fleet` | Orodha ya boti kutoka Firestore `fleet` |
 | GET | `/api/availability?yachtId=&date=YYYY-MM-DD` | Kama boti ipo huru siku hiyo |
-| POST | `/api/bookings` | Kuwasilisha booking (`name,email,phone,yachtId,date,guests,notes`) → `201 {ok, booking:{id,status}}` |
+| POST | `/api/bookings` | Kuwasilisha booking (`name,email,phone,yachtId,cruiseType,date,guests,notes`; `cruiseType`: `sunset`/`private`/`events`/`custom`) → `201 {ok, booking:{id,status}}` |
 | GET | `/api/bookings/lookup?id=TYC-XXXXXX&email=` | Kuangalia booking kwa reference + email |
 
 **Mfano wa POST:**

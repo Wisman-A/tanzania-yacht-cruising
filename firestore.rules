@@ -1,9 +1,9 @@
 rules_version = '2';
 
 // Firestore Security Rules — Tanzania Yacht Cruising
-// Kanuni za msingi: watu wote wanaweza kusoma fleet/routes/packages (public catalog),
-// lakini booking zinaandikwa tu kupitia Cloudflare Worker API (service account) au admin.
-// Client (browser) HAIRUHUSIWI kuandika booking moja kwa moja.
+// Public catalog (fleet, routes, packages, experiences, settings) is world-readable,
+// writable by admins only. Bookings are written exclusively by the Cloudflare Worker
+// (Firebase Admin SDK bypasses these rules); direct client writes are denied.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -16,22 +16,35 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.admin == true;
     }
 
-    // Public catalog: fleet, routes, packages, experiences — only admins can write
-    match /{collection}/{docId} where collection in [
-      'fleet', 'routes', 'packages', 'experiences', 'settings'
-    ] {
+    // ---- Public catalog ----
+    match /fleet/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /routes/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /packages/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /experiences/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{docId} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
-    // Bookings: customers can create via API only (Worker uses Admin SDK, bypasses rules).
-    // Direct client access denied; admins may read/update/delete from console or admin app.
+    // ---- Bookings: API (Worker) writes only; admins can read/manage ----
     match /bookings/{bookingId} {
       allow read: if isAdmin();
       allow create, update, delete: if false;
     }
 
-    // Reviews / testimonials: anyone can read approved reviews; signed-in users may submit pending ones
+    // ---- Reviews: anyone reads approved; signed-in users submit pending only ----
     match /reviews/{reviewId} {
       allow read: if resource.data.status == 'approved' || isAdmin();
       allow create: if isSignedIn()
@@ -40,14 +53,13 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // Users: each user can read/update own profile; admins can read all
+    // ---- Users: own profile; admins read all ----
     match /users/{uid} {
       allow read, write: if isSignedIn() && request.auth.uid == uid;
-      allow read: if isAdmin();
-      allow write: if isAdmin();
+      allow read, write: if isAdmin();
     }
 
-    // Deny everything else by default (fail closed)
+    // ---- Default deny ----
     match /{document=**} {
       allow read, write: if false;
     }

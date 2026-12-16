@@ -67,3 +67,30 @@
 
 /* Prevent the intro overlay from remaining visible when the OS requests reduced motion. */
 @media(prefers-reduced-motion:reduce){.loader{display:none!important;visibility:hidden!important;opacity:0!important}}
+
+/* Desktop polish: tighter composition and clearer section rhythm */
+@media(min-width:761px){
+  .hero{height:min(760px,92vh);min-height:600px}
+  .hero-content{padding-top:105px;padding-bottom:42px}
+  .hero-copy h1{font-size:clamp(68px,8vw,112px)}
+  .hero-stats{margin-top:24px}
+  .hero-buttons{margin-top:26px}
+  .scroll-indicator{bottom:66px}
+  .escape-section,.featured-section,.services-section{padding-top:68px;padding-bottom:68px}
+  .escape-container{gap:52px}
+  .escape-image{height:340px}
+  .section-header{margin-bottom:27px}
+  .yachts-grid{gap:18px}
+  .yacht-card-image{height:190px}
+  .interior-section{height:54vh;min-height:390px;max-height:560px}
+  .services-grid{gap:16px}
+  .service-card{padding:24px 22px}
+  .service-icon{margin-bottom:16px}
+  .cta-section{padding-top:68px;padding-bottom:68px}
+  .enquiry-section{padding-top:64px;padding-bottom:64px}
+  .footer{padding-top:40px}
+}
+@media(min-width:1400px){
+  .hero-copy h1{font-size:118px}
+  .escape-section,.featured-section,.services-section{padding-top:76px;padding-bottom:76px}
+}

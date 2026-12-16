@@ -14,3 +14,53 @@
 @media(max-width:760px){.nav{padding:14px 20px}.nav-toggle{display:flex;flex-direction:column;gap:5px;padding:8px}.nav-toggle span{width:23px;height:2px;background:#fff}.nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#0a1628f5;padding:28px 25px;flex-direction:column;align-items:flex-start;gap:25px;border-bottom:1px solid var(--border)}.nav-links.open{display:flex}.nav-links a{font-size:16px}.nav-links .nav-cta{font-size:11px}.hero{min-height:680px}.hero-content{padding:90px 20px 70px}.hero-copy h1{font-size:clamp(58px,15vw,100px)}.hero-stats{gap:24px;margin-top:28px}.hero-stats b{font-size:14px}.hero-stats small{font-size:8px}.hero-buttons{flex-direction:column;gap:12px;margin-top:28px}.btn-primary,.btn-secondary{justify-content:center;width:min(270px,100%)}.hero-slider-dots{left:17px}.scroll-indicator{bottom:80px}.hero-bottom{padding:16px 18px;font-size:7px;letter-spacing:.7px}.hero-bottom span:last-child{display:none}.escape-section,.featured-section,.services-section{padding:78px 22px}.escape-container{grid-template-columns:1fr;gap:30px}.escape-image{height:300px;grid-row:1}.escape-header h2{font-size:43px}.escape-options{gap:18px;margin-top:28px}.section-header{align-items:flex-start;gap:15px}.section-header h2{font-size:29px}.yachts-grid{grid-template-columns:1fr;max-width:480px}.yacht-card-image{height:230px}.interior-section{height:570px}.interior-content h2{font-size:39px}.services-grid{grid-template-columns:1fr}.service-card{padding:28px 24px}.cta-section{padding:85px 22px}.cta-content h2{font-size:47px}.cta-buttons{flex-direction:column}.enquiry-section{padding:78px 22px;grid-template-columns:1fr;gap:35px}.enquiry-intro h2{font-size:58px}.form-grid{grid-template-columns:1fr}.full-field{grid-column:auto}.enquiry-form{padding:23px 17px}.footer{padding:45px 22px 22px}.footer-top{grid-template-columns:1fr 1fr;gap:30px}.footer-brand{grid-column:1/-1}.footer-bottom{gap:15px;align-items:flex-start;flex-direction:column}.footer-bottom p{line-height:1.6}}
 @media(max-width:390px){.nav-logo{font-size:13px}.logo-mark{width:30px;height:30px}.hero-copy h1{font-size:55px}.hero-stats{gap:15px}.hero-stats b{font-size:12px}.escape-options{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Layout refinement: calmer scale, tighter spacing and consistent content width */
+.ocean-site{font-size:14px}
+.nav{padding-left:max(28px,calc((100% - 1160px)/2));padding-right:max(28px,calc((100% - 1160px)/2))}
+.nav.scrolled{padding-left:max(28px,calc((100% - 1160px)/2));padding-right:max(28px,calc((100% - 1160px)/2))}
+.hero{min-height:620px;height:min(100svh,850px)}
+.hero-content{max-width:1160px}
+.hero-copy h1{font-size:clamp(58px,9vw,118px)}
+.hero-tagline{font-size:14px}
+.hero-stats{gap:42px;margin-top:28px}
+.hero-buttons{margin-top:30px}
+.escape-section,.featured-section,.services-section{padding-top:88px;padding-bottom:88px}
+.escape-container,.section-header,.yachts-grid,.services-container,.footer-container{max-width:1160px}
+.escape-container{gap:44px}
+.escape-header h2{font-size:clamp(34px,4vw,52px)}
+.escape-image{height:390px}
+.section-header{margin-bottom:34px}
+.section-header h2{font-size:clamp(28px,3vw,39px)}
+.yachts-grid{gap:20px}
+.yacht-card-image{height:210px}
+.yacht-card-body{padding:19px}
+.services-grid{gap:18px}
+.service-card{padding:28px 25px}
+.interior-section{height:62vh;min-height:430px}
+.interior-content h2{font-size:clamp(30px,4.5vw,50px)}
+.cta-section{padding-top:90px;padding-bottom:90px}
+.cta-content h2{font-size:clamp(38px,5.5vw,60px)}
+.enquiry-section{padding-top:80px;padding-bottom:80px;max-width:none}
+.enquiry-intro h2{font-size:clamp(46px,5.5vw,66px)}
+.footer{padding-top:48px}
+@media(max-width:760px){
+ .nav,.nav.scrolled{padding-left:18px;padding-right:18px}
+ .hero{height: min(820px,100svh);min-height:650px}
+ .hero-copy h1{font-size:clamp(54px,13vw,86px)}
+ .hero-content{padding-left:18px;padding-right:18px}
+ .escape-section,.featured-section,.services-section{padding:64px 20px}
+ .escape-header h2{font-size:38px}
+ .escape-image{height:270px}
+ .section-header{margin-bottom:26px}
+ .section-header h2{font-size:26px}
+ .yacht-card-image{height:205px}
+ .interior-section{height:470px;min-height:0}
+ .interior-content h2{font-size:34px}
+ .cta-section{padding:70px 20px}
+ .cta-content h2{font-size:42px}
+ .enquiry-section{padding:64px 20px}
+ .enquiry-intro h2{font-size:52px}
+ .footer{padding:40px 20px 20px}
+}

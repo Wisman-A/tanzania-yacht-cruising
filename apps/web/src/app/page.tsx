@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import gsap from "gsap";
 
 const yachts = [
@@ -50,14 +50,21 @@ export default function HomePage() {
   return (
     <main className="tyc-page">
       <nav className="top-nav" id="nav-bar">
-        <a className="brand" href="#" aria-label="Tanzania Yacht Cruising home">
+        <a className="brand" href="#" aria-label="Tanzania Yacht Cruising home" onClick={() => setMenuOpen(false)}>
           <span className="brand-mark" aria-hidden="true">⌁</span>
           <span className="brand-copy"><strong>TANZANIA</strong><small>YACHT CRUISING</small></span>
         </a>
-        <div className="nav-links">
-          <a href="#destinations">DESTINATIONS</a><a href="#fleet" className="active">FLEET</a><a href="#experiences">EXPERIENCES</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+        <div className={`nav-links ${menuOpen ? "mobile-open" : ""}`}>
+          <a href="#destinations" onClick={() => setMenuOpen(false)}>DESTINATIONS</a>
+          <a href="#fleet" className="active" onClick={() => setMenuOpen(false)}>FLEET</a>
+          <a href="#experiences" onClick={() => setMenuOpen(false)}>EXPERIENCES</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>CONTACT</a>
         </div>
-        <a className="nav-cta" href="#book">BOOK A CRUISE <span>↗</span></a>
+        <a className="nav-cta" href="#book" onClick={() => setMenuOpen(false)}>BOOK A CRUISE <span>↗</span></a>
+        <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)}>
+          <span></span><span></span><span></span>
+        </button>
       </nav>
 
       <section className="hero-section">
@@ -92,7 +99,7 @@ export default function HomePage() {
       </section>
 
       <section className="destinations-section" id="destinations"><span className="section-kicker">DISCOVER THE COAST</span><h2>Made for the <em>ocean.</em></h2><p>From island escapes to celebrations at sea, discover experiences around Tanzania's beautiful coastline.</p><div className="destination-tags"><span>ZANZIBAR</span><span>MBUDYA ISLAND</span><span>DAR ES SALAAM</span></div></section>
-      <footer id="contact"><span>TANZANIA YACHT CRUISING</span><a href="mailto:info@tanzaniayachtcruising.com">CONTACT THE TEAM ↗</a></footer>
+      <footer id="contact"><span>TANZANIA YACHT CRUISING</span><a href="#book">MAKE AN ENQUIRY ↗</a></footer>
     </main>
   );
 }

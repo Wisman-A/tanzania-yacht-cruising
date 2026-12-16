@@ -100,7 +100,7 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setSlide(v => (v + 1) % slides.length), 6000);
+    const timer = window.setInterval(() => setSlide(v => (v + 1) % slides.length), 9000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -142,7 +142,7 @@ export default function HomePage() {
     </nav>
 
     <section className="hero" id="home">
-      <div className="hero-bg"><img key={current.image} id="heroBg" className="parallax-img" src={current.image} alt="Yacht on the Indian Ocean"/></div><div className="hero-overlay"/>
+      <div className="hero-bg"><img key={current.image} id="heroBg" className="parallax-img hero-background-image" src={current.image} alt="Yacht on the Indian Ocean"/></div><div className="hero-overlay"/>
       <div className="hero-slider-dots">{slides.map((s,i)=><button key={s.name} aria-label={`Show slide ${i+1}`} className={slide===i?"slider-dot active":"slider-dot"} onClick={()=>setSlide(i)}/>)}</div>
       <div className="hero-content"><div className="hero-copy" key={current.name}>
         <p className="hero-kicker">TANZANIA · THE INDIAN OCEAN</p><h1>{current.name}</h1><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p>

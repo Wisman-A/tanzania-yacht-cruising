@@ -13,7 +13,8 @@
   "dependencies": {
     "next": "^15.5.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "gsap": "^3.14.2"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.8.0",

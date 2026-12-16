@@ -1,0 +1,81 @@
+name: Deploy Firebase (Hosting + Rules)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/**"
+      - "firebase.json"
+      - ".firebaserc"
+      - "firestore.rules"
+      - "firestore.indexes.json"
+      - "storage.rules"
+      - ".github/workflows/firebase-hosting.yml"
+  pull_request:
+    paths:
+      - "public/**"
+      - "firebase.json"
+      - "firestore.rules"
+      - "storage.rules"
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check required secret
+        run: |
+          if [ -z "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" ]; then
+            echo "::error::Missing FIREBASE_SERVICE_ACCOUNT. Ongeza kwenye GitHub → Settings → Secrets and variables → Actions (ona docs/SETUP.md)."
+            exit 1
+          fi
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Generate Firebase web config (from repo variable FIREBASE_WEB_CONFIG)
+        if: ${{ vars.FIREBASE_WEB_CONFIG != '' }}
+        env:
+          FIREBASE_WEB_CONFIG: ${{ vars.FIREBASE_WEB_CONFIG }}
+        run: |
+          printf 'window.FIREBASE_CONFIG = %s;\n' "$FIREBASE_WEB_CONFIG" > public/js/firebase-config.js
+          echo "public/js/firebase-config.js generated from FIREBASE_WEB_CONFIG repo variable."
+
+      - name: Deploy preview channel (Pull Request)
+        if: github.event_name == 'pull_request'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID || 'tanzania-yacht-cruising' }}
+          expires: 7d
+
+      - name: Deploy live (main) — Hosting + Firestore/Storage rules
+        if: github.event_name != 'pull_request'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID || 'tanzania-yacht-cruising' }}
+          channelId: live
+
+      - name: Deploy Firestore & Storage rules (main)
+        if: github.event_name != 'pull_request'
+        run: |
+          npx --yes firebase-tools@13 deploy --only firestore:rules,firestore:indexes,storage \
+            --project "${{ vars.FIREBASE_PROJECT_ID || 'tanzania-yacht-cruising' }}" --non-interactive

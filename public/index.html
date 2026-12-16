@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanzania Yacht Cruising - Rising from the Ocean</title>
+
+    <!-- Tailwind CSS & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0b131a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Mandhari ya Bahari na Machweo */
+        .hero-section {
+            background: linear-gradient(to bottom, rgba(11, 19, 26, 0.35) 0%, rgba(11, 19, 26, 0.1) 50%, rgba(11, 19, 26, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=1920') no-repeat center center;
+            background-size: cover;
+            min-height: 100vh;
+        }
+
+        /* Kificho (Mask) kinacholingana na kimo cha bahari (Horizon Line) */
+        /* Hii inazuia maneno yasionekane yakiwa chini ya maji */
+        .horizon-mask {
+            position: absolute;
+            top: 18%; /* Kimo cha juu cha anga */
+            left: 0;
+            width: 100%;
+            height: 36%; /* Inakata usawa wa mstari wa maji/horizon (54% kutoka juu) */
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end; /* Maneno yanakaa chini kabisa ya boksi, usawa wa bahari */
+            z-index: 10; /* Nyuma ya Yacht */
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Maandishi yanayopanda kutoka majini */
+        .rising-text-wrapper {
+            transform: translateY(115%); /* Yanaanzia chini ya mstari wa maji */
+            will-change: transform, opacity;
+            text-align: center;
+            padding-bottom: 6px;
+        }
+
+        .giant-tanzania {
+            font-size: clamp(4.5rem, 13.5vw, 13.5rem);
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.92);
+            letter-spacing: 0.04em;
+            line-height: 0.82;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .sub-cruising {
+            font-size: clamp(0.9rem, 2.2vw, 2rem);
+            font-weight: 700;
+            letter-spacing: 0.45em;
+            color: rgba(255, 255, 255, 0.95);
+            margin-top: 8px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Mstari mwepesi wa mng'ao wa maji pale maneno yanapogusa bahari */
+        .water-horizon-glow {
+            position: absolute;
+            top: 54%; /* Usawa wa kimo cha bahari */
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 75%);
+            z-index: 11;
+            opacity: 0;
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(13, 23, 31, 0.65);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .glass-nav {
+            background: rgba(11, 19, 26, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-coral {
+            background: linear-gradient(135deg, #FF5A36 0%, #E04220 100%);
+            box-shadow: 0 4px 18px rgba(255, 90, 54, 0.45);
+            transition: transform 0.3s ease;
+        }
+        .btn-coral:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body class="relative">
+
+    <!-- Top Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-3.5 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <!-- Logo -->
+            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center p-1 shadow-md overflow-hidden">
+                <i class="fa-solid fa-sailboat text-[#1E4D2B] text-lg"></i>
+            </div>
+            <div>
+                <span class="block text-sm font-extrabold tracking-wider text-white">TANZANIA</span>
+                <span class="block text-[9px] text-gray-300 font-semibold tracking-[0.22em]">YACHT CRUISING</span>
+            </div>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-8 text-[11px] font-bold tracking-widest text-gray-200">
+            <a href="#" class="hover:text-white transition">DESTINATIONS</a>
+            <a href="#" class="text-white border-b-2 border-[#FF5A36] pb-1">FLEET</a>
+            <a href="#" class="hover:text-white transition">EXPERIENCES</a>
+            <a href="#" class="hover:text-white transition">ABOUT</a>
+            <a href="#" class="hover:text-white transition">CONTACT</a>
+        </div>
+
+        <a href="#" class="border border-white/40 hover:bg-white/15 text-white text-xs font-bold tracking-wider px-5 py-2 rounded-full transition">
+            BOOK A CRUISE
+        </a>
+    </nav>
+
+    <!-- Main Hero Section -->
+    <section class="hero-section relative flex flex-col justify-between pt-20 pb-6 px-6 md:px-12 overflow-hidden">
+
+        <!-- 1. MANENO YANAYOTOKA KWENYE MAJI (Horizon Mask Layer) -->
+        <div class="horizon-mask">
+            <div class="rising-text-wrapper" id="ocean-text">
+                <h1 class="giant-tanzania">TANZANIA</h1>
+                <p class="sub-cruising">YACHT CRUISING</p>
+            </div>
+        </div>
+
+        <!-- Mng'ao mwepesi wa mstari wa maji -->
+        <div class="water-horizon-glow" id="horizon-line"></div>
+
+        <!-- 2. YACHT INAYOPITA MBELE YA MANENO (z-20) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end my-auto relative z-20 w-full max-w-7xl mx-auto pt-36 md:pt-44">
+
+            <!-- Left Content -->
+            <div class="lg:col-span-5 space-y-5 pb-4" id="hero-left">
+                <div class="inline-flex items-center space-x-2 bg-black/35 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full">
+                    <span class="text-[10px] font-bold text-gray-200 tracking-wider">EXPLORE ZANZIBAR & DAR ES SALAAM</span>
+                    <span class="text-xs text-amber-400"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <span class="text-[10px] text-gray-300">(3.2K Reviews)</span>
+                </div>
+
+                <h2 class="text-4xl md:text-5xl font-black tracking-tight leading-[1.05] text-white uppercase drop-shadow-md">
+                    FIND YOUR<br>ESCAPE,<br>LIVE IT TODAY.
+                </h2>
+
+                <div class="flex items-center space-x-3 pt-1">
+                    <button class="btn-coral text-white text-xs font-bold tracking-wider px-6 py-3.5 rounded-full uppercase">
+                        EXPLORE FLEET
+                    </button>
+                    <button class="flex items-center space-x-2 bg-black/35 hover:bg-black/50 backdrop-blur-md border border-white/25 text-white text-xs font-bold tracking-wider px-5 py-3.5 rounded-full transition">
+                        <i class="fa-solid fa-play text-[10px]"></i>
+                        <span>WATCH TOUR</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Catamaran (Inafunika sehemu ya herufi 'N' na 'I') -->
+            <div class="lg:col-span-7 flex justify-center lg:justify-end relative" id="yacht-wrapper">
+                <!-- Badilisha src na picha ya Catamaran iliyokatwa background (PNG transparent) -->
+                <img src="https://images.unsplash.com/photo-1505044157792-7937461869be?auto=format&fit=crop&q=80&w=1100"
+                     alt="Catamaran Yacht"
+                     class="w-full max-w-[560px] lg:max-w-[640px] object-contain drop-shadow-[0_25px_45px_rgba(0,0,0,0.75)]" />
+            </div>
+        </div>
+
+        <!-- 3. BOTTOM BOOKING & FLEET CARDS -->
+        <div class="w-full max-w-7xl mx-auto relative z-30 mt-4" id="bottom-bar">
+            <div class="flex flex-col lg:flex-row items-stretch justify-between gap-4">
+
+                <!-- Search Bar -->
+                <div class="glass-panel flex-1 p-3.5 rounded-2xl flex flex-wrap lg:flex-nowrap items-center gap-4 justify-between">
+                    <div class="flex-1 min-w-[130px] border-r border-white/15 pr-2">
+                        <span class="text-[9px] text-gray-300 uppercase tracking-wider block">Destination</span>
+                        <span class="text-xs font-bold text-white block mt-0.5"><i class="fa-solid fa-location-dot text-[#FF5A36] mr-1"></i> Zanzibar / Dar es Salaam</span>
+                    </div>
+                    <div class="flex-1 min-w-[90px] border-r border-white/15 pr-2">
+                        <span class="text-[9px] text-gray-300 uppercase tracking-wider block">Guests</span>
+                        <span class="text-xs font-bold text-white block mt-0.5"><i class="fa-solid fa-users text-cyan-300 mr-1"></i> Max 25 PAX</span>
+                    </div>
+                    <div class="flex-1 min-w-[100px] border-r border-white/15 pr-2">
+                        <span class="text-[9px] text-gray-300 uppercase tracking-wider block">Yacht Type</span>
+                        <span class="text-xs font-bold text-white block mt-0.5"><i class="fa-solid fa-sailboat text-emerald-300 mr-1"></i> Catamaran</span>
+                    </div>
+                    <div class="flex-1 min-w-[95px]">
+                        <span class="text-[9px] text-gray-300 uppercase tracking-wider block">Date</span>
+                        <span class="text-xs font-bold text-white block mt-0.5"><i class="fa-regular fa-calendar text-amber-300 mr-1"></i> Select Date</span>
+                    </div>
+                    <button class="bg-[#FF5A36] hover:bg-[#E04220] text-white p-3.5 rounded-xl transition">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <!-- Yacht Cards -->
+                <div class="flex gap-3 overflow-x-auto">
+                    <div class="glass-panel p-2.5 rounded-2xl flex items-center space-x-3 min-w-[245px]">
+                        <img src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&q=80&w=150" alt="Laguna" class="w-14 h-14 rounded-xl object-cover">
+                        <div class="flex-1">
+                            <span class="text-[8px] font-bold text-gray-300 uppercase block">62 FT • 25 PAX</span>
+                            <h4 class="text-xs font-extrabold text-white">LAGUNA CATAMARAN</h4>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-xs font-bold text-amber-400">$1,800<span class="text-[9px] text-gray-300 font-normal">/day</span></span>
+                                <button class="text-[9px] font-bold bg-white/15 hover:bg-[#FF5A36] px-2.5 py-1 rounded-md transition">BOOK NOW</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-2.5 rounded-2xl flex items-center space-x-3 min-w-[245px]">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=150" alt="Zanzibar Sunset" class="w-14 h-14 rounded-xl object-cover">
+                        <div class="flex-1">
+                            <span class="text-[8px] font-bold text-gray-300 uppercase block">50 FT • 15 PAX</span>
+                            <h4 class="text-xs font-extrabold text-white">ZANZIBAR SUNSET</h4>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-xs font-bold text-amber-400">$1,400<span class="text-[9px] text-gray-300 font-normal">/day</span></span>
+                                <button class="text-[9px] font-bold bg-white/15 hover:bg-[#FF5A36] px-2.5 py-1 rounded-md transition">BOOK NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GSAP Motion Logic: Maneno yanatoka majini na kusimama usawa wa bahari -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+            // 1. Mstari wa bahari unawaka kidogo wakati maji yanapopasuka
+            tl.to("#horizon-line", {
+                opacity: 0.85,
+                duration: 0.8
+            })
+
+            // 2. Maneno "TANZANIA YACHT CRUISING" yanapanda kutoka ndani ya maji (translateY: 115% -> 0%)
+            // na kusimama sawasawa kwenye mstari wa bahari (horizon)
+            .to("#ocean-text", {
+                y: "0%",
+                duration: 2.2,
+                ease: "power4.out"
+            }, "-=0.4")
+
+            // 3. Mng'ao wa mstari wa maji unatulia taratibu
+            .to("#horizon-line", {
+                opacity: 0.25,
+                duration: 1.2
+            }, "-=1.0")
+
+            // 4. Yacht inateleza taratibu mbele ya maneno
+            .from("#yacht-wrapper", {
+                x: 60,
+                opacity: 0,
+                duration: 1.6,
+                ease: "power3.out"
+            }, "-=2.0")
+
+            // 5. Maandishi ya kushoto na vitufe vinaingia
+            .from("#hero-left > *", {
+                y: 25,
+                opacity: 0,
+                duration: 0.9,
+                stagger: 0.15
+            }, "-=1.4")
+
+            // 6. Sehemu ya chini ya booking inapanda
+            .from("#bottom-bar", {
+                y: 30,
+                opacity: 0,
+                duration: 0.9
+            }, "-=1.0");
+        });
+    </script>
+</body>
+
+</html>

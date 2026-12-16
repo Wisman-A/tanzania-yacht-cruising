@@ -31,16 +31,60 @@ export default function HomePage() {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = gsap.context(() => {
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.from(".hero-copy > *", { y: 35, opacity: 0, duration: .9, stagger: .12, ease: "power3.out", delay: .15 });
-        gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => gsap.fromTo(el, { y: 38, opacity: 0 }, { y: 0, opacity: 1, duration: .85, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 86%", once: true } }));
-        gsap.utils.toArray<HTMLElement>(".parallax-img").forEach((el) => gsap.to(el, { yPercent: 12, ease: "none", scrollTrigger: { trigger: el.closest("section") || el, start: "top bottom", end: "bottom top", scrub: true } }));
+      gsap.fromTo(".hero-copy > *",
+        { y: reducedMotion ? 0 : 28, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: reducedMotion ? .35 : .8, stagger: reducedMotion ? 0 : .1, ease: "power3.out", delay: .12, clearProps: "all" }
+      );
+
+      gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
+        gsap.fromTo(el,
+          { y: reducedMotion ? 0 : 34, autoAlpha: 0 },
+          {
+            y: 0, autoAlpha: 1,
+            duration: reducedMotion ? .35 : .75,
+            ease: "power2.out",
+            clearProps: "transform,opacity,visibility",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              once: true,
+              invalidateOnRefresh: true
+            }
+          }
+        );
+      });
+
+      if (!reducedMotion) {
+        gsap.utils.toArray<HTMLElement>(".parallax-img").forEach((el) => {
+          gsap.to(el, {
+            yPercent: 8,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el.closest("section") || el,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: .7,
+              invalidateOnRefresh: true
+            }
+          });
+        });
       }
     });
+
+    const refresh = () => ScrollTrigger.refresh();
+    if (document.readyState === "complete") refresh();
+    else window.addEventListener("load", refresh, { once: true });
+    const refreshTimer = window.setTimeout(refresh, 900);
     const onScroll = () => document.querySelector(".nav")?.classList.toggle("scrolled", window.scrollY > 50);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { ctx.revert(); window.removeEventListener("scroll", onScroll); };
+    return () => {
+      window.clearTimeout(refreshTimer);
+      window.removeEventListener("load", refresh);
+      window.removeEventListener("scroll", onScroll);
+      ctx.revert();
+    };
   }, []);
 
   useEffect(() => {
@@ -89,6 +133,8 @@ export default function HomePage() {
       <div className="hero-bottom"><span>01 / 03 — DISCOVER THE COAST</span><span>PRIVATE YACHT EXPERIENCES · TANZANIA</span></div>
     </section>
 
+    <section className="services-section" id="services"><div className="services-container"><div className="section-header"><div><p className="section-kicker">03 — THE DETAILS MATTER</p><h2 className="reveal">OUR SERVICES</h2></div></div><div className="services-grid">{services.map(([icon,title,desc])=><article className="service-card reveal" key={title}><div className="service-icon">{icon}</div><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section>
+
     <section className="escape-section" id="about"><div className="escape-container">
       <div className="escape-header"><p className="section-kicker">01 — YOUR OCEAN ESCAPE</p><h2 className="reveal">FIND YOUR ESCAPE,<br/>LIVE IT <em>TODAY.</em></h2><p className="section-description reveal">Discover a new perspective of Tanzania from the water. Private charters, island moments and unforgettable sunsets — planned around you.</p>
         <div className="escape-options reveal"><article><div className="escape-option-icon">◷</div><h4>Private Yacht Charter</h4><p>Your own time on the ocean, with an experience shaped around your plans.</p></article><article><div className="escape-option-icon">⌖</div><h4>Plan Your Experience</h4><p>Share your preferred date and group size. Our team will help with the details.</p></article></div>
@@ -103,7 +149,7 @@ export default function HomePage() {
 
     <section className="interior-section"><img src="https://images.unsplash.com/photo-1600077106724-9467e0ee9363?w=1920&q=85" alt="Luxury yacht interior" className="interior-image parallax-img"/><div className="interior-overlay"><div className="interior-content reveal"><p className="section-kicker">THE ART OF SLOWING DOWN</p><h2>Experience <em>Unmatched</em> Luxury</h2><p>Step away from the everyday and discover a different rhythm on the Indian Ocean. Every journey begins with your idea of the perfect escape.</p><a href="#contact" className="btn-primary">Make an Enquiry ↗</a></div></div></section>
 
-    <section className="services-section" id="services"><div className="services-container"><div className="section-header"><div><p className="section-kicker">03 — THE DETAILS MATTER</p><h2 className="reveal">OUR SERVICES</h2></div></div><div className="services-grid">{services.map(([icon,title,desc])=><article className="service-card reveal" key={title}><div className="service-icon">{icon}</div><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section>
+
 
     <section className="cta-section" id="contact"><div className="cta-content reveal"><p className="section-kicker">04 — YOUR JOURNEY STARTS HERE</p><h2>Ready to Set <em>Sail?</em></h2><p>Tell us what your perfect day on the ocean looks like. Get in touch with our team to start planning your Tanzania yacht experience.</p><div className="cta-buttons"><a href="#enquiry" className="btn-primary">Send an Enquiry ↗</a><a href="#enquiry" className="btn-secondary">Contact Our Team</a></div></div></section>
 

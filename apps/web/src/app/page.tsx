@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -25,6 +25,10 @@ const services = [
 
 export default function HomePage() {
   const [slide, setSlide] = useState(0);
+  const [previousSlide, setPreviousSlide] = useState(0);
+  const [transitionActive, setTransitionActive] = useState(false);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const lastSlide = useRef(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState("");
   const [activeSection, setActiveSection] = useState("home");
@@ -100,9 +104,19 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setSlide(v => (v + 1) % slides.length), 9000);
+    if (lastSlide.current === slide) return;
+    setPreviousSlide(lastSlide.current);
+    lastSlide.current = slide;
+    setTransitionActive(true);
+    const timer = window.setTimeout(() => setTransitionActive(false), 1700);
+    return () => window.clearTimeout(timer);
+  }, [slide]);
+
+  useEffect(() => {
+    if (heroPaused) return;
+    const timer = window.setInterval(() => setSlide(v => (v + 1) % slides.length), 12000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [slide, heroPaused]);
 
   function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -141,8 +155,11 @@ export default function HomePage() {
       <button className="nav-toggle" aria-label="Toggle navigation" onClick={()=>setMenuOpen(v=>!v)}><span/><span/><span/></button>
     </nav>
 
-    <section className="hero" id="home">
-      <div className="hero-bg"><img key={current.image} id="heroBg" className="parallax-img hero-background-image" src={current.image} alt="Yacht on the Indian Ocean"/></div><div className="hero-overlay"/>
+    <section className="hero" id="home" onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={(event)=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHeroPaused(false);}}>
+      <div className="hero-bg">
+        {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true"/>}
+        <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht on the Indian Ocean"/>
+      </div><div className="hero-overlay"/>
       <div className="hero-slider-dots">{slides.map((s,i)=><button key={s.name} aria-label={`Show slide ${i+1}`} className={slide===i?"slider-dot active":"slider-dot"} onClick={()=>setSlide(i)}/>)}</div>
       <div className="hero-content"><div className="hero-copy" key={current.name}>
         <p className="hero-kicker">TANZANIA · THE INDIAN OCEAN</p><h1>{current.name}</h1><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p>

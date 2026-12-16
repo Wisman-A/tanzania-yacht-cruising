@@ -1,120 +1,159 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { gsap } from "gsap";
 
-const experiences = [
-  { title: "Private Yacht Charters", label: "YOUR BOAT. YOUR EXPERIENCE.", description: "Private time on the water for family, friends, celebrations and special occasions." },
-  { title: "Island Hopping", label: "DISCOVER TANZANIA'S COAST", description: "Explore coastal escapes including Mbudya Island, Bongoyo Island and nearby sandbanks." },
-  { title: "Sunset Cruises", label: "GOLDEN HOUR AT SEA", description: "Enjoy the coastline from the water as the day draws to a close." },
-  { title: "Live-Aboard Trips", label: "MORE TIME ON THE OCEAN", description: "An extended experience at sea, available on selected catamaran charters." }
+const categories = ["ALL", "PRIVATE CHARTERS", "ISLAND ESCAPES", "SUNSET CRUISES"];
+const gallery = [
+  { title: "A day on the water", tag: "PRIVATE CHARTERS", tone: "sea-one" },
+  { title: "Find your island", tag: "ISLAND ESCAPES", tone: "sea-two" },
+  { title: "Chase the golden hour", tag: "SUNSET CRUISES", tone: "sea-three" },
+  { title: "Make it your moment", tag: "PRIVATE CHARTERS", tone: "sea-four" }
 ];
 
-const fleet = [
-  { name: "Missbeviour Catamaran", type: "CATAMARAN", capacity: "Up to 20 guests", details: "Half-day, full-day and live-aboard charter options." },
-  { name: "Fasta Fasta", type: "CATAMARAN", capacity: "Up to 20 guests", details: "Listed operating window: 11:00 AM – 6:00 PM." },
-  { name: "Buttfly Catamaran", type: "CATAMARAN", capacity: "Up to 25 guests", details: "Private group charter." },
-  { name: "Albion Catamaran", type: "CATAMARAN", capacity: "Up to 25 guests", details: "Private group charter." },
-  { name: "Wave Ride", type: "SPEEDBOAT", capacity: "Up to 10 guests", details: "TZS 1,000,000 / USD 500 without food; TZS 1,400,000 / USD 570 with food." },
-  { name: "Luxury Speed Boat", type: "SPEEDBOAT", capacity: "Up to 10 guests", details: "Listed operating window: 10:00 AM – 6:00 PM." },
-  { name: "Koba 2 – Private Boat", type: "PRIVATE BOAT", capacity: "Up to 5 guests", details: "Listed operating window: 10:00 AM – 6:00 PM." }
-];
-
-const destinations = ["Mbudya Island", "Bongoyo Island", "Sandbanks", "Tanzania Coastal Routes"];
+function YachtArtwork() {
+  return <svg className="yacht-art" viewBox="0 0 1100 520" role="img" aria-label="Yacht sailing on the Indian Ocean">
+    <defs>
+      <linearGradient id="hull" x1="0" x2="1"><stop stopColor="#f8fbff"/><stop offset=".55" stopColor="#cbd9e6"/><stop offset="1" stopColor="#829caf"/></linearGradient>
+      <linearGradient id="sail" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset="1" stopColor="#d4e1e9"/></linearGradient>
+      <filter id="shadow"><feGaussianBlur stdDeviation="14"/></filter>
+    </defs>
+    <ellipse cx="550" cy="430" rx="380" ry="28" fill="#061b2d" opacity=".32" filter="url(#shadow)"/>
+    <path d="M205 350 Q535 385 910 340 L850 405 Q565 455 300 405Z" fill="url(#hull)" stroke="#f6fbff" strokeWidth="5"/>
+    <path d="M300 350 L820 350 L760 300 L365 300Z" fill="#f3f7fa" stroke="#b6c7d5" strokeWidth="4"/>
+    <path d="M405 300 L440 248 L700 248 L758 300Z" fill="#e6eef3" stroke="#a7bdcd" strokeWidth="4"/>
+    <path d="M550 55 L550 245 L300 245Z" fill="url(#sail)" stroke="#fff" strokeWidth="5"/>
+    <path d="M575 82 L575 245 L800 245Z" fill="#d7e4ec" stroke="#fff" strokeWidth="5"/>
+    <path d="M550 55 L550 300" stroke="#f8fbff" strokeWidth="10"/>
+    <path d="M320 370 Q560 405 870 365" fill="none" stroke="#e3b559" strokeWidth="6" opacity=".9"/>
+    <g fill="#59768a"><rect x="465" y="268" width="42" height="20" rx="4"/><rect x="520" y="268" width="42" height="20" rx="4"/><rect x="575" y="268" width="42" height="20" rx="4"/></g>
+    <path d="M130 450 Q250 425 370 450 T610 450 T850 450 T1080 450" fill="none" stroke="#e6f3fa" strokeWidth="4" opacity=".7"/>
+  </svg>;
+}
 
 export default function HomePage() {
+  const [language, setLanguage] = useState<"EN" | "SW">("EN");
+  const [category, setCategory] = useState("ALL");
+  const [slide, setSlide] = useState(0);
+  const [status, setStatus] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [destination, setDestination] = useState("Dar es Salaam Coast");
-  const [guests, setGuests] = useState("2 Guests");
-  const [yachtType, setYachtType] = useState("Any Yacht");
-  const [date, setDate] = useState("");
+  const isSw = language === "SW";
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.to("#horizon-line", { opacity: .8, duration: .8 })
-        .to("#ocean-text", { y: "0%", duration: 2.2, ease: "power4.out" }, "-=.35")
-        .to("#horizon-line", { opacity: .25, duration: 1.2 }, "-=1")
-        .from("#yacht-wrapper", { x: 65, opacity: 0, duration: 1.5 }, "-=1.9")
-        .from("#hero-left > *", { y: 24, opacity: 0, duration: .85, stagger: .13 }, "-=1.25")
-        .from("#bottom-bar", { y: 26, opacity: 0, duration: .85 }, "-=.75");
+      gsap.from(".hero-copy > *", { y: 28, opacity: 0, duration: .9, stagger: .12, ease: "power3.out" });
+      gsap.from(".yacht-art", { x: 100, opacity: 0, duration: 1.4, delay: .25, ease: "power3.out" });
+      gsap.to(".wave-line", { xPercent: -18, duration: 16, repeat: -1, yoyo: true, ease: "sine.inOut" });
+      gsap.to(".sun-glow", { scale: 1.12, opacity: .72, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut" });
     });
     return () => ctx.revert();
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
-  const explore = () => document.getElementById("fleet")?.scrollIntoView({ behavior: "smooth" });
+  const visibleGallery = category === "ALL" ? gallery : gallery.filter(item => item.tag === category);
+  const activeSlide = Math.min(slide, Math.max(visibleGallery.length - 1, 0));
 
-  return (
-    <main className="site-shell">
-      <section className="hero-section" id="home">
-        <div className="hero-background" aria-hidden="true" />
-        <div className="hero-shade" aria-hidden="true" />
-        <header className="site-nav">
-          <a className="brand" href="#home" onClick={closeMenu}>
-            <img className="brand-logo" src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising logo" />
-            <span className="brand-copy"><b>TANZANIA</b><small>YACHT CRUISING</small></span>
-          </a>
-          <button className="mobile-menu-button" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><i /><i /><i /></button>
-          <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
-            <a href="#destinations" onClick={closeMenu}>DESTINATIONS</a>
-            <a href="#fleet" onClick={closeMenu}>OUR FLEET</a>
-            <a href="#experiences" onClick={closeMenu}>EXPERIENCES</a>
-            <a href="#about" onClick={closeMenu}>ABOUT</a>
-            <a href="#contact" onClick={closeMenu}>CONTACT</a>
-          </nav>
-          <a className="nav-book" href="#booking" onClick={closeMenu}>BOOK A CRUISE</a>
-        </header>
+  function submitBooking(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const bookingEmail = process.env.NEXT_PUBLIC_BOOKING_EMAIL;
+    const subject = encodeURIComponent("Tanzania Yacht Cruising enquiry");
+    const body = encodeURIComponent([
+      "New cruise enquiry",
+      `Name: ${form.get("name")}`,
+      `Phone: ${form.get("phone")}`,
+      `Email: ${form.get("email")}`,
+      `Experience: ${form.get("experience")}`,
+      `Date: ${form.get("date")}`,
+      `Guests: ${form.get("guests")}`,
+      `Message: ${form.get("message")}`
+    ].join("\\n"));
+    if (!bookingEmail) {
+      setStatus(isSw ? "Fomu iko tayari, lakini anwani ya kupokea maombi bado haijaunganishwa." : "Your enquiry is ready, but the booking inbox has not been connected yet.");
+      return;
+    }
+    window.location.href = `mailto:${bookingEmail}?subject=${subject}&body=${body}`;
+    setStatus(isSw ? "Ombi lako limeandaliwa kwenye programu ya barua pepe." : "Your enquiry has been prepared in your email app.");
+  }
 
-        <div className="horizon-mask" aria-hidden="true"><div className="rising-text-wrapper" id="ocean-text"><h1 className="giant-tanzania">TANZANIA</h1><p className="sub-cruising">YACHT CRUISING</p></div></div>
-        <div className="water-horizon-glow" id="horizon-line" aria-hidden="true" />
+  return <main className="tyc-page">
+    <header className="site-header">
+      <a className="brand" href="#home" aria-label="Tanzania Yacht Cruising home">
+        <span className="brand-seal"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M21 5v27M21 8L8 28h13ZM24 13l13 15H24Z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round"/><path d="M7 33q14 7 30 0" fill="none" stroke="#1e9e4a" strokeWidth="2.5"/></svg></span>
+        <span className="brand-name"><b>TANZANIA</b><small>YACHT CRUISING</small></span>
+      </a>
+      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">☰</button>
+      <nav className={menuOpen ? "main-nav open" : "main-nav"}>
+        <a href="#escape" onClick={() => setMenuOpen(false)}>{isSw ? "MATUKIO" : "EXPERIENCES"}</a>
+        <a href="#gallery" onClick={() => setMenuOpen(false)}>{isSw ? "PICHA" : "GALLERY"}</a>
+        <a href="#inside" onClick={() => setMenuOpen(false)}>{isSw ? "KUHUSU" : "ABOUT"}</a>
+        <a href="#book" onClick={() => setMenuOpen(false)}>{isSw ? "WASILIANA" : "CONTACT"}</a>
+      </nav>
+      <div className="header-actions">
+        <button className="language-toggle" onClick={() => setLanguage(isSw ? "EN" : "SW")}>{language} <span>⌄</span></button>
+        <a className="header-book" href="#book">{isSw ? "OMBA BOOKING" : "BOOK YOUR CRUISE"} <span>↗</span></a>
+      </div>
+    </header>
 
-        <div className="hero-main">
-          <div className="hero-copy" id="hero-left">
-            <div className="eyebrow"><span>PRIVATE BOAT &amp; YACHT CHARTERS IN TANZANIA</span></div>
-            <h2>FIND YOUR<br />ESCAPE,<br />LIVE IT TODAY.</h2>
-            <div className="hero-actions"><a className="btn-coral" href="#fleet">EXPLORE OUR FLEET</a><a className="btn-glass" href="#experiences">DISCOVER EXPERIENCES</a></div>
-          </div>
-          <div className="yacht-stage" id="yacht-wrapper">
-            <img src="https://images.boats.com/resize/1/69/34/2025-custom-omaya-50-power-catamaran-power-9526934-20250814133012886-1.jpg?t=1767809811000" alt="Luxury catamaran yacht at sea" />
-          </div>
+    <section className="hero" id="home">
+      <div className="hero-sky" />
+      <div className="sun-glow" />
+      <div className="horizon-rule" />
+      <div className="hero-word" aria-hidden="true"><span>Tanzania</span><small>YACHT CRUISING</small></div>
+      <div className="ocean"><div className="wave-line wave-a"/><div className="wave-line wave-b"/><div className="wave-line wave-c"/></div>
+      <div className="hero-content">
+        <div className="hero-copy">
+          <span className="eyebrow"><i/> {isSw ? "GUNDUA PWANI YA TANZANIA" : "DISCOVER THE TANZANIAN COASTLINE"}</span>
+          <h1>{isSw ? <>BAHARI NI<br/>YAKO. <em>ISHI.</em></> : <>YOUR OCEAN.<br/>YOUR <em>ESCAPE.</em></>}</h1>
+          <p>{isSw ? "Furahia safari za yacht, mapumziko ya visiwani na machweo ya kuvutia katika pwani ya Tanzania." : "Private yacht escapes, island moments and unforgettable sunsets along the coast of Tanzania."}</p>
+          <div className="hero-buttons"><a href="#escape" className="button-gold">{isSw ? "GUNDUA MATUKIO" : "EXPLORE EXPERIENCES"} ↗</a><a href="#book" className="button-text">{isSw ? "PANGA SAFARI YAKO" : "PLAN YOUR CRUISE"} <span>→</span></a></div>
         </div>
+        <div className="hero-vessel"><YachtArtwork/><span className="vessel-caption">INDIAN OCEAN · TANZANIA</span></div>
+      </div>
+      <div className="hero-bottom">
+        <div className="hero-note"><b>01 / 04</b><span>{isSw ? "TULIA. VUTA HEWA. ENJOY BAHARI." : "SLOW DOWN. BREATHE IN. ENJOY THE SEA."}</span></div>
+        <div className="capacity-note"><b>PRIVATE CHARTERS</b><span>UP TO 25 GUESTS</span></div>
+        <a className="scroll-cue" href="#escape">SCROLL TO EXPLORE <span>↓</span></a>
+      </div>
+    </section>
 
-        <div className="bottom-area" id="bottom-bar">
-          <div className="booking-panel" id="booking">
-            <label className="filter-field"><small>DESTINATION</small><select value={destination} onChange={e => setDestination(e.target.value)}><option>Dar es Salaam Coast</option><option>Mbudya Island</option><option>Bongoyo Island</option><option>Sandbanks</option><option>Coastal Routes</option></select></label>
-            <label className="filter-field"><small>GUESTS</small><select value={guests} onChange={e => setGuests(e.target.value)}><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6–10 Guests</option><option>11–20 Guests</option><option>21–25 Guests</option></select></label>
-            <label className="filter-field"><small>BOAT TYPE</small><select value={yachtType} onChange={e => setYachtType(e.target.value)}><option>Any Yacht</option><option>Catamaran</option><option>Speedboat</option><option>Private Boat</option></select></label>
-            <label className="filter-field"><small>DATE</small><input aria-label="Choose date" type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
-            <button className="search-button" type="button" aria-label="Explore fleet" onClick={explore}>⌕</button>
-          </div>
-          <div className="featured-strip" aria-label="Featured experiences">
-            {experiences.slice(0, 2).map(item => <a className="featured-card" href="#experiences" key={item.title}><span><small>{item.label}</small><b>{item.title}</b><strong>EXPLORE ↗</strong></span></a>)}
-          </div>
+    <section className="escape-section section-wrap" id="escape">
+      <div className="section-intro"><span className="section-kicker">01 — {isSw ? "CHAGUA MATUKIO" : "THE EXPERIENCE"}</span><h2>{isSw ? <>Muda wako.<br/><em>Bahari yako.</em></> : <>Make room for<br/><em>the extraordinary.</em></>}</h2></div>
+      <div className="escape-copy"><p>{isSw ? "Kutoka safari binafsi hadi mapumziko ya visiwani, tengeneza siku ya baharini unayoitamani." : "From private charters to island escapes, make a day on the water entirely your own."}</p><a href="#book" className="under-link">{isSw ? "ULIZA KUHUSU SAFARI" : "ENQUIRE ABOUT A CRUISE"} ↗</a></div>
+      <div className="experience-feature">
+        <div className="feature-art"><div className="feature-sun"/><div className="feature-sea"/><div className="feature-sail"><span/><i/></div><small>THE INDIAN OCEAN</small></div>
+        <div className="feature-text"><span>01 / PRIVATE MOMENTS</span><h3>{isSw ? "Safari binafsi, kumbukumbu za kipekee." : "A private escape, made memorable."}</h3><p>{isSw ? "Sherehe, marafiki na muda wa kipekee baharini." : "Celebrate, reconnect and enjoy the coastline with the people who matter."}</p><a href="#book">DISCOVER MORE ↗</a></div>
+      </div>
+      <div className="experience-list"><a href="#book"><span>02</span><b>ISLAND ESCAPES</b><small>Mbudya · Bongoyo · Sandbanks</small><i>↗</i></a><a href="#book"><span>03</span><b>SUNSET CRUISES</b><small>Golden hour on the water</small><i>↗</i></a><a href="#book"><span>04</span><b>CELEBRATIONS AT SEA</b><small>Gather, celebrate, remember</small><i>↗</i></a></div>
+    </section>
+
+    <section className="gallery-section" id="gallery">
+      <div className="gallery-head"><div><span className="section-kicker">02 — THE GALLERY</span><h2>Moments made <em>of blue.</em></h2></div><div className="gallery-controls"><button onClick={() => setSlide((activeSlide - 1 + visibleGallery.length) % visibleGallery.length)} aria-label="Previous image">←</button><button onClick={() => setSlide((activeSlide + 1) % visibleGallery.length)} aria-label="Next image">→</button></div></div>
+      <div className="gallery-filters">{categories.map(item => <button key={item} className={category === item ? "selected" : ""} onClick={() => {setCategory(item);setSlide(0);}}>{item}</button>)}</div>
+      <div className="gallery-track">{visibleGallery.map((item, index) => <article className={`gallery-card ${item.tone}`} key={item.title}><div className="gallery-art"><span className="gallery-sun"/><span className="gallery-boat"/></div><div className="gallery-card-caption"><small>0{index + 1} / {item.tag}</small><h3>{item.title}</h3></div></article>)}</div>
+    </section>
+
+    <section className="inside-section" id="inside"><div className="inside-backdrop"/><div className="inside-outline">TANZANIA</div><div className="inside-content"><span className="section-kicker">03 — THE COAST IS CALLING</span><h2>More than a trip.<br/><em>A feeling.</em></h2><p>{isSw ? "Gundua uzuri wa bahari ya Tanzania kwa mwendo wako." : "Discover the beauty of Tanzania's coast at your own pace, with the ocean as your backdrop."}</p><a href="#book" className="button-gold">START YOUR ESCAPE ↗</a></div></section>
+
+    <section className="booking-section section-wrap" id="book">
+      <div className="booking-intro"><span className="section-kicker">04 — MAKE IT HAPPEN</span><h2>{isSw ? <>Safari yako<br/><em>inaanzia hapa.</em></> : <>Your time at sea<br/><em>starts here.</em></>}</h2><p>{isSw ? "Tuambie unachopanga. Timu yetu itawasiliana nawe kuthibitisha upatikanaji na maelezo." : "Tell us what you have in mind. Send an enquiry and our team can follow up about availability and details."}</p><div className="booking-aside"><span>NO ACCOUNT NEEDED</span><b>{isSw ? "Hakuna usajili unaohitajika." : "No sign-up. Just your next escape."}</b></div></div>
+      <form className="booking-form" onSubmit={submitBooking}>
+        <div className="form-heading"><span>CRUISE ENQUIRY</span><small>* REQUIRED FIELDS</small></div>
+        <div className="form-grid">
+          <label>YOUR NAME *<input name="name" placeholder="Full name" required/></label>
+          <label>PHONE NUMBER *<input name="phone" type="tel" placeholder="+255 ..." required/></label>
+          <label>EMAIL ADDRESS<input name="email" type="email" placeholder="you@example.com"/></label>
+          <label>EXPERIENCE<select name="experience" defaultValue="Private yacht charter"><option>Private yacht charter</option><option>Island escape</option><option>Sunset cruise</option><option>Celebration at sea</option><option>Other</option></select></label>
+          <label>PREFERRED DATE<input name="date" type="date"/></label>
+          <label>NUMBER OF GUESTS<select name="guests" defaultValue="2"><option>1</option><option>2</option><option>3–5</option><option>6–10</option><option>11–20</option><option>21–25</option></select></label>
+          <label className="full-field">YOUR MESSAGE<textarea name="message" rows={3} placeholder="Tell us a little about the cruise you have in mind..."/></label>
         </div>
-      </section>
+        <button className="submit-enquiry" type="submit">{isSw ? "TUMA OMBI" : "SEND ENQUIRY"} <span>↗</span></button>
+        {status && <p className="form-status" role="status">{status}</p>}
+        <p className="form-footnote">This is an enquiry only. Your cruise is not confirmed until availability and details are agreed.</p>
+      </form>
+    </section>
 
-      <section className="content-section" id="fleet">
-        <div className="section-heading"><span>CHOOSE YOUR VESSEL</span><h2>Explore our <em>fleet.</em></h2><p>From intimate speedboat outings to spacious catamaran charters, find a boat that suits your group and your day on the ocean.</p></div>
-        <div className="fleet-grid">
-          {fleet.map((boat) => <article className="fleet-card" key={boat.name}><div className="fleet-card-top"><span>{boat.type}</span><span>{boat.capacity}</span></div><h3>{boat.name}</h3><p>{boat.details}</p><a href="#booking">ENQUIRE ABOUT THIS BOAT ↗</a></article>)}
-        </div>
-        <p className="fleet-note">Availability, final pricing, inclusions and departure details are confirmed when you enquire.</p>
-      </section>
-
-      <section className="content-section experiences-section" id="experiences">
-        <div className="section-heading"><span>MAKE THE DAY YOURS</span><h2>Time well spent <em>at sea.</em></h2><p>Choose the kind of coastal escape you want to experience.</p></div>
-        <div className="experience-grid">
-          {experiences.map(item => <article className="experience-card experience-text-card" key={item.title}><div><small>{item.label}</small><h3>{item.title}</h3><p>{item.description}</p><a href="#booking">MAKE AN ENQUIRY ↗</a></div></article>)}
-        </div>
-      </section>
-
-      <section className="destination-section" id="destinations"><span>DISCOVER THE COAST</span><h2>Explore Tanzania's <em>blue waters.</em></h2><p>Plan a day around island escapes, sandbanks and the beautiful coastline of Dar es Salaam.</p><div className="destination-pills">{destinations.map(place => <span key={place}>{place.toUpperCase()}</span>)}</div></section>
-
-      <section className="about-section" id="about"><span>THE TANZANIA YACHT CRUISING EXPERIENCE</span><h2>Your escape <em>starts here.</em></h2><p>Tanzania Yacht Cruising brings together private boat and yacht charter options for coastal exploration, celebrations and memorable days on the water.</p><a href="#booking" className="btn-coral">PLAN YOUR CRUISE ↗</a></section>
-      <footer id="contact"><div><b>TANZANIA YACHT CRUISING</b><p>Private yacht and boat charter enquiries in Tanzania.</p></div><a href="#booking">CONTACT &amp; ENQUIRIES ↗</a></footer>
-    </main>
-  );
+    <footer className="site-footer"><a className="footer-brand" href="#home">TANZANIA <span>YACHT CRUISING</span></a><span>THE INDIAN OCEAN · TANZANIA</span><a href="#book">PLAN YOUR CRUISE ↗</a><small>© {new Date().getFullYear()} TANZANIA YACHT CRUISING</small></footer>
+  </main>;
 }

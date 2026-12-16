@@ -22,18 +22,17 @@ button,input,select{font:inherit}
 .giant-tanzania{margin:0;font-family:Cinzel,serif;font-size:clamp(100px,14vw,220px);font-weight:900;line-height:.82;letter-spacing:.035em;color:rgba(255,255,255,.9);white-space:nowrap;text-shadow:0 12px 36px rgba(0,0,0,.48)}
 .sub-cruising{margin:14px 0 0;font-family:Cinzel,serif;font-size:clamp(15px,2vw,30px);font-weight:800;letter-spacing:.42em;color:#fff;text-shadow:0 5px 20px rgba(0,0,0,.65)}
 .water-horizon-glow{position:absolute;z-index:6;top:52%;left:12%;width:76%;height:2px;background:radial-gradient(ellipse,rgba(255,255,255,.72),transparent 75%);opacity:0;pointer-events:none}
-.hero-main{position:relative;z-index:20;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(22px,3vw,54px);width:min(92%,1500px);flex:1 1 auto;min-height:0;margin:0 auto;padding:clamp(145px,17vh,190px) 0 clamp(115px,14vh,150px)}
+.hero-main{position:relative;z-index:20;display:grid;grid-template-columns:minmax(340px,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(24px,4vw,70px);width:min(90%,1500px);flex:1 1 auto;min-height:0;margin:0 auto;padding:clamp(190px,23vh,255px) 0 clamp(125px,17vh,185px)}
 .hero-copy{position:relative;z-index:30;grid-column:1;grid-row:1;align-self:center;max-width:560px;min-width:0}
 .eyebrow{margin-bottom:24px}.eyebrow span{display:inline-block;padding:10px 15px;border:1px solid rgba(255,255,255,.25);border-radius:30px;background:rgba(3,15,24,.5);backdrop-filter:blur(10px);font-size:10px;font-weight:800;letter-spacing:.09em}
-.hero-copy h2{max-width:14ch;margin:0 0 16px;font-size:clamp(42px,4.35vw,68px);font-weight:900;line-height:1.02;letter-spacing:-.045em;text-shadow:0 8px 30px rgba(0,0,0,.4)}
-.hero-description{max-width:470px;margin:0 0 24px;color:#e2e8f0;font-size:14px;line-height:1.75}
+.hero-copy h2{max-width:10ch;margin:0 0 30px;font-size:clamp(48px,5vw,76px);font-weight:900;line-height:.98;letter-spacing:-.055em;text-shadow:0 8px 30px rgba(0,0,0,.4)}
 .hero-copy h2 em{font-style:normal}
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .btn-coral,.btn-glass{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 23px;border-radius:40px;font-size:10px;font-weight:900;letter-spacing:.07em;transition:transform .2s,background .2s}
 .btn-coral{background:linear-gradient(135deg,#ff6745,#e74422);box-shadow:0 8px 24px rgba(255,90,54,.3);color:#fff}.btn-coral:hover,.btn-glass:hover{transform:translateY(-3px)}
 .btn-glass{background:rgba(5,18,29,.52);border:1px solid rgba(255,255,255,.36);backdrop-filter:blur(10px)}
 .yacht-stage{position:relative;z-index:22;grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;max-width:900px;justify-self:end;align-self:center;margin:0;overflow:visible;animation:yachtCruise 7s ease-in-out infinite}
-.yacht-stage img{display:block;width:100%;max-width:100%;height:auto;max-height:clamp(360px,48vw,650px);object-fit:contain;object-position:center;filter:drop-shadow(0 28px 38px rgba(0,0,0,.65))}
+.yacht-stage img{display:block;width:100%;max-width:100%;height:auto;max-height:clamp(330px,42vw,570px);object-fit:contain;object-position:center;filter:drop-shadow(0 28px 38px rgba(0,0,0,.65))}
 @keyframes yachtCruise{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(12px,-7px,0)}}
 .bottom-area{position:relative;z-index:35;flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.9fr);align-items:stretch;gap:16px;width:min(90%,1500px);margin:0 auto 24px}
 .booking-panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 54px;align-items:stretch;gap:5px;min-width:0;padding:10px;border:1px solid rgba(255,255,255,.2);border-radius:17px;background:rgba(6,21,32,.82);backdrop-filter:blur(16px);box-shadow:0 14px 38px rgba(0,0,0,.25)}
@@ -73,7 +72,7 @@ footer p{margin:9px 0 0;color:#aebdc7;font-size:11px;letter-spacing:0}footer a{c
 @media(max-width:1180px) and (min-width:701px){
  .site-nav{grid-template-columns:minmax(180px,1fr) auto auto;gap:15px;padding-inline:25px}.nav-links{gap:14px}.nav-links a{font-size:9px}
  .hero-section{height:auto;min-height:900px}.hero-main{width:92%;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);padding-top:205px;padding-bottom:145px}
- .hero-copy h2{font-size:clamp(40px,4.5vw,58px)} .hero-description{font-size:13px}.bottom-area{grid-template-columns:minmax(0,1fr);margin-top:auto}.featured-strip{display:flex;overflow-x:auto}.featured-card{flex:1 0 220px}
+ .hero-copy h2{font-size:clamp(42px,5vw,58px)}.bottom-area{grid-template-columns:minmax(0,1fr);margin-top:auto}.featured-strip{display:flex;overflow-x:auto}.featured-card{flex:1 0 220px}
  .experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
@@ -88,7 +87,7 @@ footer p{margin:9px 0 0;color:#aebdc7;font-size:11px;letter-spacing:0}footer a{c
  .hero-background{background-position:58% center}.hero-shade{background:linear-gradient(180deg,rgba(4,14,23,.42),rgba(4,14,23,.12) 32%,rgba(4,14,23,.88) 72%,#07131d)}
  .horizon-mask{top:17%;height:28%;z-index:5}.rising-text-wrapper{padding:0 4px 5px}.giant-tanzania{font-size:clamp(49px,13.7vw,90px);letter-spacing:.005em}.sub-cruising{font-size:clamp(10px,2.5vw,16px);letter-spacing:.2em;margin-top:8px}
  .hero-main{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:90%;padding:clamp(185px,52vw,250px) 0 10px;margin:0 auto}
- .hero-copy{order:1;max-width:none;padding:0}.eyebrow{margin-bottom:15px}.eyebrow span{font-size:8px;padding:8px 10px}.hero-copy h2{font-size:clamp(42px,11.5vw,64px);line-height:.98;margin-bottom:14px}.hero-description{font-size:12px;margin-bottom:18px}
+ .hero-copy{order:1;max-width:none;padding:0}.eyebrow{margin-bottom:15px}.eyebrow span{font-size:8px;padding:8px 10px}.hero-copy h2{font-size:clamp(42px,11.5vw,64px);line-height:.98;margin-bottom:18px}
  .hero-actions{gap:8px}.btn-coral,.btn-glass{min-height:42px;padding-inline:14px;font-size:8px}
  .yacht-stage{order:2;width:112%;max-width:none;margin:-2px 0 0 -6%;min-height:0;animation-duration:8s}.yacht-stage img{width:100%;max-height:none}
  .bottom-area{display:flex;flex-direction:column;width:90%;gap:10px;margin:10px auto 0}

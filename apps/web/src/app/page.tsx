@@ -104,6 +104,13 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    slides.forEach(({ image }) => {
+      const preloadImage = new window.Image();
+      preloadImage.src = image;
+    });
+  }, []);
+
+  useEffect(() => {
     if (lastSlide.current === slide) return;
     setPreviousSlide(lastSlide.current);
     lastSlide.current = slide;

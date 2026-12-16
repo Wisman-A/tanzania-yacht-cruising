@@ -64,3 +64,6 @@
  .enquiry-intro h2{font-size:52px}
  .footer{padding:40px 20px 20px}
 }
+
+/* Prevent the intro overlay from remaining visible when the OS requests reduced motion. */
+@media(prefers-reduced-motion:reduce){.loader{display:none!important;visibility:hidden!important;opacity:0!important}}

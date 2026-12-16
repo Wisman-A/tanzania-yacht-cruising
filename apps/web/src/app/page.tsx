@@ -121,7 +121,8 @@ export default function HomePage() {
         <div className="hero-main">
           <div className="hero-copy" id="hero-left">
             <div className="eyebrow"><span>PRIVATE BOAT &amp; YACHT CHARTERS IN TANZANIA</span></div>
-            <h2>FIND YOUR<br />ESCAPE,<br />LIVE IT TODAY.</h2>
+            <h2>FIND YOUR ESCAPE,<br />LIVE IT TODAY.</h2>
+            <p className="hero-description">Furahia safari ya bahari kwenye Bahari ya Hindi ukiwa na catamaran ya kisasa, mawimbi tulivu, na huduma za kipekee.</p>
             <div className="hero-actions"><a className="btn-coral" href="#fleet">EXPLORE OUR FLEET</a><a className="btn-glass" href="#experiences">DISCOVER EXPERIENCES</a></div>
           </div>
           <div className="yacht-stage" id="yacht-wrapper">

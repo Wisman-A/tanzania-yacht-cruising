@@ -121,3 +121,16 @@
  .escape-image{min-height:430px}
 }
 @media(max-width:760px){.desktop-rail{display:none}}
+
+/* Smooth, deliberate hero slide transitions */
+.hero-bg{overflow:hidden;background:#07172a}
+.hero-bg img.hero-background-image{display:block;opacity:0;transform:scale(1.075);animation:hero-image-arrive 1.65s cubic-bezier(.2,.65,.25,1) forwards;will-change:opacity,transform}
+@keyframes hero-image-arrive{0%{opacity:0;transform:scale(1.075)}100%{opacity:1;transform:scale(1)}}
+.hero-copy{animation:hero-copy-arrive .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hero-copy-arrive{0%{opacity:0;transform:translate3d(0,18px,0);filter:blur(3px)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+.hero-slider-dots{gap:15px}
+.slider-dot{cursor:pointer;transition:width .3s ease,height .3s ease,background .3s ease,box-shadow .3s ease;outline-offset:5px}
+.slider-dot.active{width:10px;height:10px}
+@media(prefers-reduced-motion:reduce){
+ .hero-bg img.hero-background-image,.hero-copy{animation:none;opacity:1;transform:none;filter:none}
+}

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Tanzania Yacht Cruising | Find Your Escape",
-  description: "Discover private yacht charters, ocean celebrations and island experiences across Tanzania."
+  title: "Tanzania Yacht Cruising | Luxury Yacht Experiences",
+  description: "Discover private yacht charters, island escapes and unforgettable ocean experiences along the coast of Tanzania."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

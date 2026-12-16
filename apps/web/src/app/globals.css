@@ -92,3 +92,32 @@ footer{padding:28px clamp(16px,3vw,42px);display:flex;justify-content:space-betw
  .nav-book{padding:8px;font-size:7px}.mobile-menu-button{width:32px;height:32px}.hero-main{padding-top:180px}.hero-copy h2{font-size:clamp(2.45rem,11vw,3.1rem)}.giant-tanzania{font-size:13.2vw}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Hero depth: headline behind the moving yacht; sales copy stays in its own column */
+.hero-section{isolation:isolate}
+.horizon-mask{z-index:12;top:19%;height:37%;justify-content:flex-end}
+.rising-text-wrapper{position:relative;z-index:12}
+.giant-tanzania{font-size:clamp(4.4rem,13.2vw,13rem);white-space:nowrap}
+.sub-cruising{white-space:nowrap}
+.hero-main{position:relative;z-index:20;grid-template-columns:minmax(270px, .78fr) minmax(0,1.22fr);align-items:center;gap:clamp(12px,2vw,34px);padding-top:clamp(185px,23vh,255px)}
+.hero-copy{z-index:30;grid-column:1;grid-row:1;align-self:center;max-width:560px}
+.yacht-stage{z-index:22;grid-column:2;grid-row:1;position:relative;isolation:isolate;margin-left:-7%;width:107%;min-height:clamp(280px,35vw,490px);display:flex;align-items:center;justify-content:center;overflow:visible;animation:yachtCruise 7s ease-in-out infinite}
+.yacht-stage img{position:relative;z-index:23;width:115%;max-width:820px;max-height:clamp(300px,42vw,560px);object-fit:contain;object-position:center;filter:drop-shadow(0 24px 34px rgba(0,0,0,.62));}
+@keyframes yachtCruise{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(13px,-7px,0)}}
+.hero-copy h2{max-width:10ch}
+@media(max-width:1050px){
+ .hero-main{grid-template-columns:minmax(230px,.82fr) minmax(0,1.18fr);padding-top:205px}
+ .hero-copy{grid-column:1;grid-row:1}
+ .yacht-stage{grid-column:2;grid-row:1;width:110%;margin-left:-10%}
+}
+@media(max-width:680px){
+ .horizon-mask{top:19%;height:27%;z-index:12}
+ .giant-tanzania{font-size:clamp(3.15rem,13.8vw,5.8rem)}
+ .sub-cruising{font-size:clamp(.62rem,2.5vw,.88rem);letter-spacing:.2em}
+ .hero-main{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:clamp(185px,52vw,245px)}
+ .hero-copy{order:1;max-width:100%;z-index:30}
+ .hero-copy h2{max-width:9ch}
+ .yacht-stage{order:2;z-index:22;width:112%;min-height:0;margin:-4px 0 0 -6%;animation-duration:8s}
+ .yacht-stage img{width:100%;max-height:none}
+}
+@media(prefers-reduced-motion:reduce){.yacht-stage{animation:none}}

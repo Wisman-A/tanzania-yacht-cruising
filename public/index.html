@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tanzania Yacht Cruising</title>
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#06142b;--bg2:#0a2c4a;--ink:#f2f6fc;--muted:#a9b9d3;--line:rgba(255,255,255,.16);--green:#1e9e4a;--gold:#e3b559;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth;background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.disp{font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+.loader img{width:112px;height:112px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(227,181,89,.6);animation:ring 1.4s ease-out infinite}
+.ready .loader{opacity:0;visibility:hidden}
+@keyframes ring{to{box-shadow:0 0 0 38px rgba(227,181,89,0)}}
+header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(6,20,43,.55);backdrop-filter:blur(12px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
+.brand img{width:42px;height:42px;border-radius:50%;background:#fff}
+nav{display:flex;gap:22px;align-items:center}
+nav a:not(.btn){text-decoration:none;font-size:15px;color:#dbe6f7}
+nav a:not(.btn):hover{color:#fff;text-decoration:underline}
+.lang{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.btn{display:inline-block;border:0;cursor:pointer;font-weight:600;font-size:15px;line-height:1;padding:14px 22px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none}
+.btn:hover{background:#17863d}
+:is(.btn,a,button,input,select,textarea):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:linear-gradient(180deg,#0a1c44 0%,#1b5d8a calc(var(--hz,36%)*.62),#f5b885 var(--hz,36%),#e9ad7e calc(var(--hz,36%) + 5%),#0a3150 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block}
+.ready #gl{animation:fi 1.4s .3s both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.fb{display:none}.nogl #gl{display:none}.nogl .fb{display:block;position:absolute;left:0;right:0;margin-inline:auto;bottom:24%;width:min(92vw,56svh);z-index:2}
+.sun{position:absolute;left:57%;top:calc(var(--hz,36%) - 8%);width:min(95vw,800px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,196,110,.5),rgba(255,140,90,.16) 45%,transparent 70%);transform:translate3d(calc(var(--mx,0)*-12px),calc(var(--my,0)*-8px),0)}
+.word{position:absolute;left:0;right:0;top:calc(var(--hz,36%) - 13%);z-index:1;text-align:center;font-size:clamp(96px,26vw,380px);line-height:.85;margin:0;color:#fff;user-select:none;transform:translate3d(calc(var(--mx,0)*-24px),calc(var(--my,0)*-14px - var(--sy,0)*110px),0)}
+.boatw{position:absolute;left:50%;bottom:clamp(150px,22svh,210px);width:min(92vw,56svh);translate:-50% 0;transform:translate3d(calc(var(--mx,0)*18px),calc(var(--my,0)*8px + var(--sy,0)*40px),0) rotateY(calc(var(--mx,0)*10deg)) rotateX(calc(var(--my,0)*-4deg))}
+.boatw img{width:100%;filter:drop-shadow(0 34px 28px rgba(0,0,0,.4));animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -12px;rotate:-.7deg}}
+.waves{position:absolute;left:0;right:0;bottom:0;height:34svh;pointer-events:none}
+.waves svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:wv 14s linear infinite}
+.waves svg+svg{animation-duration:22s;animation-direction:reverse;height:80%}
+@keyframes wv{to{translate:-50% 0}}
+.dock{z-index:5;position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:5}
+.meta{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:14px}
+.tag{margin:0;max-width:34ch;font-size:17px;color:#e6eefb}
+.stat{text-align:right;line-height:1}
+.stat b{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:44px}
+.stat span{display:block;font-size:13px;color:#cfdbf0}
+.search{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:6px;background:#fff;border-radius:22px;padding:8px;color:#0a1b3d;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.search label{display:flex;flex-direction:column;padding:6px 16px;font-size:12px;color:#51607c;border-right:1px solid #e3e9f3}
+.search label:nth-child(3){border-right:0}
+.search select,.search input{border:0;background:transparent;font:600 15px/1.4 inherit;font-family:inherit;color:#0a1b3d;padding:2px 0;min-width:0}
+.search .btn{border-radius:16px;padding-inline:26px}
+.ready .word{animation:in 1.1s .15s both cubic-bezier(.2,.7,.2,1)}
+.ready .boatw{animation:in 1.2s .45s both cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
+.word,.boatw{opacity:0}
+section{padding:96px 0}
+h2{font-size:clamp(40px,7vw,86px);margin:0 0 22px;max-width:12ch}
+h2 em{font-style:normal;color:var(--gold)}
+.escape{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:600;font-size:14px}
+.pill[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.escape p{color:var(--muted);max-width:44ch;margin:0 0 26px;min-height:5em}
+.tilt{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+.panel{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.panel img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.panel img.f{opacity:0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.head h2{margin:0}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:20px;cursor:pointer}
+.arrows button:hover{background:rgba(255,255,255,.1)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(20px,calc((100vw - 1120px)/2)) 30px;scrollbar-width:none;perspective:1000px}
+.track::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 min(280px,74vw);height:400px;border-radius:24px;overflow:hidden;scroll-snap-align:center;background:var(--bg2);box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.card>img{width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,20,43,.85),transparent 45%)}
+.card span{position:absolute;left:20px;bottom:18px;z-index:2;font-family:"Anton",Impact,sans-serif;font-size:26px;text-transform:uppercase;line-height:1}
+.card.boat{background:linear-gradient(160deg,#0f4a55,#0a2c4a)}
+.card.boat>img{object-fit:contain;padding:30px 12px 70px;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 30px 20px rgba(0,0,0,.45))}
+.inside{position:relative;height:84svh;min-height:520px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0}
+.inside>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;transform:translate3d(0,calc(var(--iy,0)*60px),0)}
+.inside::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(6,20,43,.55)}
+.inside div{position:relative;z-index:2;padding:0 20px}
+.inside h2{max-width:none;margin:0 0 12px;font-size:clamp(70px,18vw,230px);color:transparent;-webkit-text-stroke:2px #fff}
+.inside p{max-width:46ch;margin:0 auto;color:#e6eefb;font-size:18px}
+.book{background:linear-gradient(135deg,#0b2a6b,#0a2c4a);border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+.book h2{font-size:clamp(36px,5vw,64px)}
+.book p{color:#cfdbf0}
+form.f{display:grid;gap:12px}
+form.f .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.f :is(input,select,textarea){width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font:inherit}
+form.f select option{color:#0a1b3d}
+form.f ::placeholder{color:#b9c7e2}
+form.f textarea{min-height:90px;resize:vertical}
+.note{font-size:13px}
+footer{padding:34px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media (max-width:860px){
+.word{top:calc(var(--hz,36%) - 7%)}
+.tag{max-width:24ch}
+nav a:not(.btn){display:none}
+.search{grid-template-columns:1fr 1fr;border-radius:20px}
+.search label{border-right:0;border-bottom:1px solid #e3e9f3}
+.search .btn{grid-column:span 2}
+.tag{font-size:15px}
+.stat b{font-size:34px}
+.escape,.book{grid-template-columns:1fr}
+.book{padding:30px 22px}
+.escape p{min-height:0}
+section{padding:68px 0}
+form.f .row{grid-template-columns:1fr}
+.boatw{bottom:clamp(250px,34svh,300px);width:min(94vw,44svh)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boatw img,.card.boat>img,.waves svg{animation:none}.ready .word,.ready .boatw{animation:none;opacity:1}}
+</style>
+<noscript><style>.loader{display:none}.word,.boatw{opacity:1}</style></noscript>
+</head>
+<body>
+<div class="loader" aria-hidden="true"><img data-img="logo" alt=""></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img data-img="logo" data-al="logo" alt=""><span>Tanzania Yacht Cruising</span></a>
+    <nav data-ar="nav" aria-label="">
+      <a href="#escape" data-i="n1"></a><a href="#gallery" data-i="n2"></a><a href="#inside" data-i="n3"></a>
+      <button class="lang" id="lang" type="button"></button>
+      <a class="btn" href="#book" data-i="n4"></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero" id="hero">
+    <div class="sun"></div>
+    <h1 class="word disp" aria-label="Tanzania">Tanzania</h1>
+    <canvas id="gl" aria-hidden="true"></canvas><img class="fb" data-img="cut" data-al="boat" alt="">
+    <div class="dock wrap">
+      <div class="meta">
+        <p class="tag" data-i="tag"></p>
+        <div class="stat"><b>25</b><span data-i="stat"></span></div>
+      </div>
+      <form class="search" id="quick" onsubmit="return go(event,'quick')">
+        <label><span data-i="l1"></span><select name="type"><option value="sunset" data-i="o_sunset"></option><option value="private" data-i="o_private"></option><option value="events" data-i="o_events"></option></select></label>
+        <label><span data-i="l2"></span><input type="date" name="date" required></label>
+        <label><span data-i="l3"></span><input type="number" name="guests" min="1" max="25" value="2" required></label>
+        <button class="btn" type="submit" data-i="req"></button>
+      </form>
+    </div>
+  </div>
+
+  <section id="escape">
+    <div class="wrap escape">
+      <div>
+        <h2 class="disp" data-i="h1"></h2>
+        <div class="pills" role="group" data-ar="pills" aria-label="">
+          <button class="pill" type="button" data-c="sunset" aria-pressed="true" data-i="o_sunset"></button>
+          <button class="pill" type="button" data-c="private" aria-pressed="false" data-i="o_private"></button>
+          <button class="pill" type="button" data-c="events" aria-pressed="false" data-i="o_events"></button>
+        </div>
+        <p id="desc" aria-live="polite"></p>
+        <a class="btn" href="#book" id="pickbtn" data-i="pick"></a>
+      </div>
+      <div class="panel tilt"><img id="pimg" data-img="hero" data-al="p_sunset" alt=""></div>
+    </div>
+  </section>
+
+  <section id="gallery" style="padding-top:0;padding-bottom:40px">
+    <div class="wrap head">
+      <h2 class="disp" data-i="h2"></h2>
+      <div class="arrows"><button type="button" id="prev" data-ar="prev" aria-label="">←</button><button type="button" id="next" data-ar="next" aria-label="">→</button></div>
+    </div>
+    <div class="track" id="track">
+      <div class="card tilt"><img data-img="g1" data-al="c1" alt="" loading="lazy"><span data-i="c1"></span></div>
+      <div class="card tilt"><img data-img="g2" data-al="c2" alt="" loading="lazy"><span data-i="c2"></span></div>
+      <div class="card tilt"><img data-img="hero" data-al="c4" alt="" loading="lazy"><span data-i="c4"></span></div>
+      <div class="card tilt"><img data-img="g3" data-al="c3" alt="" loading="lazy"><span data-i="c3"></span></div>
+    </div>
+  </section>
+
+  <section class="inside" id="inside">
+    <img data-img="g3" alt="">
+    <div><h2 class="disp" data-i="h3"></h2><p data-i="p3"></p></div>
+  </section>
+
+  <section id="book">
+    <div class="wrap book">
+      <div>
+        <h2 class="disp" data-i="h4"></h2>
+        <p data-i="p4"></p>
+        <p class="note"><span data-i="ig"></span> <a href="https://www.instagram.com/tanzania_yacht_cruising" target="_blank" rel="noopener">@tanzania_yacht_cruising</a></p>
+      </div>
+      <form class="f" id="full" onsubmit="return go(event,'full')">
+        <input name="name" data-p="ph1" placeholder="" required autocomplete="name">
+        <input type="email" name="email" data-p="ph4" placeholder="" autocomplete="email" inputmode="email">
+        <div class="row">
+          <select name="type" id="ftype" data-ar="l1" aria-label=""><option value="sunset" data-i="o_sunset"></option><option value="private" data-i="o_private"></option><option value="events" data-i="o_events"></option></select>
+          <input type="date" name="date" required data-ar="l2" aria-label="">
+        </div>
+        <input type="number" name="guests" min="1" max="25" data-p="ph2" placeholder="" required>
+        <textarea name="msg" data-p="ph3" placeholder=""></textarea>
+        <button class="btn" type="submit" data-i="send"></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img data-img="logo" alt="" style="width:36px;height:36px"><span>Tanzania Yacht Cruising</span></a>
+    <span>© <span id="yr"></span> Tanzania Yacht Cruising</span>
+    <a href="https://www.instagram.com/tanzania_yacht_cruising" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

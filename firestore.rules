@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// Firestore Security Rules — Tanzania Yacht Cruising
+// Public catalog (fleet, routes, packages, experiences, settings) is world-readable,
+// writable by admins only. Bookings are written exclusively by the Cloudflare Worker
+// (Firebase Admin SDK bypasses these rules); direct client writes are denied.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.admin == true;
+    }
+
+    // ---- Public catalog ----
+    match /fleet/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /routes/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /packages/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /experiences/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---- Bookings: API (Worker) writes only; admins can read/manage ----
+    match /bookings/{bookingId} {
+      allow read: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // ---- Reviews: anyone reads approved; signed-in users submit pending only ----
+    match /reviews/{reviewId} {
+      allow read: if resource.data.status == 'approved' || isAdmin();
+      allow create: if isSignedIn()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // ---- Users: own profile; admins read all ----
+    match /users/{uid} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+      allow read, write: if isAdmin();
+    }
+
+    // ---- Default deny ----
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tanzania-yacht-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "SITE_ORIGIN": "https://tanzania-yacht-cruising.web.app"
+  }
+  // Secrets (weka kwa `npx wrangler secret put FIREBASE_SERVICE_ACCOUNT_JSON` ndani ya worker/,
+  // au Cloudflare Dashboard → Workers & Pages → tanzania-yacht-api → Settings → Variables and Secrets):
+  //   FIREBASE_SERVICE_ACCOUNT_JSON — service account ya Firebase (JSON string, mstari mmoja)
+  //   ALLOWED_ORIGINS — (optional) origins za ziada zilizotenganishwa kwa koma,
+  //                     mf. "https://tanzania-yacht-cruising.firebaseapp.com,https://tanzaniayachtcruising.co.tz"
+}

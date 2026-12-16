@@ -1,0 +1,15 @@
+{
+  "name": "tanzania-yacht-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker API for Tanzania Yacht Cruising booking system",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}

@@ -94,3 +94,30 @@
   .hero-copy h1{font-size:118px}
   .escape-section,.featured-section,.services-section{padding-top:76px;padding-bottom:76px}
 }
+
+/* Desktop section rail and editorial desktop composition */
+.desktop-rail{position:fixed;z-index:30;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:17px;padding:18px 13px;border:1px solid rgba(255,255,255,.12);border-radius:28px;background:rgba(7,19,34,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.rail-caption{font-size:8px;letter-spacing:2px;color:#8ea3b8;margin:0 0 2px}
+.rail-link{display:flex;align-items:center;gap:9px;min-height:17px;color:#9aafc3;text-decoration:none}
+.rail-number{font-size:8px;letter-spacing:1px;opacity:.7}
+.rail-label{font-size:8px;letter-spacing:1.2px;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .28s ease,opacity .28s ease}
+.rail-link:hover .rail-label,.rail-link.active .rail-label{max-width:90px;opacity:1}
+.rail-link i{display:block;width:6px;height:6px;border-radius:50%;background:#71849a;transition:all .25s ease}
+.rail-link.active i{width:8px;height:8px;background:var(--accent);box-shadow:0 0 12px #e8552d88}
+@media(min-width:761px){
+ .nav{padding-left:5.5%;padding-right:5.5%}
+ .hero-content{max-width:1320px;padding-left:80px;padding-right:80px}
+ .hero-copy{max-width:1050px}
+ .hero-copy h1{font-size:clamp(86px,9vw,136px)}
+ .hero-subtitle{font-size:15px}
+ .hero-tagline{font-size:17px}
+ .hero-stats{gap:72px}
+ .services-container,.escape-container,.featured-section{max-width:1320px;margin-left:auto;margin-right:auto}
+ .services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .yachts-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .service-card,.yacht-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+ .service-card:hover,.yacht-card:hover{transform:translateY(-7px);border-color:#e8552d66;box-shadow:0 20px 50px #0003}
+ .escape-container{grid-template-columns:1fr 1fr;align-items:center}
+ .escape-image{min-height:430px}
+}
+@media(max-width:760px){.desktop-rail{display:none}}

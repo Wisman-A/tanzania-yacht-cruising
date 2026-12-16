@@ -27,6 +27,7 @@ export default function HomePage() {
   const [slide, setSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState("");
+  const [activeSection, setActiveSection] = useState("home");
   const current = slides[slide];
 
   useEffect(() => {
@@ -88,6 +89,17 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    const ids = ["home", "services", "about", "yachts", "contact"];
+    const nodes = ids.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: "-28% 0px -48% 0px", threshold: [0, .15, .35, .6] });
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const timer = window.setInterval(() => setSlide(v => (v + 1) % slides.length), 6000);
     return () => window.clearInterval(timer);
   }, []);
@@ -113,6 +125,14 @@ export default function HomePage() {
 
   return <main className="ocean-site">
     <div className="loader" aria-hidden="true"><b>TANZANIA YACHT CRUISING</b><span><i/></span></div>
+    <aside className="desktop-rail" aria-label="Page sections">
+      <span className="rail-caption">EXPLORE</span>
+      {[
+        ["home","01","HOME"],["services","02","SERVICES"],["about","03","ABOUT"],["yachts","04","EXPERIENCES"],["contact","05","CONTACT"]
+      ].map(([id,num,label]) => <a key={id} href={`#${id}`} className={activeSection===id?"rail-link active":"rail-link"} aria-label={label}>
+        <span className="rail-number">{num}</span><span className="rail-label">{label}</span><i/>
+      </a>)}
+    </aside>
     <nav className="nav">
       <a href="#home" className="nav-logo"><span className="logo-mark">✦</span><span>TANZANIA<small>YACHT CRUISING</small></span></a>
       <ul className={menuOpen ? "nav-links open" : "nav-links"}>

@@ -203,7 +203,7 @@ export default function HomePage() {
 
   return <main className="ocean-site">
     {introVisible && <div className={`cinematic-intro${introLeaving ? " is-leaving" : ""}`} aria-label="Luxury in Mbudya Island">
-      <div className="cinematic-intro-photo" />
+      <img className="cinematic-intro-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Mbudya_Island_3.jpg/1280px-Mbudya_Island_3.jpg" alt="" aria-hidden="true" fetchPriority="high" decoding="async" />
       <div className="cinematic-intro-shade" />
       <img
         className="cinematic-intro-logo"

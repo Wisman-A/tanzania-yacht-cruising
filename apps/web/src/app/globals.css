@@ -3005,3 +3005,80 @@ html, body, button, input, select, textarea,
 @media(max-width:760px){.experience-inline-detail{grid-template-columns:1fr;margin-top:18px;border-radius:15px}.experience-inline-visual,.experience-inline-visual img{min-height:230px;height:230px}.experience-inline-image-copy{left:20px;bottom:22px}.experience-inline-content{padding:23px 20px 25px}.experience-detail-analysis{grid-template-columns:1fr;gap:17px;margin-top:19px;padding-top:16px}.experience-detail-actions{align-items:flex-start;flex-direction:column}.experience-detail-actions .btn-primary{width:100%}.experience-card-open{opacity:1;transform:none}}
 @media(max-width:420px){.experience-inline-visual,.experience-inline-visual img{min-height:195px;height:195px}.experience-inline-image-copy h3{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.experience-inline-detail,.experience-inline-content,.experience-inline-visual img{animation:none!important}.experience-photo-clickable img,.experience-card-open{transition:none!important}}
+
+
+/* PC fix: the inline experience detail spans the full escape-section grid. */
+.escape-container > .experience-inline-detail {
+  grid-column:1 / -1 !important;
+  width:100%;
+  min-width:0;
+  justify-self:stretch;
+}
+@media (min-width:761px) {
+  .escape-container > .experience-inline-detail {
+    grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+    min-height:390px;
+  }
+  .escape-container > .experience-inline-detail .experience-inline-visual {
+    min-height:430px;
+  }
+}
+
+/* Scroll-triggered cinematic reveal for DISCOVER THE OCEAN / EXPERIENCE MORE. */
+.escape-header > .section-kicker,
+.escape-header > h2,
+.escape-header > .section-description,
+.escape-header > .escape-options {
+  opacity:0;
+  transform:translate3d(0,42px,0) rotateX(7deg);
+  filter:blur(9px);
+  transform-origin:50% 100%;
+  transition:opacity 1.05s cubic-bezier(.18,.72,.22,1),
+             transform 1.15s cubic-bezier(.18,.72,.22,1),
+             filter 1.05s ease;
+}
+.escape-header > .section-kicker { transition-delay:.04s; }
+.escape-header > h2 { transition-delay:.16s; }
+.escape-header > .section-description { transition-delay:.31s; }
+.escape-header > .escape-options { transition-delay:.46s; }
+.escape-header.is-in-view > .section-kicker,
+.escape-header.is-in-view > h2,
+.escape-header.is-in-view > .section-description,
+.escape-header.is-in-view > .escape-options {
+  opacity:1;
+  transform:translate3d(0,0,0) rotateX(0);
+  filter:blur(0);
+}
+.escape-header.is-in-view > h2 {
+  text-shadow:0 12px 36px rgba(0,0,0,.16);
+}
+.escape-header.is-in-view > .escape-options article {
+  animation:escapeOptionRise .95s cubic-bezier(.18,.72,.22,1) both;
+}
+.escape-header.is-in-view > .escape-options article:nth-child(2) {
+  animation-delay:.18s;
+}
+@keyframes escapeOptionRise {
+  from { opacity:0; transform:translate3d(0,22px,0) rotateY(-5deg); }
+  to { opacity:1; transform:translate3d(0,0,0) rotateY(0); }
+}
+@media (max-width:760px) {
+  .escape-header > .section-kicker,
+  .escape-header > h2,
+  .escape-header > .section-description,
+  .escape-header > .escape-options {
+    transform:translate3d(0,28px,0);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .escape-header > .section-kicker,
+  .escape-header > h2,
+  .escape-header > .section-description,
+  .escape-header > .escape-options {
+    opacity:1;
+    transform:none;
+    filter:none;
+    transition:none;
+  }
+  .escape-header.is-in-view > .escape-options article { animation:none; }
+}

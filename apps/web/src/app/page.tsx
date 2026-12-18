@@ -212,7 +212,7 @@ export default function HomePage() {
             aria-current={index === activeYachtIndex ? "true" : undefined}
           >
             <div className="yacht-card-image"><img src={y.image} alt={y.name} loading={index < 3 ? "eager" : "lazy"}/><span className="yacht-card-badge">{y.badge}</span></div>
-            <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><button type="button" onClick={event => { event.stopPropagation(); setSelectedYacht(y.name); setBookingOpen(true); }} className="book-now">BOOK THIS YACHT <span>↗</span></button></div>
+            <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><button type="button" onClick={event => { event.stopPropagation(); setSelectedYacht(y.name); setBookingOpen(true); }} className="book-now">BOOK THIS YACHT</button></div>
           </article>)}
         </div>
       </div>

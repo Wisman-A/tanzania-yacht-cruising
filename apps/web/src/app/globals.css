@@ -3126,3 +3126,59 @@ html, body, button, input, select, textarea,
 @media (prefers-reduced-motion:reduce) {
   .escape-container > .experience-inline-detail { animation:none !important; }
 }
+
+
+/* Experience detail popup: consistent centred overlay on desktop and mobile. */
+.escape-container > .experience-inline-detail {
+  position:fixed !important;
+  z-index:10050 !important;
+  top:50% !important;
+  left:50% !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:min(1080px,calc(100vw - 64px)) !important;
+  max-width:1080px !important;
+  max-height:88vh !important;
+  max-height:88dvh !important;
+  margin:0 !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  transform:translate(-50%,-50%);
+  grid-template-columns:minmax(0,1.02fr) minmax(0,1fr) !important;
+  box-shadow:0 0 0 100vmax rgba(2,9,15,.78),0 28px 85px rgba(0,0,0,.58) !important;
+  animation:experienceDetailPopupIn .45s cubic-bezier(.16,.78,.2,1) both !important;
+}
+.escape-container > .experience-inline-detail .experience-inline-visual,
+.escape-container > .experience-inline-detail .experience-inline-visual img {
+  min-height:430px !important;
+}
+.escape-container > .experience-inline-detail .experience-inline-content {
+  align-self:start !important;
+}
+@keyframes experienceDetailPopupIn {
+  from { opacity:0; transform:translate(-50%,-46%) scale(.97); filter:blur(6px); }
+  to { opacity:1; transform:translate(-50%,-50%) scale(1); filter:blur(0); }
+}
+@media (max-width:760px) {
+  .escape-container > .experience-inline-detail {
+    width:calc(100vw - 24px) !important;
+    max-width:560px !important;
+    max-height:88dvh !important;
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .escape-container > .experience-inline-detail .experience-inline-visual,
+  .escape-container > .experience-inline-detail .experience-inline-visual img {
+    min-height:190px !important;
+    height:190px !important;
+  }
+  .escape-container > .experience-inline-detail .experience-inline-content {
+    padding:21px 18px 23px !important;
+  }
+  .escape-container > .experience-inline-detail .experience-detail-analysis {
+    grid-template-columns:1fr !important;
+    gap:15px !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .escape-container > .experience-inline-detail { animation:none !important; }
+}

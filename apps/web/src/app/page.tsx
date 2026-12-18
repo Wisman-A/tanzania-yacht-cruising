@@ -27,6 +27,10 @@ export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState("");
   const [selectedYacht, setSelectedYacht] = useState("");
+  const [activeYachtIndex, setActiveYachtIndex] = useState(0);
+  const yachtTrackRef = useRef<HTMLDivElement>(null);
+  const yachtCardRefs = useRef<(HTMLElement | null)[]>([]);
+  const yachtDrag = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
   const [bookingBusy, setBookingBusy] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -38,6 +42,44 @@ export default function HomePage() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  function goToYacht(index: number) {
+    const next = (index + yachts.length) % yachts.length;
+    setActiveYachtIndex(next);
+    const track = yachtTrackRef.current;
+    const card = yachtCardRefs.current[next];
+    if (track && card) {
+      track.scrollTo({
+        left: card.offsetLeft - (track.clientWidth - card.clientWidth) / 2,
+        behavior: "smooth"
+      });
+    }
+  }
+
+  function handleYachtScroll() {
+    const track = yachtTrackRef.current;
+    if (!track) return;
+    const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+    let closest = 0;
+    let distance = Number.POSITIVE_INFINITY;
+    yachtCardRefs.current.forEach((card, index) => {
+      if (!card) return;
+      const cardCenter = card.getBoundingClientRect().left + card.clientWidth / 2;
+      const currentDistance = Math.abs(center - cardCenter);
+      if (currentDistance < distance) {
+        distance = currentDistance;
+        closest = index;
+      }
+    });
+    setActiveYachtIndex(current => current === closest ? current : closest);
+  }
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (!yachtDrag.current.active) goToYacht(activeYachtIndex + 1);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, [activeYachtIndex]);
 
   useEffect(() => {
     const ids = ["home", "yachts", "about", "contact"];
@@ -154,12 +196,55 @@ export default function HomePage() {
       <div className="escape-image reveal"><img className="parallax-img" src="https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=1100&q=85" alt="Luxury yacht at sea"/></div>
     </div></section>
 
-    <section className="featured-section" id="yachts">
-      <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">VYOMBO VYETU NA CHARTERS</h2></div></div>
-      <div className="yachts-grid">{yachts.map(y=><article className="yacht-card reveal" key={y.badge}>
-        <div className="yacht-card-image"><img src={y.image} alt={y.name} loading="lazy"/><span className="yacht-card-badge">{y.badge}</span></div>
-        <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><button type="button" onClick={()=>{setSelectedYacht(y.name);setBookingOpen(true);}} className="book-now">BOOK NOW <span>↗</span></button></div>
-      </article>)}</div>
+    <section className="featured-section yacht-showcase" id="yachts">
+      <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">CHOOSE YOUR YACHT</h2><p className="fleet-intro">Swipe or drag to explore the fleet, then book your preferred yacht.</p></div></div>
+      <div className="yacht-carousel-controls">
+        <button type="button" aria-label="Previous yacht" onClick={() => goToYacht(activeYachtIndex - 1)}>←</button>
+        <span>{String(activeYachtIndex + 1).padStart(2, "0")} <i>/</i> {String(yachts.length).padStart(2, "0")}</span>
+        <button type="button" aria-label="Next yacht" onClick={() => goToYacht(activeYachtIndex + 1)}>→</button>
+      </div>
+      <div
+        className="yachts-carousel"
+        ref={yachtTrackRef}
+        onScroll={handleYachtScroll}
+        onPointerDown={event => {
+          if (event.pointerType !== "mouse" || (event.target as HTMLElement).closest("button")) return;
+          const track = yachtTrackRef.current;
+          if (!track) return;
+          yachtDrag.current = { active: true, startX: event.clientX, startScroll: track.scrollLeft, moved: false };
+          track.setPointerCapture(event.pointerId);
+          track.classList.add("is-dragging");
+        }}
+        onPointerMove={event => {
+          const drag = yachtDrag.current;
+          const track = yachtTrackRef.current;
+          if (!drag.active || !track) return;
+          const delta = event.clientX - drag.startX;
+          if (Math.abs(delta) > 5) drag.moved = true;
+          track.scrollLeft = drag.startScroll - delta;
+        }}
+        onPointerUp={() => {
+          yachtDrag.current.active = false;
+          yachtTrackRef.current?.classList.remove("is-dragging");
+        }}
+        onPointerCancel={() => {
+          yachtDrag.current.active = false;
+          yachtTrackRef.current?.classList.remove("is-dragging");
+        }}
+      >
+        <div className="yachts-track">
+          {yachts.map((y, index) => <article
+            className={index === activeYachtIndex ? "yacht-card reveal is-active" : "yacht-card reveal"}
+            key={y.badge}
+            ref={element => { yachtCardRefs.current[index] = element; }}
+            onClick={() => { if (index !== activeYachtIndex) goToYacht(index); }}
+            aria-current={index === activeYachtIndex ? "true" : undefined}
+          >
+            <div className="yacht-card-image"><img src={y.image} alt={y.name} loading={index < 3 ? "eager" : "lazy"}/><span className="yacht-card-badge">{y.badge}</span></div>
+            <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><button type="button" onClick={event => { event.stopPropagation(); setSelectedYacht(y.name); setBookingOpen(true); }} className="book-now">BOOK THIS YACHT <span>↗</span></button></div>
+          </article>)}
+        </div>
+      </div>
     </section>
 
     <section className="interior-section" id="experiences"><img src="https://images.unsplash.com/photo-1600077106724-9467e0ee9363?w=1920&q=85" alt="Luxury yacht interior" className="interior-image parallax-img"/><div className="interior-overlay"><div className="interior-content reveal"><p className="section-kicker">DISCOVER THE CALM OF THE OCEAN</p><h2>Experience <em>Exceptional</em> Luxury</h2><p>Step away from the everyday and discover the beauty of the Indian Ocean. Every journey begins with your idea of the perfect escape.</p><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>Book now ↗</button></div></div></section>

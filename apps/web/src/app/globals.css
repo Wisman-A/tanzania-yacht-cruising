@@ -366,3 +366,38 @@ html{scroll-behavior:auto!important;scroll-padding-top:86px}
  .yachts-carousel{scroll-behavior:auto}
  .yachts-carousel .yacht-card,.yachts-carousel .yacht-card.is-active{transition:none}
 }
+
+
+/* Homepage opening: yacht booking cards appear immediately below the fixed header */
+.yacht-showcase{position:relative;z-index:2;padding-top:112px!important;padding-bottom:22px!important;background:linear-gradient(180deg,#071321 0%,#0a1928 100%)}
+.yacht-showcase>.section-header{margin-bottom:0}
+.yacht-showcase .section-kicker{margin-bottom:8px}
+.yacht-showcase .section-header h2{font-size:clamp(25px,3vw,38px);letter-spacing:-.7px;margin:0}
+.yacht-showcase .fleet-intro{margin-top:7px}
+.yacht-carousel-controls{margin-top:12px}
+.yachts-carousel{padding-top:28px;padding-bottom:36px}
+.yachts-track{gap:30px}
+.yachts-carousel .yacht-card{flex-basis:min(76vw,470px);width:min(76vw,470px);transform:scale(.82);opacity:.42}
+.yachts-carousel .yacht-card.is-active{transform:scale(1.06);opacity:1}
+.yachts-carousel .yacht-card-image{height:clamp(230px,27vw,330px)!important}
+.yachts-carousel .yacht-card-body{padding:23px 26px 25px}
+.yachts-carousel .yacht-card-body h3{font-size:clamp(17px,1.65vw,23px)}
+.yachts-carousel .yacht-card-body>p{font-size:14px;line-height:1.7!important}
+@media(min-width:761px){
+ .yacht-showcase{padding-top:112px!important}
+ .yachts-track{padding-left:calc((100vw - min(76vw,470px))/2);padding-right:calc((100vw - min(76vw,470px))/2)}
+}
+@media(max-width:760px){
+ .yacht-showcase{padding-top:82px!important;padding-bottom:8px!important}
+ .yacht-showcase>.section-header{width:calc(100% - 34px)}
+ .yacht-showcase .section-header h2{font-size:25px}
+ .yacht-carousel-controls{width:calc(100% - 34px);margin-top:10px}
+ .yachts-carousel{padding-top:24px;padding-bottom:28px}
+ .yachts-track{gap:14px;padding-left:9vw;padding-right:9vw}
+ .yachts-carousel .yacht-card{flex-basis:84vw;width:84vw;transform:scale(.88)}
+ .yachts-carousel .yacht-card.is-active{transform:scale(1.035)}
+ .yachts-carousel .yacht-card-image{height:clamp(210px,57vw,270px)!important}
+ .yachts-carousel .yacht-card-body{padding:17px 17px 18px}
+ .yachts-carousel .yacht-card-body h3{font-size:16px}
+ .yachts-carousel .yacht-card-body>p{font-size:13px}
+}

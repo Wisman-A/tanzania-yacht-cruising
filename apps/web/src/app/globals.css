@@ -2263,3 +2263,19 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 @media (prefers-reduced-motion: reduce) {
   .hero-yacht-foreground { animation: none !important; }
 }
+
+
+/* Align the transparent vessel cutout with the exact crop used by its photo. */
+.hero-yacht-foreground {
+  object-position: center 64% !important;
+  filter: brightness(.97) saturate(1.04) contrast(1.02) !important;
+}
+@media (min-width:641px) and (max-width:1024px) {
+  .hero-yacht-foreground { object-position: center 82% !important; }
+}
+@media (max-width:640px) {
+  .hero-yacht-foreground {
+    object-position: center 82% !important;
+    filter: brightness(.98) saturate(1.05) !important;
+  }
+}

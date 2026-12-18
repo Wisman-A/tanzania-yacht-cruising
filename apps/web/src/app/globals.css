@@ -2288,30 +2288,64 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
   }
 }
 
-/* Standalone centered yacht title with a clean entrance on every slide. */
+/* Separate, restrained yacht title and supporting details. */
 .hero-content {
-  display:flex!important; flex-direction:column!important; align-items:center!important;
-  justify-content:center!important; gap:clamp(16px,2.2vh,26px)!important; text-align:center!important;
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:1200px!important;
+  margin:0 auto!important;
+  padding-left:24px!important;
+  padding-right:24px!important;
+  text-align:center!important;
 }
 .hero-yacht-title {
-  display:block!important; width:100%!important; max-width:1200px!important;
-  margin:0 auto!important; text-align:center!important;
-  font-size:clamp(3rem,7.2vw,7.2rem)!important; line-height:.94!important;
-  animation:yachtTitleEnter .85s cubic-bezier(.2,.75,.25,1) both!important;
-  will-change:opacity,transform,filter;
+  display:block!important;
+  width:100%!important;
+  max-width:1000px!important;
+  margin:0 auto 26px!important;
+  text-align:center!important;
+  font-size:clamp(2.5rem,5.2vw,5rem)!important;
+  line-height:.98!important;
+  animation:yachtTitleEnter .75s ease both!important;
+  will-change:opacity,transform;
 }
-.hero-copy { width:100%!important; max-width:760px!important; margin:0 auto!important; text-align:center!important; }
-.hero-details { width:100%!important; max-width:760px!important; margin:0 auto!important; text-align:center!important; }
-.hero-copy .hero-subtitle,.hero-copy .hero-tagline { text-align:center!important; }
+.hero-copy {
+  display:block!important;
+  width:100%!important;
+  max-width:760px!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+.hero-details {
+  display:block!important;
+  width:100%!important;
+  max-width:760px!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+.hero-copy .hero-subtitle,
+.hero-copy .hero-tagline { text-align:center!important; }
 .hero-buttons { justify-content:center!important; }
 @keyframes yachtTitleEnter {
-  0% { opacity:0; transform:translate3d(0,24px,0) scale(.97); filter:blur(9px); }
-  65% { opacity:1; filter:blur(0); }
-  100% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+  from { opacity:0; transform:translateY(14px); }
+  to { opacity:1; transform:translateY(0); }
 }
 @media(max-width:760px) {
-  .hero-content { width:100%!important; max-width:100%!important; gap:12px!important; }
-  .hero-yacht-title { width:100%!important; max-width:100%!important; font-size:clamp(2.5rem,10vw,4.8rem)!important; line-height:.96!important; margin:0 auto!important; }
+  .hero-content {
+    width:100%!important;
+    max-width:100%!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }
+  .hero-yacht-title {
+    max-width:100%!important;
+    margin:0 auto 18px!important;
+    font-size:clamp(2rem,8vw,3.5rem)!important;
+    line-height:1!important;
+  }
   .hero-copy,.hero-details { width:100%!important; max-width:100%!important; }
 }
-@media(prefers-reduced-motion:reduce) { .hero-yacht-title { animation:none!important; } }
+@media(prefers-reduced-motion:reduce) {
+  .hero-yacht-title { animation:none!important; }
+}

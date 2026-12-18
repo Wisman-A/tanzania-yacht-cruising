@@ -12,6 +12,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Mbudya_Island_3.jpg/1600px-Mbudya_Island_3.jpg" fetchPriority="high" />
+      </head>
       <body>{children}</body>
     </html>
   );

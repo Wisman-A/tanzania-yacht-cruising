@@ -159,14 +159,8 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    slides.forEach(({ image }) => {
-      const preloadImage = new window.Image();
-      preloadImage.referrerPolicy = "no-referrer";
-      preloadImage.decoding = "async";
-      preloadImage.src = image;
-    });
-  }, []);
+  // Do not download the entire yacht gallery on first load.
+  // The active hero image is already loaded eagerly; the next slide loads on demand.
 
   useEffect(() => {
     const timer = window.setInterval(() => changeSlide(1), 5000);

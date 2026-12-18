@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const slides = [
-  { name: "TANZANIA", image: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=1920&q=85", subtitle: "BAHARI YA HINDI, KWA MTINDO MPYA", tagline: "Safari yako binafsi katika pwani ya Tanzania" },
-  { name: "ZANZIBAR", image: "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=1920&q=85", subtitle: "UHURU WA AINA YA PEKEE", tagline: "Gundua visiwa, fukwe zilizojificha na bahari wazi" },
-  { name: "BAHARI", image: "https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1920&q=85", subtitle: "ANASA KWA CHAGUO LAKO", tagline: "Fanya kila dakika baharini iwe ya kukumbukwa" }
+  { name: "TANZANIA", image: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=1920&q=85", subtitle: "A NEW WAY TO EXPERIENCE THE INDIAN OCEAN", tagline: "Your private escape along the coast of Tanzania" },
+  { name: "ZANZIBAR", image: "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=1920&q=85", subtitle: "FREEDOM LIKE NO OTHER", tagline: "Discover islands, hidden beaches and open waters" },
+  { name: "BAHARI", image: "https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1920&q=85", subtitle: "LUXURY, YOUR WAY", tagline: "Make every moment at sea unforgettable" }
 ];
 const yachts = [
   { name: "MISSBEVIOUR CATAMARAN", description: "Wageni 20 · Safari ya nusu siku, siku nzima au kukaa ndani ya boti.", image: "https://cdn3.take.app/media/cmh1tlwya000004l13hp97nf6.jpg?width=1400", badge: "01" },
@@ -13,9 +13,9 @@ const yachts = [
   { name: "BUTTFLY CATAMARANI", description: "Wageni 25 · Safari ya nusu siku, siku nzima au saa 24.", image: "https://cdn3.take.app/media/cmh3ibken000004lc8tg46ndu.jpeg?width=1400", badge: "03" },
   { name: "ALBION CATAMARANI", description: "Wageni 25 · Safari ya nusu siku, siku nzima au saa 24.", image: "https://cdn3.take.app/media/cmh3ko5n2000e04l27cradxj1.jpg?width=1400", badge: "04" },
   { name: "WAVE RIDE", description: "Wageni 10 · Safari ya siku nzima · Chakula kinapatikana.", image: "https://cdn3.take.app/media/cmh3j9ld8000104l1cxmzabdd.jpeg?width=1400", badge: "05" },
-  { name: "LUXURY SPEED BOAT", description: "Wageni 10 · Safari binafsi ya siku nzima · Kifurushi cha kawaida au cha daraja la juu.", image: "https://cdn3.take.app/media/cmh3jjp3j000004l736rg7p3g.jpg?width=1400", badge: "06" },
+  { name: "LUXURY SPEED BOAT", description: "Wageni 10 · Private charters ya siku nzima · Kifurushi cha kawaida au cha daraja la juu.", image: "https://cdn3.take.app/media/cmh3jjp3j000004l736rg7p3g.jpg?width=1400", badge: "06" },
   { name: "KOBA 2 SPEEDBOAT", description: "Wageni 5 · Safari ya boti binafsi · Chakula kinapatikana.", image: "https://cdn3.take.app/media/cmh3kvcaz000l04l2hzoi48s1.jpg?width=1400", badge: "07" },
-  { name: "PRIVATE BOAT", description: "Wageni 5 · Safari binafsi ya siku nzima · Kifurushi cha kawaida au cha daraja la juu.", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1400", badge: "08" }
+  { name: "PRIVATE BOAT", description: "Wageni 5 · Private charters ya siku nzima · Kifurushi cha kawaida au cha daraja la juu.", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1400", badge: "08" }
 ];
 
 export default function HomePage() {
@@ -95,12 +95,12 @@ export default function HomePage() {
         body: JSON.stringify(payload)
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Ombi la booking halikutumwa. Jaribu tena.");
-      setStatus("Tumepokea ombi lako. Namba ya kumbukumbu ni " + result.reference + ". Tutawasiliana nawe kuthibitisha upatikanaji.");
+      if (!response.ok) throw new Error(result.error || "Booking request failed. Please try again.");
+      setStatus("We received your request. Your reference number is " + result.reference + ". Our team will contact you to confirm availability.");
       formElement.reset();
       setSelectedYacht("");
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Hitilafu imetokea. Tafadhali jaribu tena.");
+      setStatus(error instanceof Error ? error.message : "Something went wrong. Please try again.");
     } finally {
       setBookingBusy(false);
     }
@@ -111,22 +111,22 @@ export default function HomePage() {
     <nav className="nav">
       <a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a>
       <ul className="nav-links desktop-nav-links">
-        <li><a href="#yachts">Vyombo</a></li><li><a href="#about">Maeneo</a></li><li><a href="#experiences">Safari</a></li><li><a href="#contact">Mawasiliano</a></li>
+        <li><a href="#yachts">Fleet</a></li><li><a href="#about">About</a></li><li><a href="#experiences">Experiences</a></li><li><a href="#contact">Contact</a></li>
       </ul>
       <div className="nav-actions">
-        <a href="#yachts" className="nav-compare">Vyombo</a>
+        <a href="#yachts" className="nav-compare">Fleet</a>
         <button type="button" className="nav-cta" onClick={()=>setBookingOpen(true)}>WEKA BOOKING</button>
       </div>
-      <button className="nav-toggle" aria-label={menuOpen ? "Funga menyu" : "Fungua menyu"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}><span/><span/><span/></button>
+      <button className="nav-toggle" aria-label={menuOpen ? "Close menu" : "Fungua menyu"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}><span/><span/><span/></button>
       {menuOpen && <div className="fleet-menu-backdrop" onClick={()=>setMenuOpen(false)}>
-        <section className="fleet-menu company-sidebar" role="dialog" aria-modal="true" aria-label="Menyu ya kampuni" onClick={event=>event.stopPropagation()}>
-          <div className="fleet-menu-heading"><div><p className="section-kicker">TANZANIA YACHT CRUISING</p><h2>MENYU YA <em>KAMPUNI</em></h2></div><button type="button" className="fleet-menu-close" aria-label="Funga menyu" onClick={()=>setMenuOpen(false)}>×</button></div>
+        <section className="fleet-menu company-sidebar" role="dialog" aria-modal="true" aria-label="Company menu" onClick={event=>event.stopPropagation()}>
+          <div className="fleet-menu-heading"><div><p className="section-kicker">TANZANIA YACHT CRUISING</p><h2>MENU</h2></div><button type="button" className="fleet-menu-close" aria-label="Close menu" onClick={()=>setMenuOpen(false)}>×</button></div>
           <nav className="company-sidebar-links">
-            <a href="#about" onClick={()=>setMenuOpen(false)}><b>Kuhusu kampuni</b><span>ifahamu huduma na safari zetu</span></a>
-            <a href="#yachts" onClick={()=>setMenuOpen(false)}><b>Vyombo vyetu</b><span>angalia yacht na boti tulizonazo</span></a>
-            <a href="#experiences" onClick={()=>setMenuOpen(false)}><b>Huduma na safari</b><span>chagua aina ya safari ya baharini</span></a>
-            <a href="#contact" onClick={()=>setMenuOpen(false)}><b>Mawasiliano</b><span>wasiliana na timu yetu</span></a>
-            <button type="button" onClick={()=>{setMenuOpen(false);setBookingOpen(true);}}>WEKA BOOKING <span>↗</span></button>
+            <a href="#about" onClick={()=>setMenuOpen(false)}>About us</a>
+            <a href="#yachts" onClick={()=>setMenuOpen(false)}>Our fleet</a>
+            <a href="#experiences" onClick={()=>setMenuOpen(false)}>Experiences</a>
+            <a href="#contact" onClick={()=>setMenuOpen(false)}>Contact</a>
+            <button type="button" onClick={()=>{setMenuOpen(false);setBookingOpen(true);}}>BOOK NOW <span>↗</span></button>
           </nav>
         </section>
       </div>}
@@ -135,42 +135,42 @@ export default function HomePage() {
     <section className="hero" id="home" onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={(event)=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHeroPaused(false);}}>
       <div className="hero-bg">
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true"/>}
-        <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht ikisafiri katika Bahari ya Hindi"/>
+        <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht cruising on the Indian Ocean"/>
       </div><div className="hero-overlay"/>
       <div className="hero-slider-dots">{slides.map((s,i)=><button key={s.name} aria-label={`Show slide ${i+1}`} className={slide===i?"slider-dot active":"slider-dot"} onClick={()=>setSlide(i)}/>)}</div>
       <div className="hero-content"><div className="hero-copy" key={current.name}>
-        <p className="hero-kicker">TANZANIA · BAHARI YA HINDI</p><h1>{current.name}</h1><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p>
-        <div className="hero-stats"><div><b>BINAFSI</b><small>SAFARI</small></div><div><b>BAHARI YA</b><small>HINDI</small></div><div><b>TANZANIA</b><small>PWANI</small></div></div>
-        <div className="hero-buttons"><a href="#yachts" className="btn-primary">Gundua safari <span>↗</span></a><a href="#contact" className="btn-secondary">Panga safari yako</a></div>
+        <p className="hero-kicker">TANZANIA · INDIAN OCEAN</p><h1>{current.name}</h1><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p>
+        <div className="hero-stats"><div><b>PRIVATE</b><small>CHARTERS</small></div><div><b>INDIAN</b><small>OCEAN</small></div><div><b>TANZANIA</b><small>COAST</small></div></div>
+        <div className="hero-buttons"><a href="#yachts" className="btn-primary">Explore the fleet <span>↗</span></a><a href="#contact" className="btn-secondary">Plan your trip</a></div>
       </div></div>
-      <div className="scroll-indicator"><span>SHUKA KUONA ZAIDI</span><i/></div>
-      <div className="hero-bottom"><span>01 / 03 — GUNDUA PWANI</span><span>SAFARI BINAFSI ZA YACHT · TANZANIA</span></div>
+      <div className="scroll-indicator"><span>SCROLL TO EXPLORE</span><i/></div>
+      <div className="hero-bottom"><span>01 / 03 — GUNDUA COAST</span><span>CHARTERS PRIVATE ZA YACHT · TANZANIA</span></div>
     </section>
 
     <section className="escape-section" id="about"><div className="escape-container">
-      <div className="escape-header"><p className="section-kicker">01 — GUNDUA BAHARI YA HINDI</p><h2 className="reveal">GUNDUA UZURI WA BAHARI,<br/>FURAHIA <em>LEO.</em></h2><p className="section-description reveal">Ifahamu Tanzania kwa mtazamo wa bahari. Furahia safari binafsi, visiwa na machweo ya kukumbukwa — kwa mpango unaokufaa.</p>
-        <div className="escape-options reveal"><article><div className="escape-option-icon">◷</div><h4>Safari binafsi ya yacht</h4><p>Furahia muda wako baharini kwa safari inayopangwa kulingana na mahitaji yako.</p></article><article><div className="escape-option-icon">⌖</div><h4>Panga safari yako</h4><p>Tujulishe tarehe na idadi ya wageni. Timu yetu itakusaidia kupanga safari.</p></article></div>
+      <div className="escape-header"><p className="section-kicker">01 — GUNDUA INDIAN OCEAN</p><h2 className="reveal">DISCOVER THE OCEAN,<br/>EXPERIENCE <em>MORE.</em></h2><p className="section-description reveal">Discover Tanzania from the water. Enjoy private charters, island escapes and unforgettable sunsets, planned around you.</p>
+        <div className="escape-options reveal"><article><div className="escape-option-icon">◷</div><h4>Private yacht charter</h4><p>Enjoy time at sea with an experience tailored to your plans.</p></article><article><div className="escape-option-icon">⌖</div><h4>Plan your trip</h4><p>Share your preferred date and group size. Our team will help plan your trip.</p></article></div>
       </div>
-      <div className="escape-image reveal"><img className="parallax-img" src="https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=1100&q=85" alt="Yacht ya kifahari baharini"/></div>
+      <div className="escape-image reveal"><img className="parallax-img" src="https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=1100&q=85" alt="Luxury yacht at sea"/></div>
     </div></section>
 
     <section className="featured-section" id="yachts">
-      <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">VYOMBO VYETU NA SAFARI</h2></div></div>
+      <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">VYOMBO VYETU NA CHARTERS</h2></div></div>
       <div className="yachts-grid">{yachts.map(y=><article className="yacht-card reveal" key={y.badge}>
         <div className="yacht-card-image"><img src={y.image} alt={y.name} loading="lazy"/><span className="yacht-card-badge">{y.badge}</span></div>
-        <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><button type="button" onClick={()=>{setSelectedYacht(y.name);setBookingOpen(true);}} className="book-now">WEKA BOOKING <span>↗</span></button></div>
+        <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><button type="button" onClick={()=>{setSelectedYacht(y.name);setBookingOpen(true);}} className="book-now">BOOK NOW <span>↗</span></button></div>
       </article>)}</div>
     </section>
 
-    <section className="interior-section" id="experiences"><img src="https://images.unsplash.com/photo-1600077106724-9467e0ee9363?w=1920&q=85" alt="Ndani ya yacht ya kifahari" className="interior-image parallax-img"/><div className="interior-overlay"><div className="interior-content reveal"><p className="section-kicker">FURAHIA UTULIVU WA BAHARI</p><h2>Furahia <em>Anasa</em> za Kipekee</h2><p>Jitenge na shughuli za kila siku na ugundue uzuri wa Bahari ya Hindi. Kila safari huanza na wazo lako la mapumziko bora.</p><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>Weka Booking ↗</button></div></div></section>
+    <section className="interior-section" id="experiences"><img src="https://images.unsplash.com/photo-1600077106724-9467e0ee9363?w=1920&q=85" alt="Luxury yacht interior" className="interior-image parallax-img"/><div className="interior-overlay"><div className="interior-content reveal"><p className="section-kicker">DISCOVER THE CALM OF THE OCEAN</p><h2>Experience <em>Exceptional</em> Luxury</h2><p>Step away from the everyday and discover the beauty of the Indian Ocean. Every journey begins with your idea of the perfect escape.</p><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>Book now ↗</button></div></div></section>
 
 
 
-    <section className="cta-section" id="contact"><div className="cta-content reveal"><p className="section-kicker">04 — SAFARI YAKO INAANZIA HAPA</p><h2>Uko tayari <em>kusafiri?</em></h2><p>Tuambie safari unayoitamani. Wasiliana nasi tuanze kupanga safari yako ya baharini Tanzania.</p><div className="cta-buttons"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>Weka Booking ↗</button><a href="#contact" className="btn-secondary">Wasiliana nasi</a></div></div></section>
+    <section className="cta-section" id="contact"><div className="cta-content reveal"><p className="section-kicker">04 — CHARTERS YAKO INAANZIA HAPA</p><h2>Ready to <em>set sail?</em></h2><p>Tell us about your ideal trip. Get in touch and let us plan your Tanzania ocean experience.</p><div className="cta-buttons"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>Book now ↗</button><a href="#contact" className="btn-secondary">Contact us</a></div></div></section>
 
-    {bookingOpen && <div className="booking-modal-backdrop" role="presentation" onClick={()=>setBookingOpen(false)}><section className="enquiry-section booking-modal" role="dialog" aria-modal="true" aria-label="Fomu ya booking" onClick={event=>event.stopPropagation()}><button type="button" className="booking-modal-close" aria-label="Funga" onClick={()=>setBookingOpen(false)}>×</button><div className="enquiry-intro"><p className="section-kicker">TUPANGE SAFARI YAKO</p><h2>Chagua <em>safari yako.</em></h2><p>Jaza taarifa zako ili timu yetu ikuthibitishie upatikanaji.</p><p className="enquiry-note"></p></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-title"><b>FOMU YA BOOKING</b><small>* SEHEMU ZA LAZIMA</small></div><div className="form-grid">
-      <label>Jina kamili *<input name="name" placeholder="Andika jina lako" required/></label><label>Namba ya simu *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Barua pepe *<input name="email" type="email" placeholder="barua@mfano.com" required/></label><label>Chombo *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Chagua chombo</option>{yachts.map(y=><option key={y.badge} value={y.name}>{y.name}</option>)}</select></label><label>Tarehe unayopendelea *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Idadi ya wageni<select name="guests" defaultValue="2">{Array.from({length:25},(_,i)=>i+1).map(count=><option key={count} value={count}>{count}</option>)}</select></label><label className="full-field">Ujumbe wako<textarea name="message" rows={4} placeholder="Andika maelezo ya safari unayotaka..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "INATUMA..." : "TUMA BOOKING"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Ombi lako litahifadhiwa kwenye tovuti. Tutathibitisha booking baada ya timu yetu kukagua upatikanaji.</p></form></section></div>}
+    {bookingOpen && <div className="booking-modal-backdrop" role="presentation" onClick={()=>setBookingOpen(false)}><section className="enquiry-section booking-modal" role="dialog" aria-modal="true" aria-label="Fomu ya booking" onClick={event=>event.stopPropagation()}><button type="button" className="booking-modal-close" aria-label="Funga" onClick={()=>setBookingOpen(false)}>×</button><div className="enquiry-intro"><p className="section-kicker">TUPANGE CHARTERS YAKO</p><h2>Choose your <em>experience.</em></h2><p>Fill in your details and our team will confirm availability.</p><p className="enquiry-note"></p></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-title"><b>BOOKING FORM</b><small>* REQUIRED FIELDS</small></div><div className="form-grid">
+      <label>Full name *<input name="name" placeholder="Enter your name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address *<input name="email" type="email" placeholder="name@example.com" required/></label><label>Yacht *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Select a yacht</option>{yachts.map(y=><option key={y.badge} value={y.name}>{y.name}</option>)}</select></label><label>Preferred date *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Number of guests<select name="guests" defaultValue="2">{Array.from({length:25},(_,i)=>i+1).map(count=><option key={count} value={count}>{count}</option>)}</select></label><label className="full-field">Your message<textarea name="message" rows={4} placeholder="Tell us about your trip..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "SENDING..." : "SUBMIT BOOKING"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Your request will be submitted on this website. Our team will confirm availability.</p></form></section></div>}
 
-    <footer className="footer"><div className="footer-container"><div className="footer-top"><div className="footer-brand"><a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a><p>Ifahamu Tanzania kwa mtazamo tofauti. Safari yako ya baharini inaanzia hapa.</p></div><div className="footer-col"><h4>Gundua</h4><a href="#yachts">Vyombo</a><a href="#experiences">Safari</a><a href="#about">Kuhusu sisi</a></div><div className="footer-col"><h4>Kampuni</h4><a href="#contact">Wasiliana nasi</a><button type="button" onClick={()=>setBookingOpen(true)}>Weka Booking</button></div><div className="footer-col"><h4>Tembelea</h4><a href="#home">Pwani ya Tanzania</a><a href="#yachts">Safari binafsi</a><a href="#yachts">Ziara za visiwani</a></div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} TANZANIA YACHT CRUISING. HAKI ZOTE ZIMEHIFADHIWA.</p><div className="footer-socials"><a href="#contact" aria-label="Mawasiliano">↗</a></div></div></div></footer>
+    <footer className="footer"><div className="footer-container"><div className="footer-top"><div className="footer-brand"><a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a><p>Discover Tanzania from a different perspective. Your ocean journey starts here.</p></div><div className="footer-col"><h4>Explore</h4><a href="#yachts">Fleet</a><a href="#experiences">Safari</a><a href="#about">About us</a></div><div className="footer-col"><h4>Company</h4><a href="#contact">Contact us</a><button type="button" onClick={()=>setBookingOpen(true)}>Book now</button></div><div className="footer-col"><h4>Discover</h4><a href="#home">Tanzania coast</a><a href="#yachts">Private charters</a><a href="#yachts">Island tours</a></div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} TANZANIA YACHT CRUISING. ALL RIGHTS RESERVED.</p><div className="footer-socials"><a href="#contact" aria-label="Contact">↗</a></div></div></div></footer>
   </main>;
 }

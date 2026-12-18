@@ -3622,3 +3622,31 @@ html, body, button, input, select, textarea,
   .cinematic-intro-photo {transform:scale(1.015)!important;filter:brightness(1)!important}
   .cinematic-intro-logo,.cinematic-intro-copy {opacity:1!important;rotate:0deg!important;translate:0 0!important}
 }
+
+
+/* Keep the Get Started action visually anchored to the very bottom edge. */
+.cinematic-intro > .cinematic-intro-start {
+  position:fixed !important;
+  left:50% !important;
+  top:auto !important;
+  bottom:12px !important;
+  margin:0 !important;
+  transform:translateX(-50%) !important;
+}
+.cinematic-intro > .cinematic-intro-start:hover {
+  transform:translateX(-50%) translateY(-3px) !important;
+}
+@media(max-width:760px) {
+  .cinematic-intro > .cinematic-intro-start {
+    bottom:10px !important;
+  }
+}
+@media(max-height:650px) {
+  .cinematic-intro > .cinematic-intro-start {
+    bottom:8px !important;
+  }
+}
+@keyframes getStartedBlueReveal {
+  from {opacity:0;transform:translate(-50%,12px)}
+  to {opacity:1;transform:translate(-50%,0)}
+}

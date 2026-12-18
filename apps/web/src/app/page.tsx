@@ -17,6 +17,8 @@ export default function HomePage() {
   const [previousSlide, setPreviousSlide] = useState(0);
   const [transitionActive, setTransitionActive] = useState(false);
   const lastSlide = useRef(0);
+  const touchStartX = useRef(0);
+  const changeSlide = (direction: number) => setSlide(index => (index + direction + slides.length) % slides.length);
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState("");
   const [selectedYacht, setSelectedYacht] = useState("");
@@ -125,7 +127,7 @@ export default function HomePage() {
     </nav>
 
     <div id="home" />
-    <section className="hero" id="yachts">
+    <section className="hero" id="yachts" onTouchStart={e=>{touchStartX.current=e.changedTouches[0]?.clientX ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientX ?? 0)-touchStartX.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}}>
       <div className="hero-bg">
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true"/>}
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht cruising on the Indian Ocean"/>
@@ -137,6 +139,7 @@ export default function HomePage() {
         <div className="hero-details"><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p></div>
         <div className="hero-buttons"><button type="button" className="hero-booking" onClick={()=>{setSelectedYacht(current.name);setBookingOpen(true);}} aria-label="Open yacht booking"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg><span>BOOKING</span></button></div>
       </div></div>
+      <div className="hero-manual-controls" aria-label="Yacht slideshow controls"><button type="button" className="hero-slide-arrow" onClick={()=>changeSlide(-1)} aria-label="Previous yacht">‹</button><div className="hero-slide-dots">{slides.map((item,index)=><button key={item.name} type="button" className={index===slide?"active":""} onClick={()=>setSlide(index)} aria-label={`Show ${item.name}`} aria-current={index===slide?"true":undefined}/>)}</div><button type="button" className="hero-slide-arrow" onClick={()=>changeSlide(1)} aria-label="Next yacht">›</button></div>
       <div className="scroll-indicator"><span>SCROLL TO EXPLORE</span><i/></div>
       <div className="hero-bottom"><span>01 / 03 — GUNDUA COAST</span><span>CHARTERS PRIVATE ZA YACHT · TANZANIA</span></div>
     </section>

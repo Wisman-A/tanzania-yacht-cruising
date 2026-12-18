@@ -152,7 +152,7 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    const timer = window.setInterval(() => changeSlide(1), 9000);
+    const timer = window.setInterval(() => changeSlide(1), 5000);
     return () => window.clearInterval(timer);
   }, [slide]);
 

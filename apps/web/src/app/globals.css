@@ -1154,3 +1154,88 @@ html{
     animation: none !important;
   }
 }
+
+
+/* Mobile hero fills the phone screen edge-to-edge. */
+@media (max-width: 760px) {
+  .hero {
+    width: 100% !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    max-height: 100svh !important;
+    overflow: hidden !important;
+  }
+  .hero-bg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: #06111d !important;
+  }
+  .hero-bg::before { display: none !important; content: none !important; }
+  .hero-bg .hero-slide-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .hero-manual-controls {
+    position: absolute !important;
+    z-index: 8 !important;
+    left: 50% !important;
+    bottom: 72px !important;
+    transform: translateX(-50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px !important;
+    width: max-content !important;
+    max-width: calc(100% - 32px) !important;
+    padding: 7px 12px !important;
+    border: 1px solid rgba(255,255,255,.28) !important;
+    border-radius: 30px !important;
+    background: rgba(4,15,25,.48) !important;
+    backdrop-filter: blur(9px) !important;
+  }
+  .hero-slide-arrow {
+    display: grid !important;
+    place-items: center !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.55) !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #fff !important;
+    font-size: 25px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+  }
+  .hero-slide-dots { display:flex !important; align-items:center !important; gap:7px !important; }
+  .hero-slide-dots button {
+    width:7px !important;height:7px !important;padding:0 !important;
+    border:0 !important;border-radius:50% !important;
+    background:rgba(255,255,255,.48) !important;cursor:pointer !important;
+  }
+  .hero-slide-dots button.active { width:20px !important;border-radius:8px !important;background:#fff !important; }
+}
+.hero-manual-controls {
+  position:absolute;z-index:8;left:50%;bottom:82px;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:18px;
+}
+.hero-slide-arrow {
+  display:grid;place-items:center;width:36px;height:36px;padding:0;
+  border:1px solid rgba(255,255,255,.65);border-radius:50%;
+  background:rgba(4,15,25,.45);color:#fff;font-size:27px;line-height:1;cursor:pointer;
+}
+.hero-slide-dots {display:flex;align-items:center;gap:8px}
+.hero-slide-dots button {
+  width:8px;height:8px;padding:0;border:0;border-radius:50%;
+  background:rgba(255,255,255,.5);cursor:pointer;transition:all .25s ease;
+}
+.hero-slide-dots button.active {width:22px;border-radius:8px;background:#fff}
+@media(min-width:761px){
+  .hero-manual-controls{bottom:64px}
+}

@@ -193,6 +193,12 @@ export default function HomePage() {
   }
 
   return <main className="ocean-site">
+    {introVisible && <div className="cinematic-intro" role="dialog" aria-label="Tanzania Yacht Cruising introduction">
+      <video className="cinematic-intro-video" autoPlay muted playsInline preload="auto" onEnded={finishIntro} onError={finishIntro}>
+        <source src="/videos/tanzania-yacht-intro.mp4" type="video/mp4" />
+      </video>
+      <button type="button" className="cinematic-intro-skip" onClick={finishIntro}>SKIP INTRO</button>
+    </div>}
     
     <nav className="nav">
       <a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a>

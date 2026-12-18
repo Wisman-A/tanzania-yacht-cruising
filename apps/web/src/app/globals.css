@@ -3957,3 +3957,27 @@ body:has(.cinematic-intro:not(.is-leaving)) {
     letter-spacing:.055em !important;
   }
 }
+
+
+/* Desktop logo edge fix: crop away the dark square/perimeter without adding a border. */
+@media (min-width:761px) {
+  .cinematic-intro-logo {
+    width:clamp(210px,22vw,290px) !important;
+    height:clamp(210px,22vw,290px) !important;
+    max-width:34vw !important;
+    max-height:32vh !important;
+    object-fit:contain !important;
+    border:0 !important;
+    outline:0 !important;
+    box-shadow:none !important;
+    border-radius:50% !important;
+    clip-path:circle(48.5% at 50% 50%) !important;
+    -webkit-clip-path:circle(48.5% at 50% 50%) !important;
+    mask:none !important;
+    -webkit-mask:none !important;
+    mask-image:none !important;
+    -webkit-mask-image:none !important;
+    background:transparent !important;
+    filter:none !important;
+  }
+}

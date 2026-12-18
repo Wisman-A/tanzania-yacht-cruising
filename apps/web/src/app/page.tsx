@@ -14,12 +14,14 @@ const slides = [
 ];
 export default function HomePage() {
   const [slide, setSlide] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
   const [previousSlide, setPreviousSlide] = useState(0);
   const [transitionActive, setTransitionActive] = useState(false);
   const lastSlide = useRef(0);
   const touchStartY = useRef(0);
   const wheelLock = useRef(false);
-  const changeSlide = (direction: number) => setSlide(index => (index + direction + slides.length) % slides.length);
+  const changeSlide = (direction: number) => { setSlideDirection(direction > 0 ? 1 : -1); setSlide(index => (index + direction + slides.length) % slides.length); };
+  const selectSlide = (index: number) => { const forward = (index - slide + slides.length) % slides.length; const backward = (slide - index + slides.length) % slides.length; setSlideDirection(forward <= backward ? 1 : -1); setSlide(index); };
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState("");
   const [selectedYacht, setSelectedYacht] = useState("");
@@ -65,7 +67,7 @@ export default function HomePage() {
   }, [slide]);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setSlide(v => (v + 1) % slides.length), 9000);
+    const timer = window.setInterval(() => changeSlide(1), 9000);
     return () => window.clearInterval(timer);
   }, [slide]);
 
@@ -132,9 +134,9 @@ export default function HomePage() {
     <div id="home" />
     <section className="hero" id="yachts" onWheelCapture={e=>{if(!(e.target as HTMLElement).closest(".hero-orbit"))return;e.preventDefault();e.stopPropagation();if(wheelLock.current || Math.abs(e.deltaY)<10)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},700);}} onTouchStart={e=>{touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}} onWheel={e=>{if(wheelLock.current || Math.abs(e.deltaY)<24)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},850);}}>
       <div className="hero-bg">
-        <img key={`backdrop-${slide}`} className="hero-slide-image hero-slide-backdrop" data-slide={slide} src={current.image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>
-        {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" data-slide={previousSlide} src={slides[previousSlide].image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>}
-        <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" data-slide={slide} src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer" loading="eager" fetchPriority="high" decoding="async"/>
+        <img key={`backdrop-${slide}`} className="hero-slide-image hero-slide-backdrop" data-slide={slide} data-direction={slideDirection} src={current.image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>
+        {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" data-slide={previousSlide} data-direction={slideDirection} src={slides[previousSlide].image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>}
+        <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" data-slide={slide} data-direction={slideDirection} src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer" loading="eager" fetchPriority="high" decoding="async"/>
       </div><div className="hero-overlay"/>
       <div className="hero-orbit" aria-label="Scroll vertically to explore yachts" onWheel={e=>{e.preventDefault();e.stopPropagation();if(wheelLock.current || Math.abs(e.deltaY)<12)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},700);}} onTouchStart={e=>{e.preventDefault();e.stopPropagation();touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchMove={e=>{e.preventDefault();e.stopPropagation();}} onTouchEnd={e=>{e.preventDefault();e.stopPropagation();const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>28)changeSlide(delta<0?1:-1);}}>
         <div className="hero-orbit-track" aria-hidden="true"/>
@@ -143,7 +145,7 @@ export default function HomePage() {
           if (relative !== 0 && relative !== 1 && relative !== slides.length - 1) return null;
           const slot = relative === 0 ? 0 : relative === 1 ? 1 : -1;
           const angle = slot === 0 ? 180 : slot < 0 ? 150 : 210;
-          return <button type="button" key={item.name} className={slot===0?"hero-orbit-item active":"hero-orbit-item adjacent"} style={{"--orbit-angle":angle+"deg","--orbit-radius":"218px"} as React.CSSProperties} aria-label={`Show ${item.name}`} aria-current={slot===0?"true":undefined} onClick={e=>{e.stopPropagation();setSlide(index);}}>
+          return <button type="button" key={item.name} className={slot===0?"hero-orbit-item active":"hero-orbit-item adjacent"} style={{"--orbit-angle":angle+"deg","--orbit-radius":"218px"} as React.CSSProperties} aria-label={`Show ${item.name}`} aria-current={slot===0?"true":undefined} onClick={e=>{e.stopPropagation();selectSlide(index);}}>
             <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer"/>
           </button>;
         })}

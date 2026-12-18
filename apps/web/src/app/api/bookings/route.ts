@@ -1,8 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { NextResponse } from "next/server";
 
-export const runtime = "edge";
-
 export async function POST(request: Request) {
   try {
     const databaseUrl = process.env.DATABASE_URL;

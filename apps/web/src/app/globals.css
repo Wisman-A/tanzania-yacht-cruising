@@ -4002,14 +4002,14 @@ body:has(.cinematic-intro:not(.is-leaving)) {
 }
 
 
-/* Desktop logo correction: remove the dark square corners while preserving the complete circular logo. */
+/* Desktop logo correction: slightly reduce the existing circular logo size only. */
 @media (min-width:761px) {
   .cinematic-intro-logo {
     display:block !important;
-    width:clamp(230px,24vw,320px) !important;
-    height:clamp(230px,24vw,320px) !important;
-    max-width:38vw !important;
-    max-height:38vw !important;
+    width:clamp(205px,21.5vw,285px) !important;
+    height:clamp(205px,21.5vw,285px) !important;
+    max-width:34vw !important;
+    max-height:34vw !important;
     object-fit:cover !important;
     object-position:center !important;
     border:0 !important;

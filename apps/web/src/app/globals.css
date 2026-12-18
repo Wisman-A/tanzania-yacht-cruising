@@ -2961,11 +2961,11 @@ html, body, button, input, select, textarea,
 }
 
 /* Desktop experience billboard: continuous right-to-left movement, including hover. */
-#experiences .experience-gallery {
+.escape-section .experience-gallery {
   overflow:hidden !important;
   isolation:isolate;
 }
-#experiences .experience-gallery-track {
+.escape-section .experience-gallery-track {
   display:flex !important;
   width:max-content !important;
   min-width:max-content !important;
@@ -2974,12 +2974,12 @@ html, body, button, input, select, textarea,
   transform:translate3d(0,0,0);
   will-change:transform;
 }
-#experiences .experience-gallery-group {
+.escape-section .experience-gallery-group {
   display:flex !important;
   flex:0 0 auto !important;
   width:max-content !important;
 }
-#experiences .experience-gallery:hover .experience-gallery-track {
+.escape-section .experience-gallery:hover .experience-gallery-track {
   animation-play-state:running !important;
 }
 @media (min-width:761px) {
@@ -3007,7 +3007,7 @@ html, body, button, input, select, textarea,
     bottom:clamp(88px,14vh,130px) !important;
     opacity:.94 !important;
   }
-  #experiences .experience-gallery-track {
+  .escape-section .experience-gallery-track {
     animation-duration:44s !important;
   }
 }
@@ -3023,7 +3023,7 @@ html, body, button, input, select, textarea,
     animation:none !important;
     filter:none !important;
   }
-  #experiences .experience-gallery-track {
+  .escape-section .experience-gallery-track {
     animation-duration:70s !important;
   }
 }

@@ -257,6 +257,24 @@ export default function HomePage() {
           </div>
         </div>
       </div>
+      {selectedExperience && (() => {
+        const detail = experienceDetails[selectedExperience];
+        const images: Record<string,string> = {
+          "Mbudya Island":"https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D720/QwRY54Li1HMwD7oNfprWybOmhZxPvIEE0EieoCnGoh",
+          "Boat Parties & Music":"https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/13/ca/4e/b6.jpg",
+          "Dining Onboard":"https://images.squarespace-cdn.com/content/v1/63f4313e6c4950456ac058ef/2378859f-5b66-45ef-9b5f-83f997f0dce2/Tanya%2BIvanova.png",
+          "Beach Games":"https://book.holidaypackages.co.za/images/upload/HotelImages/Zanzibar/ZnzBay/7.jpg",
+          "Swimming & Snorkelling":"https://cdn.getyourguide.com/img/tour/a1a23c26ff9f53d69fcd1f482f69183cb021e2389adce4fefaf3551080e14962.jpg/148.jpg"
+        };
+        return <section className="experience-inline-detail" aria-live="polite" key={selectedExperience}>
+          <div className="experience-inline-visual"><img src={images[selectedExperience]} alt={selectedExperience}/><div className="experience-inline-image-shade"/><div className="experience-inline-image-copy"><span>THE TANZANIAN COAST · EXPERIENCE GUIDE</span><h3>{selectedExperience}</h3></div></div>
+          <div className="experience-inline-content"><button type="button" className="experience-inline-close" onClick={()=>setSelectedExperience(null)} aria-label="Close experience details">×</button>
+            <p className="section-kicker">{detail.eyebrow}</p><h4>{detail.title}</h4><p className="experience-detail-description">{detail.description}</p>
+            <div className="experience-detail-analysis"><div><span className="experience-detail-label">THE EXPERIENCE</span><ul>{detail.highlights.map(item=><li key={item}>{item}</li>)}</ul></div><div className="experience-detail-planning"><span className="experience-detail-label">PLAN WITH CONFIDENCE</span><p>{detail.planning}</p></div></div>
+            <div className="experience-detail-actions"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>ENQUIRE ABOUT THIS EXPERIENCE ↗</button><span>Details and availability are confirmed with our team.</span></div>
+          </div>
+        </section>;
+      })()}
     </div></section>
 
     <section className="interior-section" id="experiences"><img src="https://images.boatsgroup.com/resize/1/90/75/2025-fountaine-pajot-power-80-power-9589075-20250709074520170-1.jpg" alt="Luxury yacht interior" className="interior-image parallax-img"/><div className="interior-overlay"><div className="interior-content reveal"><p className="section-kicker">YOUR ESCAPE ON THE INDIAN OCEAN</p><h2>Discover <em>Exceptional</em> Luxury</h2><p>Step away from the everyday and experience the beauty of the Indian Ocean. Every journey begins with your idea of the perfect escape.</p><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>BOOK NOW ↗</button></div></div></section>
@@ -265,30 +283,6 @@ export default function HomePage() {
 
     <section className="cta-section" id="contact"><div className="cta-content reveal"><p className="section-kicker">04 — YOUR JOURNEY STARTS HERE</p><h2>Ready to <em>set sail?</em></h2><p>Tell us what you have in mind. Our team will help plan your perfect ocean experience in Tanzania.</p><div className="cta-buttons"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>BOOK NOW ↗</button><a href="#contact" className="btn-secondary">CONTACT US</a></div></div></section>
 
-    {selectedExperience && (() => {
-      const detail = experienceDetails[selectedExperience];
-      return <div className="experience-detail-backdrop" role="presentation" onClick={()=>setSelectedExperience(null)}>
-        <section className="experience-detail-panel" role="dialog" aria-modal="true" aria-label={selectedExperience + " experience details"} onClick={event=>event.stopPropagation()}>
-          <button type="button" className="experience-detail-close" aria-label="Close details" onClick={()=>setSelectedExperience(null)}>×</button>
-          <div className="experience-detail-visual">
-            <img src={({
-              "Mbudya Island":"https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D720/QwRY54Li1HMwD7oNfprWybOmhZxPvIEE0EieoCnGoh",
-              "Boat Parties & Music":"https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/13/ca/4e/b6.jpg",
-              "Dining Onboard":"https://images.squarespace-cdn.com/content/v1/63f4313e6c4950456ac058ef/2378859f-5b66-45ef-9b5f-83f997f0dce2/Tanya%2BIvanova.png",
-              "Beach Games":"https://book.holidaypackages.co.za/images/upload/HotelImages/Zanzibar/ZnzBay/7.jpg",
-              "Swimming & Snorkelling":"https://cdn.getyourguide.com/img/tour/a1a23c26ff9f53d69fcd1f482f69183cb021e2389adce4fefaf3551080e14962.jpg/148.jpg"
-            } as Record<string,string>)[selectedExperience]} alt={selectedExperience}/>
-            <div className="experience-detail-image-shade"/>
-            <div className="experience-detail-image-copy"><span>THE TANZANIAN COAST · EXPERIENCE GUIDE</span><h2>{selectedExperience}</h2></div>
-          </div>
-          <div className="experience-detail-content">
-            <p className="section-kicker">{detail.eyebrow}</p><h3>{detail.title}</h3><p className="experience-detail-description">{detail.description}</p>
-            <div className="experience-detail-analysis"><div><span className="experience-detail-label">THE EXPERIENCE</span><ul>{detail.highlights.map(item=><li key={item}>{item}</li>)}</ul></div><div className="experience-detail-planning"><span className="experience-detail-label">PLAN WITH CONFIDENCE</span><p>{detail.planning}</p></div></div>
-            <div className="experience-detail-actions"><button type="button" className="btn-primary" onClick={()=>{setSelectedExperience(null);setBookingOpen(true);}}>ENQUIRE ABOUT THIS EXPERIENCE ↗</button><span>Details and availability are confirmed with our team.</span></div>
-          </div>
-        </section>
-      </div>;
-    })()}
     {bookingOpen && <div className="booking-modal-backdrop" role="presentation" onClick={()=>setBookingOpen(false)}><section className="enquiry-section booking-modal" role="dialog" aria-modal="true" aria-label="Booking enquiry form" onClick={event=>event.stopPropagation()}><button type="button" className="booking-modal-close" aria-label="Close" onClick={()=>setBookingOpen(false)}>×</button><div className="enquiry-intro"><p className="section-kicker">PLAN YOUR EXPERIENCE</p><h2>Choose your <em>journey.</em></h2><p>Share your details and our team will confirm availability.</p><p className="enquiry-note"></p></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-title"><b>BOOKING ENQUIRY</b><small>* REQUIRED FIELDS</small></div><div className="form-grid">
       <label>Full name *<input name="name" placeholder="Enter your full name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address *<input name="email" type="email" placeholder="name@example.com" required/></label><label>Yacht *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Select a yacht</option>{slides.map(y=><option key={y.name} value={y.name}>{y.name}</option>)}</select></label><label>Preferred date *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Number of guests<select name="guests" defaultValue="2">{Array.from({length:25},(_,i)=>i+1).map(count=><option key={count} value={count}>{count}</option>)}</select></label><label className="full-field">Your message<textarea name="message" rows={4} placeholder="Tell us about your trip..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "SENDING..." : "SUBMIT BOOKING REQUEST"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Your request will be submitted through this website. Our team will confirm availability.</p></form></section></div>}
 

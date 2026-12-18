@@ -124,12 +124,13 @@ export default function HomePage() {
       </div>}
     </nav>
 
-    <section className="hero" id="home">
-      <div className="hero-bg" style={{ backgroundImage: `url("${current.image}")` }}>
+    <div id="home" />
+    <section className="hero" id="yachts">
+      <div className="hero-bg">
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true"/>}
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht cruising on the Indian Ocean"/>
       </div><div className="hero-overlay"/>
-      <div className="hero-arc" aria-label="Choose a yacht">{[-3,-2,-1,0,1,2,3].map(offset=>{const i=(slide+offset+slides.length)%slides.length;const s=slides[i];return <button key={offset} type="button" data-arc-offset={offset} aria-label={`View ${s.name}`} aria-current={offset===0?"true":undefined} className={offset===0?"hero-arc-item active":"hero-arc-item"} onClick={()=>setSlide(i)}><img src={s.image} alt="" loading="lazy"/><span>{String(i+1).padStart(2,"0")}</span></button>})}</div>
+
       <div className="hero-content"><div className="hero-copy" key={current.name}>
         <p className="hero-kicker">TANZANIA · INDIAN OCEAN</p>
         <h1>{current.name}</h1>
@@ -140,58 +141,6 @@ export default function HomePage() {
       <div className="hero-bottom"><span>01 / 03 — GUNDUA COAST</span><span>CHARTERS PRIVATE ZA YACHT · TANZANIA</span></div>
     </section>
 
-    <section className="featured-section yacht-showcase" id="yachts">
-      <div
-        className="yachts-carousel"
-        ref={yachtTrackRef}
-        onScroll={handleYachtScroll}
-        onPointerDown={event => {
-          if (event.pointerType !== "mouse" || (event.target as HTMLElement).closest("button")) return;
-          const track = yachtTrackRef.current;
-          if (!track) return;
-          yachtDrag.current = { active: true, startX: event.clientX, startScroll: track.scrollLeft, moved: false };
-          track.setPointerCapture(event.pointerId);
-          track.classList.add("is-dragging");
-        }}
-        onPointerMove={event => {
-          const drag = yachtDrag.current;
-          const track = yachtTrackRef.current;
-          if (!drag.active || !track) return;
-          const delta = event.clientX - drag.startX;
-          if (Math.abs(delta) > 5) drag.moved = true;
-          track.scrollLeft = drag.startScroll - delta;
-        }}
-        onPointerUp={() => {
-          yachtDrag.current.active = false;
-          yachtTrackRef.current?.classList.remove("is-dragging");
-        }}
-        onPointerCancel={() => {
-          yachtDrag.current.active = false;
-          yachtTrackRef.current?.classList.remove("is-dragging");
-        }}
-      >
-        <div className="yachts-track">
-          {yachts.map((y, index) => <article
-            className={index === activeYachtIndex ? "yacht-card reveal is-active" : index === (activeYachtIndex + yachts.length - 1) % yachts.length ? "yacht-card reveal is-prev" : index === (activeYachtIndex + 1) % yachts.length ? "yacht-card reveal is-next" : "yacht-card reveal is-away"}
-            key={y.badge}
-            ref={element => { yachtCardRefs.current[index] = element; }}
-            onClick={() => { if (index !== activeYachtIndex) goToYacht(index); }}
-            aria-current={index === activeYachtIndex ? "true" : undefined}
-          >
-            <div className="yacht-card-image"><img src={y.image} alt={y.name} loading={index < 3 ? "eager" : "lazy"}/><span className="yacht-card-badge">{y.badge}</span></div>
-            <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><button type="button" onClick={event => { event.stopPropagation(); setSelectedYacht(y.name); setBookingOpen(true); }} className="book-now">BOOK THIS YACHT</button></div>
-          </article>)}
-        </div>
-      </div>
-      <div className="yacht-shelf-timeline" aria-label={`Yacht ${activeYachtIndex + 1} of ${yachts.length}`}>
-        <span style={{ width: `${((activeYachtIndex + 1) / yachts.length) * 100}%` }} />
-      </div>
-    </section>
-    <div className="yacht-traveller" ref={yachtTravellerRef} aria-hidden="true">
-      <img src={yachts[activeYachtIndex].image} alt="" />
-    </div>
-
-    <div id="yachts" />
     <section className="escape-section" id="about"><div className="escape-container">
       <div className="escape-header"><p className="section-kicker">01 — GUNDUA INDIAN OCEAN</p><h2 className="reveal">DISCOVER THE OCEAN,<br/>EXPERIENCE <em>MORE.</em></h2><p className="section-description reveal">Discover Tanzania from the water. Enjoy private charters, island escapes and unforgettable sunsets, planned around you.</p>
         <div className="escape-options reveal"><article><div className="escape-option-icon">◷</div><h4>Private yacht charter</h4><p>Enjoy time at sea with an experience tailored to your plans.</p></article><article><div className="escape-option-icon">⌖</div><h4>Plan your trip</h4><p>Share your preferred date and group size. Our team will help plan your trip.</p></article></div>
@@ -206,4 +155,8 @@ export default function HomePage() {
     <section className="cta-section" id="contact"><div className="cta-content reveal"><p className="section-kicker">04 — CHARTERS YAKO INAANZIA HAPA</p><h2>Ready to <em>set sail?</em></h2><p>Tell us about your ideal trip. Get in touch and let us plan your Tanzania ocean experience.</p><div className="cta-buttons"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>Book now ↗</button><a href="#contact" className="btn-secondary">Contact us</a></div></div></section>
 
     {bookingOpen && <div className="booking-modal-backdrop" role="presentation" onClick={()=>setBookingOpen(false)}><section className="enquiry-section booking-modal" role="dialog" aria-modal="true" aria-label="Fomu ya booking" onClick={event=>event.stopPropagation()}><button type="button" className="booking-modal-close" aria-label="Funga" onClick={()=>setBookingOpen(false)}>×</button><div className="enquiry-intro"><p className="section-kicker">TUPANGE CHARTERS YAKO</p><h2>Choose your <em>experience.</em></h2><p>Fill in your details and our team will confirm availability.</p><p className="enquiry-note"></p></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-title"><b>BOOKING FORM</b><small>* REQUIRED FIELDS</small></div><div className="form-grid">
-      <label>Full name *<input name="name" placeholder="Enter your name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address *<input name="email" type="email" placeholder="name@example.com" required/></label><label>Yacht *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Select a yacht</option>{yachts.map(y=><opti
+      <label>Full name *<input name="name" placeholder="Enter your name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address *<input name="email" type="email" placeholder="name@example.com" required/></label><label>Yacht *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Select a yacht</option>{slides.map(y=><option key={y.name} value={y.name}>{y.name}</option>)}</select></label><label>Preferred date *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Number of guests<select name="guests" defaultValue="2">{Array.from({length:25},(_,i)=>i+1).map(count=><option key={count} value={count}>{count}</option>)}</select></label><label className="full-field">Your message<textarea name="message" rows={4} placeholder="Tell us about your trip..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "SENDING..." : "SUBMIT BOOKING"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Your request will be submitted on this website. Our team will confirm availability.</p></form></section></div>}
+
+    <footer className="footer"><div className="footer-container"><div className="footer-top"><div className="footer-brand"><a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a><p>Discover Tanzania from a different perspective. Your ocean journey starts here.</p></div><div className="footer-col"><h4>Explore</h4><a href="#yachts">Fleet</a><a href="#experiences">Safari</a><a href="#about">About us</a></div><div className="footer-col"><h4>Company</h4><a href="#contact">Contact us</a><button type="button" onClick={()=>setBookingOpen(true)}>Book now</button></div><div className="footer-col"><h4>Discover</h4><a href="#home">Tanzania coast</a><a href="#yachts">Private charters</a><a href="#yachts">Island tours</a></div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} TANZANIA YACHT CRUISING. ALL RIGHTS RESERVED.</p><div className="footer-socials"><a href="#contact" aria-label="Contact">↗</a></div></div></div></footer>
+  </main>;
+}

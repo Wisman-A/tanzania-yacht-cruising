@@ -2362,3 +2362,71 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 @media(prefers-reduced-motion:reduce) {
   .hero-yacht-title { animation:none!important; transform:translate(-50%,-50%)!important; }
 }
+
+
+/* Premium 3D yacht-to-yacht transition: smooth depth, gentle perspective,
+   and a controlled crossfade instead of a sudden image jump. */
+.hero-bg {
+  perspective: 1800px !important;
+  perspective-origin: 50% 48% !important;
+  transform-style: preserve-3d !important;
+}
+.hero-bg .hero-slide-current,
+.hero-bg .hero-slide-previous {
+  backface-visibility: hidden !important;
+  transform-style: preserve-3d !important;
+  will-change: opacity, transform !important;
+}
+.hero-bg .hero-slide-current {
+  z-index: 2 !important;
+  animation: yachtSlide3DIn 1.55s cubic-bezier(.22,.72,.18,1) both !important;
+}
+.hero-bg .hero-slide-previous {
+  z-index: 1 !important;
+  animation: yachtSlide3DOut 1.55s cubic-bezier(.4,0,.2,1) both !important;
+}
+@keyframes yachtSlide3DIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(3.5%,0,-110px) rotateY(-5deg) scale(.975);
+  }
+  45% { opacity: .78; }
+  100% {
+    opacity: 1;
+    transform: translate3d(0,0,0) rotateY(0) scale(1);
+  }
+}
+@keyframes yachtSlide3DOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0,0,0) rotateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-2.5%,0,-70px) rotateY(3deg) scale(.985);
+  }
+}
+@media(max-width:760px) {
+  .hero-bg { perspective: 1400px !important; }
+  .hero-bg .hero-slide-current {
+    animation-name: yachtSlide3DInMobile !important;
+  }
+  @keyframes yachtSlide3DInMobile {
+    0% {
+      opacity: 0;
+      transform: translate3d(2%,0,-70px) rotateY(-3deg) scale(.985);
+    }
+    45% { opacity: .8; }
+    100% {
+      opacity: 1;
+      transform: translate3d(0,0,0) rotateY(0) scale(1);
+    }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-bg .hero-slide-current,
+  .hero-bg .hero-slide-previous {
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -3184,50 +3184,30 @@ html, body, button, input, select, textarea,
 }
 
 
-/* Shared cinematic yacht and discovery motion on desktop and mobile. */
+/* Shared cinematic ambient motion on desktop and mobile. */
 @media (prefers-reduced-motion:no-preference) {
-  #yachts .hero-content .hero-yacht-title {
-    animation:sharedYachtTitleLight 5.8s ease-in-out infinite alternate !important;
+  #yachts .hero-content {
+    animation:sharedYachtAmbient 5.8s ease-in-out infinite alternate;
   }
-  #yachts .hero-content .hero-kicker {
-    animation:sharedYachtKickerLight 4.8s ease-in-out infinite alternate !important;
-  }
-  #yachts .hero-content .hero-details {
-    animation:sharedYachtDetailsLight 5.4s ease-in-out infinite alternate !important;
-  }
-  .escape-header.is-in-view > .section-kicker,
-  .escape-header.is-in-view > h2,
-  .escape-header.is-in-view > .section-description {
-    animation:sharedDiscoveryGlow 4.8s ease-in-out 1 both;
+  .escape-header.is-in-view {
+    animation:sharedDiscoveryAmbient 4.8s ease-in-out 1 both;
   }
   .escape-section .experience-gallery-track {
     animation-duration:30s !important;
   }
 }
-@keyframes sharedYachtTitleLight {
-  from { filter:drop-shadow(0 5px 18px rgba(0,0,0,.12)); }
-  to { filter:drop-shadow(0 12px 27px rgba(0,0,0,.34)); }
+@keyframes sharedYachtAmbient {
+  from { filter:drop-shadow(0 3px 12px rgba(0,0,0,.06)); }
+  to { filter:drop-shadow(0 9px 24px rgba(0,0,0,.22)); }
 }
-@keyframes sharedYachtKickerLight {
-  from { text-shadow:0 0 0 rgba(226,190,125,0); }
-  to { text-shadow:0 0 14px rgba(226,190,125,.34); }
-}
-@keyframes sharedYachtDetailsLight {
-  from { filter:drop-shadow(0 2px 7px rgba(0,0,0,.08)); }
-  to { filter:drop-shadow(0 5px 13px rgba(0,0,0,.28)); }
-}
-@keyframes sharedDiscoveryGlow {
-  0% { text-shadow:0 0 0 rgba(216,185,121,0); }
-  55% { text-shadow:0 0 18px rgba(216,185,121,.18); }
-  100% { text-shadow:0 0 0 rgba(216,185,121,0); }
+@keyframes sharedDiscoveryAmbient {
+  0% { filter:brightness(1); }
+  55% { filter:brightness(1.09); }
+  100% { filter:brightness(1); }
 }
 @media (prefers-reduced-motion:reduce) {
-  #yachts .hero-content .hero-yacht-title,
-  #yachts .hero-content .hero-kicker,
-  #yachts .hero-content .hero-details,
-  .escape-header.is-in-view > .section-kicker,
-  .escape-header.is-in-view > h2,
-  .escape-header.is-in-view > .section-description {
+  #yachts .hero-content,
+  .escape-header.is-in-view {
     animation:none !important;
   }
 }

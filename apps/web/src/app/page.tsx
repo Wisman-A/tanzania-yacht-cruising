@@ -133,13 +133,12 @@ export default function HomePage() {
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht cruising on the Indian Ocean"/>
       </div><div className="hero-overlay"/>
 
+      <div className="hero-name-backdrop" aria-hidden="true" key={"backdrop-"+current.name}>{current.name}</div>
       <div className="hero-content"><div className="hero-copy" key={current.name}>
-        <p className="hero-kicker">TANZANIA · INDIAN OCEAN</p>
-        <h1>{current.name}</h1>
         <div className="hero-details"><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p></div>
-        <div className="hero-buttons"><button type="button" className="hero-booking" onClick={()=>{setSelectedYacht(current.name);setBookingOpen(true);}} aria-label="Open yacht booking"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg><span>BOOKING</span></button></div>
+        <div className="hero-buttons"><button type="button" className="hero-booking" onClick={()=>{setSelectedYacht(current.name);setBookingOpen(true);}} aria-label="Book this yacht"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg><span>BOOK NOW</span></button></div>
       </div></div>
-      <div className="hero-manual-controls" aria-label="Yacht slideshow controls"><button type="button" className="hero-slide-arrow" onClick={()=>changeSlide(-1)} aria-label="Previous yacht">‹</button><div className="hero-slide-dots">{slides.map((item,index)=><button key={item.name} type="button" className={index===slide?"active":""} onClick={()=>setSlide(index)} aria-label={`Show ${item.name}`} aria-current={index===slide?"true":undefined}/>)}</div><button type="button" className="hero-slide-arrow" onClick={()=>changeSlide(1)} aria-label="Next yacht">›</button></div>
+      <div className="hero-manual-controls" aria-label="Yacht slideshow controls"><button type="button" className="hero-slide-arrow" onClick={(e)=>{e.stopPropagation();changeSlide(-1);}} aria-label="Previous yacht">‹</button><div className="hero-slide-dots">{slides.map((item,index)=><button key={item.name} type="button" className={index===slide?"active":""} onClick={(e)=>{e.stopPropagation();setSlide(index);}} aria-label={"Show "+item.name} aria-current={index===slide?"true":undefined}/>)}</div><button type="button" className="hero-slide-arrow" onClick={(e)=>{e.stopPropagation();changeSlide(1);}} aria-label="Next yacht">›</button></div>
       <div className="scroll-indicator"><span>SCROLL TO EXPLORE</span><i/></div>
       <div className="hero-bottom"><span>01 / 03 — GUNDUA COAST</span><span>CHARTERS PRIVATE ZA YACHT · TANZANIA</span></div>
     </section>

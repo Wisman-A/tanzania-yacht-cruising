@@ -3583,3 +3583,42 @@ html, body, button, input, select, textarea,
 @media(prefers-reduced-motion:reduce) {
   .cinematic-intro-start {animation:none!important;opacity:1!important;transform:translateX(-50%)!important}
 }
+
+
+/* Desktop intro motion and a smaller, preloaded background image. */
+.cinematic-intro-photo {
+  background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Mbudya_Island_3.jpg/1600px-Mbudya_Island_3.jpg') !important;
+  animation:mbudyaPhotoFast 2.8s cubic-bezier(.18,.68,.22,1) both !important;
+  will-change:transform;
+}
+@keyframes mbudyaPhotoFast {
+  from {transform:scale(1.13);filter:brightness(.62)}
+  to {transform:scale(1.015);filter:brightness(1)}
+}
+@media(min-width:761px) {
+  .cinematic-intro-logo {
+    rotate:0deg !important;
+    animation:mbudyaDesktopLogo 2.1s cubic-bezier(.18,.72,.2,1) both !important;
+    will-change:opacity,rotate;
+  }
+  .cinematic-intro-copy {
+    translate:0 0 !important;
+    animation:mbudyaDesktopCopy 1.25s .35s cubic-bezier(.18,.72,.2,1) both !important;
+    will-change:opacity,translate;
+  }
+}
+@keyframes mbudyaDesktopLogo {
+  0% {opacity:0;rotate:-24deg}
+  25% {opacity:1;rotate:0deg}
+  65% {opacity:1;rotate:360deg}
+  100% {opacity:1;rotate:360deg}
+}
+@keyframes mbudyaDesktopCopy {
+  0% {opacity:0;translate:0 22px}
+  100% {opacity:1;translate:0 0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .cinematic-intro-photo,.cinematic-intro-logo,.cinematic-intro-copy {animation:none!important;will-change:auto!important}
+  .cinematic-intro-photo {transform:scale(1.015)!important;filter:brightness(1)!important}
+  .cinematic-intro-logo,.cinematic-intro-copy {opacity:1!important;rotate:0deg!important;translate:0 0!important}
+}

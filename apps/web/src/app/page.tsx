@@ -86,6 +86,7 @@ export default function HomePage() {
     if (transitionTimer.current) window.clearTimeout(transitionTimer.current);
     transitionTimer.current = window.setTimeout(() => setTransitionActive(false), 1550);
   };
+  const [introVisible, setIntroVisible] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState("");
   const [selectedYacht, setSelectedYacht] = useState("");
@@ -94,6 +95,21 @@ export default function HomePage() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedExperience, setSelectedExperience] = useState<keyof typeof experienceDetails | null>(null);
   const current = slides[slide];
+
+  useEffect(() => {
+    if (window.sessionStorage.getItem("tyc-intro-played") === "1" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setIntroVisible(true);
+    const fallback = window.setTimeout(() => {
+      window.sessionStorage.setItem("tyc-intro-played", "1");
+      setIntroVisible(false);
+    }, 9500);
+    return () => window.clearTimeout(fallback);
+  }, []);
+
+  const finishIntro = () => {
+    window.sessionStorage.setItem("tyc-intro-played", "1");
+    setIntroVisible(false);
+  };
 
   useEffect(() => {
     const handleOrbitWheel = (event: WheelEvent) => {

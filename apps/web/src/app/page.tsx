@@ -30,6 +30,7 @@ export default function HomePage() {
   const [activeYachtIndex, setActiveYachtIndex] = useState(0);
   const yachtTrackRef = useRef<HTMLDivElement>(null);
   const yachtCardRefs = useRef<(HTMLElement | null)[]>([]);
+  const yachtTravellerRef = useRef<HTMLDivElement>(null);
   const yachtDrag = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
   const yachtScrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [bookingBusy, setBookingBusy] = useState(false);
@@ -57,27 +58,76 @@ export default function HomePage() {
   }
 
   function handleYachtScroll() {
-    if (yachtScrollTimer.current) window.clearTimeout(yachtScrollTimer.current);
-    yachtScrollTimer.current = window.setTimeout(() => {
-      const track = yachtTrackRef.current;
-      if (!track) return;
-      const center = track.getBoundingClientRect().left + track.clientWidth / 2;
-      let closest = 0;
-      let distance = Number.POSITIVE_INFINITY;
-      yachtCardRefs.current.forEach((card, index) => {
-        if (!card) return;
-        const cardCenter = card.getBoundingClientRect().left + card.clientWidth / 2;
-        const currentDistance = Math.abs(center - cardCenter);
-        if (currentDistance < distance) {
-          distance = currentDistance;
-          closest = index;
-        }
-      });
-      setActiveYachtIndex(current => current === closest ? current : closest);
-    }, 170);
+    const track = yachtTrackRef.current;
+    if (!track) return;
+    const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+    let closest = 0;
+    let distance = Number.POSITIVE_INFINITY;
+    yachtCardRefs.current.forEach((card, index) => {
+      if (!card) return;
+      const cardCenter = card.getBoundingClientRect().left + card.clientWidth / 2;
+      const currentDistance = Math.abs(center - cardCenter);
+      if (currentDistance < distance) {
+        distance = currentDistance;
+        closest = index;
+      }
+    });
+    setActiveYachtIndex(current => current === closest ? current : closest);
   }
 
 
+
+  useEffect(() => {
+    const fleet = document.getElementById("yachts");
+    const destination = document.querySelector<HTMLElement>(".escape-image img");
+    const traveller = yachtTravellerRef.current;
+    if (!fleet || !destination || !traveller) return;
+    let frame = 0;
+    const renderJourney = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const sourceCard = yachtCardRefs.current[activeYachtIndex];
+        const source = sourceCard?.querySelector<HTMLElement>(".yacht-card-image img");
+        if (!source) return;
+        const sourceRect = source.getBoundingClientRect();
+        const targetRect = destination.getBoundingClientRect();
+        const scrollY = window.scrollY;
+        const sourceDoc = { left: sourceRect.left + scrollY, top: sourceRect.top + scrollY, width: sourceRect.width, height: sourceRect.height };
+        const targetDoc = { left: targetRect.left + scrollY, top: targetRect.top + scrollY, width: targetRect.width, height: targetRect.height };
+        const startScroll = sourceDoc.top + sourceDoc.height / 2 - window.innerHeight * 0.54;
+        const endScroll = targetDoc.top + targetDoc.height / 2 - window.innerHeight * 0.5;
+        const distance = Math.max(1, endScroll - startScroll);
+        const progress = Math.max(0, Math.min(1, (scrollY - startScroll) / distance));
+        const eased = progress * progress * (3 - 2 * progress);
+        const start = { x: sourceDoc.left - startScroll, y: sourceDoc.top - startScroll, w: sourceDoc.width, h: sourceDoc.height };
+        const end = { x: targetDoc.left - endScroll, y: targetDoc.top - endScroll, w: targetDoc.width, h: targetDoc.height };
+        const x = start.x + (end.x - start.x) * eased;
+        const y = start.y + (end.y - start.y) * eased;
+        const w = start.w + (end.w - start.w) * eased;
+        const h = start.h + (end.h - start.h) * eased;
+        const active = progress > 0.015 && progress < 0.985;
+        traveller.style.opacity = active ? "1" : "0";
+        traveller.style.visibility = active ? "visible" : "hidden";
+        traveller.style.width = `${w}px`;
+        traveller.style.height = `${h}px`;
+        traveller.style.transform = `translate3d(${x}px,${y}px,0) perspective(1100px) rotateY(${Math.sin(progress * Math.PI) * -13}deg) rotateZ(${Math.sin(progress * Math.PI) * 2.5}deg)`;
+        source.style.visibility = active ? "hidden" : "";
+        destination.style.visibility = active ? "hidden" : "";
+        traveller.dataset.active = active ? "true" : "false";
+      });
+    };
+    renderJourney();
+    window.addEventListener("scroll", renderJourney, { passive: true });
+    window.addEventListener("resize", renderJourney);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", renderJourney);
+      window.removeEventListener("resize", renderJourney);
+      const source = yachtCardRefs.current[activeYachtIndex]?.querySelector<HTMLElement>(".yacht-card-image img");
+      if (source) source.style.visibility = "";
+      destination.style.visibility = "";
+    };
+  }, [activeYachtIndex]);
 
   useEffect(() => {
     const ids = ["home", "yachts", "about", "contact"];
@@ -220,6 +270,9 @@ export default function HomePage() {
         <span style={{ width: `${((activeYachtIndex + 1) / yachts.length) * 100}%` }} />
       </div>
     </section>
+    <div className="yacht-traveller" ref={yachtTravellerRef} aria-hidden="true">
+      <img src={yachts[activeYachtIndex].image} alt="" />
+    </div>
 
     <section className="hero" id="home" onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={(event)=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHeroPaused(false);}}>
       <div className="hero-bg">

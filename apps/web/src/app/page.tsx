@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 const slides = [
-  { name: "MISSBEVIOUR CATAMARAN", cutout: "/yacht-cutouts/missbeviour-catamaran.png", image: "https://www.daressalaamrocktheyacht.com/__l5e/assets-v1/7573dd1a-4c73-4492-8e5d-da85f9b30545/cat-ms-behavior-01.jpg", subtitle: "PRIVATE CATAMARAN CHARTER · ZANZIBAR", tagline: "Up to 20 guests · Half-day, full-day or overnight charters" },
-  { name: "FASTA FASTA", cutout: "/yacht-cutouts/fasta-fasta.png", image: "https://cdn3.take.app/media/cmh3k3n6n000b04ju1eo021xl.jpg?width=1920", subtitle: "PRIVATE BOAT CHARTER · TANZANIA", tagline: "Up to 20 guests · Full-day ocean experiences" },
-  { name: "BUTTFLY CATAMARANI", cutout: "/yacht-cutouts/buttfly-catamarani.png", image: "https://www.daressalaamrocktheyacht.com/__l5e/assets-v1/02e9a2ee-8bcf-4a42-bc8d-893c46668e69/cat-butterfly-01.jpg", subtitle: "CATAMARAN EXPERIENCES · ZANZIBAR", tagline: "Up to 25 guests · Half-day, full-day or 24-hour charters" },
-  { name: "ALBION CATAMARANI", cutout: "/yacht-cutouts/albion-catamarani.png", image: "https://zanzibarrocktheyacht.com/__l5e/assets-v1/448b3896-a383-4ec9-a93a-1d509a0e7512/cat-albion-01.jpg", subtitle: "PRIVATE CATAMARAN CHARTER · TANZANIA", tagline: "Up to 25 guests · Half-day, full-day or 24-hour charters" },
-  { name: "WAVE RIDE", cutout: "/yacht-cutouts/wave-ride.png", image: "https://static.wixstatic.com/media/5eb0b6_6746f1541a18422ca8187912462f437c~mv2_d_2566_1440_s_2.jpg/v1/fit/w_2500%2Ch_1330%2Cal_c/5eb0b6_6746f1541a18422ca8187912462f437c~mv2_d_2566_1440_s_2.jpg", subtitle: "PRIVATE BOAT EXPERIENCE · ZANZIBAR", tagline: "Up to 10 guests · Full-day trips with catering available" },
-  { name: "LUXURY SPEED BOAT", cutout: "/yacht-cutouts/luxury-speed-boat.png", image: "https://images.boatsgroup.com/resize/1/9/28/2025-cigarette-52-thunder-power-9980928-20251015074143712-2.jpg", subtitle: "LUXURY SPEEDBOAT · TANZANIA", tagline: "Up to 10 guests · Standard and premium packages" },
-  { name: "KOBA 2 SPEEDBOAT", cutout: "/yacht-cutouts/koba-2-speedboat.png", image: "https://cdn3.take.app/media/cmh3kvcaz000l04l2hzoi48s1.jpg?width=1920", subtitle: "PRIVATE SPEEDBOAT · ZANZIBAR", tagline: "Up to 5 guests · Private boat trips" },
-  { name: "PRIVATE BOAT", cutout: "/yacht-cutouts/private-boat.png", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1920", subtitle: "YOUR PRIVATE ESCAPE · TANZANIA", tagline: "Up to 5 guests · Full-day private boat charters" }
+  { name: "MISSBEVIOUR CATAMARAN", image: "https://www.daressalaamrocktheyacht.com/__l5e/assets-v1/7573dd1a-4c73-4492-8e5d-da85f9b30545/cat-ms-behavior-01.jpg", subtitle: "PRIVATE CATAMARAN CHARTER · ZANZIBAR", tagline: "Up to 20 guests · Half-day, full-day or overnight charters" },
+  { name: "FASTA FASTA", image: "https://cdn3.take.app/media/cmh3k3n6n000b04ju1eo021xl.jpg?width=1920", subtitle: "PRIVATE BOAT CHARTER · TANZANIA", tagline: "Up to 20 guests · Full-day ocean experiences" },
+  { name: "BUTTFLY CATAMARANI", image: "https://www.daressalaamrocktheyacht.com/__l5e/assets-v1/02e9a2ee-8bcf-4a42-bc8d-893c46668e69/cat-butterfly-01.jpg", subtitle: "CATAMARAN EXPERIENCES · ZANZIBAR", tagline: "Up to 25 guests · Half-day, full-day or 24-hour charters" },
+  { name: "ALBION CATAMARANI", image: "https://zanzibarrocktheyacht.com/__l5e/assets-v1/448b3896-a383-4ec9-a93a-1d509a0e7512/cat-albion-01.jpg", subtitle: "PRIVATE CATAMARAN CHARTER · TANZANIA", tagline: "Up to 25 guests · Half-day, full-day or 24-hour charters" },
+  { name: "WAVE RIDE", image: "https://static.wixstatic.com/media/5eb0b6_6746f1541a18422ca8187912462f437c~mv2_d_2566_1440_s_2.jpg/v1/fit/w_2500%2Ch_1330%2Cal_c/5eb0b6_6746f1541a18422ca8187912462f437c~mv2_d_2566_1440_s_2.jpg", subtitle: "PRIVATE BOAT EXPERIENCE · ZANZIBAR", tagline: "Up to 10 guests · Full-day trips with catering available" },
+  { name: "LUXURY SPEED BOAT", image: "https://images.boatsgroup.com/resize/1/9/28/2025-cigarette-52-thunder-power-9980928-20251015074143712-2.jpg", subtitle: "LUXURY SPEEDBOAT · TANZANIA", tagline: "Up to 10 guests · Standard and premium packages" },
+  { name: "KOBA 2 SPEEDBOAT", image: "https://cdn3.take.app/media/cmh3kvcaz000l04l2hzoi48s1.jpg?width=1920", subtitle: "PRIVATE SPEEDBOAT · ZANZIBAR", tagline: "Up to 5 guests · Private boat trips" },
+  { name: "PRIVATE BOAT", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1920", subtitle: "YOUR PRIVATE ESCAPE · TANZANIA", tagline: "Up to 5 guests · Full-day private boat charters" }
 ];
 export default function HomePage() {
   const [slide, setSlide] = useState(0);
@@ -168,11 +168,7 @@ export default function HomePage() {
         <img key={`backdrop-${slide}`} className="hero-slide-image hero-slide-backdrop" data-slide={slide} data-direction={slideDirection} src={current.image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" data-slide={previousSlide} data-direction={slideDirection} src={slides[previousSlide].image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>}
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" data-slide={slide} data-direction={slideDirection} src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer" loading="eager" fetchPriority="high" decoding="async"/>
-      </div><div className="hero-overlay"/>
-      <div className="hero-name-backdrop" aria-hidden="true">TANZANIA</div>
-      {transitionActive && previousSlide !== slide && <img key={`cutout-previous-${previousSlide}`} className="hero-yacht-cutout hero-yacht-cutout-previous" src={slides[previousSlide].cutout} alt="" aria-hidden="true" decoding="async"/>}
-      <img key={`cutout-current-${slide}`} className="hero-yacht-cutout hero-yacht-cutout-current" src={current.cutout} alt="" aria-hidden="true" decoding="async"/>
-      <div className="hero-orbit" aria-label="Scroll up or down to explore yachts" onTouchStart={e=>{e.preventDefault();e.stopPropagation();touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchMove={e=>{e.preventDefault();e.stopPropagation();}} onTouchEnd={e=>{e.preventDefault();e.stopPropagation();const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>28)changeSlide(delta<0?1:-1);}}>
+      </div><div className="hero-overlay"/><div className="hero-orbit" aria-label="Scroll up or down to explore yachts" onTouchStart={e=>{e.preventDefault();e.stopPropagation();touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchMove={e=>{e.preventDefault();e.stopPropagation();}} onTouchEnd={e=>{e.preventDefault();e.stopPropagation();const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>28)changeSlide(delta<0?1:-1);}}>
         <div className="hero-orbit-track" aria-hidden="true"/>
         {slides.map((item,index)=>{
           const rawOffset = index - slide;

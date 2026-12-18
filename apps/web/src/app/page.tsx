@@ -12,6 +12,44 @@ const slides = [
   { name: "KOBA 2 SPEEDBOAT", image: "https://cdn3.take.app/media/cmh3kvcaz000l04l2hzoi48s1.jpg?width=1920", subtitle: "PRIVATE SPEEDBOAT · ZANZIBAR", tagline: "Up to 5 guests · Private boat trips" },
   { name: "PRIVATE BOAT", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1920", subtitle: "YOUR PRIVATE ESCAPE · TANZANIA", tagline: "Up to 5 guests · Full-day private boat charters" }
 ];
+const experienceDetails = {
+  "Mbudya Island": {
+    eyebrow: "ISLAND ESCAPE",
+    title: "A day beyond the shoreline.",
+    description: "Turn your boat journey into an island escape. Explore the coastal scenery around Mbudya, slow down by the water and make space for swimming or time on the beach.",
+    highlights: ["Island and ocean scenery", "Time to relax by the shore", "A flexible escape for couples, friends or groups"],
+    planning: "Ask the team to confirm the island stop, transfer arrangements, access conditions and any applicable fees for your chosen date."
+  },
+  "Boat Parties & Music": {
+    eyebrow: "ON-WATER CELEBRATION",
+    title: "Bring your people. Set the mood.",
+    description: "Make the boat the setting for a shared celebration. Plan a lively time on the water with your group, your preferred music and an atmosphere shaped around the occasion.",
+    highlights: ["A social experience for groups", "Music-led atmosphere", "Suitable for birthdays and special occasions"],
+    planning: "Confirm the boat's sound setup, guest capacity, permitted music arrangements and trip duration before booking."
+  },
+  "Dining Onboard": {
+    eyebrow: "DINING AT SEA",
+    title: "A different kind of table.",
+    description: "Enjoy a meal as part of your ocean experience. Onboard dining can make a private charter feel more personal, whether you are planning a relaxed gathering or a special occasion.",
+    highlights: ["A meal during your boat experience", "A more intimate setting", "Menu planning around your occasion"],
+    planning: "Ask about menu options, catering availability, dietary requirements and whether food and drinks are included in your selected package."
+  },
+  "Beach Games": {
+    eyebrow: "SHORELINE FUN",
+    title: "Take the fun onto the beach.",
+    description: "Add an active stop to your ocean day. Beach time gives friends and families a chance to enjoy the shoreline, play together and take a break from being on the boat.",
+    highlights: ["Group-friendly outdoor activity", "Time on the beach", "A relaxed break during your trip"],
+    planning: "Confirm the beach stop, available activities, equipment and access conditions with the team when arranging your trip."
+  },
+  "Swimming & Snorkelling": {
+    eyebrow: "UNDER THE SURFACE",
+    title: "Get closer to the ocean.",
+    description: "Make time to enjoy the water during your charter. Swimming and snorkelling offer a closer view of the Indian Ocean and can add an adventurous element to your day.",
+    highlights: ["Time in the water", "An option for ocean lovers", "A more active way to explore"],
+    planning: "Ask which locations are suitable on your date, whether snorkelling equipment is provided and what safety guidance applies."
+  }
+} as const;
+
 export default function HomePage() {
   const [slide, setSlide] = useState(0);
   const [slideDirection, setSlideDirection] = useState(1);
@@ -52,6 +90,7 @@ export default function HomePage() {
   const [bookingBusy, setBookingBusy] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [selectedExperience, setSelectedExperience] = useState<keyof typeof experienceDetails | null>(null);
   const current = slides[slide];
 
   useEffect(() => {
@@ -203,11 +242,11 @@ export default function HomePage() {
       <div className="experience-gallery reveal" aria-label="Ocean experiences gallery">
         <div className="experience-gallery-track">
           <div className="experience-gallery-group">
-          <figure className="experience-photo"><img src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D720/QwRY54Li1HMwD7oNfprWybOmhZxPvIEE0EieoCnGoh" alt="Aerial view of Mbudya Island and turquoise ocean water" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Mbudya Island</figcaption></figure>
-          <figure className="experience-photo"><img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/13/ca/4e/b6.jpg" alt="Guests enjoying a sunset boat party" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Boat Parties & Music</figcaption></figure>
-          <figure className="experience-photo"><img src="https://images.squarespace-cdn.com/content/v1/63f4313e6c4950456ac058ef/2378859f-5b66-45ef-9b5f-83f997f0dce2/Tanya%2BIvanova.png" alt="Seafood served on board a yacht" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Dining Onboard</figcaption></figure>
-          <figure className="experience-photo"><img src="https://book.holidaypackages.co.za/images/upload/HotelImages/Zanzibar/ZnzBay/7.jpg" alt="Beach volleyball in Zanzibar" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Beach Games</figcaption></figure>
-          <figure className="experience-photo"><img src="https://cdn.getyourguide.com/img/tour/a1a23c26ff9f53d69fcd1f482f69183cb021e2389adce4fefaf3551080e14962.jpg/148.jpg" alt="Guests enjoying swimming and snorkelling" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Swimming & Snorkelling</figcaption></figure>
+          <figure className="experience-photo experience-photo-clickable" role="button" tabIndex={0} aria-label={`Explore Mbudya Island details`} onClick={()=>setSelectedExperience("Mbudya Island")} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelectedExperience("Mbudya Island");}}}><img src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D720/QwRY54Li1HMwD7oNfprWybOmhZxPvIEE0EieoCnGoh" alt="Aerial view of Mbudya Island and turquoise ocean water" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Mbudya Island<span className="experience-card-open">EXPLORE DETAILS ↗</span></figcaption></figure>
+          <figure className="experience-photo experience-photo-clickable" role="button" tabIndex={0} aria-label={`Explore Boat Parties & Music details`} onClick={()=>setSelectedExperience("Boat Parties & Music")} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelectedExperience("Boat Parties & Music");}}}><img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/13/ca/4e/b6.jpg" alt="Guests enjoying a sunset boat party" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Boat Parties & Music<span className="experience-card-open">EXPLORE DETAILS ↗</span></figcaption></figure>
+          <figure className="experience-photo experience-photo-clickable" role="button" tabIndex={0} aria-label={`Explore Dining Onboard details`} onClick={()=>setSelectedExperience("Dining Onboard")} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelectedExperience("Dining Onboard");}}}><img src="https://images.squarespace-cdn.com/content/v1/63f4313e6c4950456ac058ef/2378859f-5b66-45ef-9b5f-83f997f0dce2/Tanya%2BIvanova.png" alt="Seafood served on board a yacht" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Dining Onboard<span className="experience-card-open">EXPLORE DETAILS ↗</span></figcaption></figure>
+          <figure className="experience-photo experience-photo-clickable" role="button" tabIndex={0} aria-label={`Explore Beach Games details`} onClick={()=>setSelectedExperience("Beach Games")} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelectedExperience("Beach Games");}}}><img src="https://book.holidaypackages.co.za/images/upload/HotelImages/Zanzibar/ZnzBay/7.jpg" alt="Beach volleyball in Zanzibar" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Beach Games<span className="experience-card-open">EXPLORE DETAILS ↗</span></figcaption></figure>
+          <figure className="experience-photo experience-photo-clickable" role="button" tabIndex={0} aria-label={`Explore Swimming & Snorkelling details`} onClick={()=>setSelectedExperience("Swimming & Snorkelling")} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelectedExperience("Swimming & Snorkelling");}}}><img src="https://cdn.getyourguide.com/img/tour/a1a23c26ff9f53d69fcd1f482f69183cb021e2389adce4fefaf3551080e14962.jpg/148.jpg" alt="Guests enjoying swimming and snorkelling" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Swimming & Snorkelling<span className="experience-card-open">EXPLORE DETAILS ↗</span></figcaption></figure>
         </div>
           <div className="experience-gallery-group" aria-hidden="true">
             <figure className="experience-photo"><img src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D720/QwRY54Li1HMwD7oNfprWybOmhZxPvIEE0EieoCnGoh" alt="" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Mbudya Island</figcaption></figure>
@@ -226,6 +265,30 @@ export default function HomePage() {
 
     <section className="cta-section" id="contact"><div className="cta-content reveal"><p className="section-kicker">04 — YOUR JOURNEY STARTS HERE</p><h2>Ready to <em>set sail?</em></h2><p>Tell us what you have in mind. Our team will help plan your perfect ocean experience in Tanzania.</p><div className="cta-buttons"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>BOOK NOW ↗</button><a href="#contact" className="btn-secondary">CONTACT US</a></div></div></section>
 
+    {selectedExperience && (() => {
+      const detail = experienceDetails[selectedExperience];
+      return <div className="experience-detail-backdrop" role="presentation" onClick={()=>setSelectedExperience(null)}>
+        <section className="experience-detail-panel" role="dialog" aria-modal="true" aria-label={selectedExperience + " experience details"} onClick={event=>event.stopPropagation()}>
+          <button type="button" className="experience-detail-close" aria-label="Close details" onClick={()=>setSelectedExperience(null)}>×</button>
+          <div className="experience-detail-visual">
+            <img src={({
+              "Mbudya Island":"https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D720/QwRY54Li1HMwD7oNfprWybOmhZxPvIEE0EieoCnGoh",
+              "Boat Parties & Music":"https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/13/ca/4e/b6.jpg",
+              "Dining Onboard":"https://images.squarespace-cdn.com/content/v1/63f4313e6c4950456ac058ef/2378859f-5b66-45ef-9b5f-83f997f0dce2/Tanya%2BIvanova.png",
+              "Beach Games":"https://book.holidaypackages.co.za/images/upload/HotelImages/Zanzibar/ZnzBay/7.jpg",
+              "Swimming & Snorkelling":"https://cdn.getyourguide.com/img/tour/a1a23c26ff9f53d69fcd1f482f69183cb021e2389adce4fefaf3551080e14962.jpg/148.jpg"
+            } as Record<string,string>)[selectedExperience]} alt={selectedExperience}/>
+            <div className="experience-detail-image-shade"/>
+            <div className="experience-detail-image-copy"><span>THE TANZANIAN COAST · EXPERIENCE GUIDE</span><h2>{selectedExperience}</h2></div>
+          </div>
+          <div className="experience-detail-content">
+            <p className="section-kicker">{detail.eyebrow}</p><h3>{detail.title}</h3><p className="experience-detail-description">{detail.description}</p>
+            <div className="experience-detail-analysis"><div><span className="experience-detail-label">THE EXPERIENCE</span><ul>{detail.highlights.map(item=><li key={item}>{item}</li>)}</ul></div><div className="experience-detail-planning"><span className="experience-detail-label">PLAN WITH CONFIDENCE</span><p>{detail.planning}</p></div></div>
+            <div className="experience-detail-actions"><button type="button" className="btn-primary" onClick={()=>{setSelectedExperience(null);setBookingOpen(true);}}>ENQUIRE ABOUT THIS EXPERIENCE ↗</button><span>Details and availability are confirmed with our team.</span></div>
+          </div>
+        </section>
+      </div>;
+    })()}
     {bookingOpen && <div className="booking-modal-backdrop" role="presentation" onClick={()=>setBookingOpen(false)}><section className="enquiry-section booking-modal" role="dialog" aria-modal="true" aria-label="Booking enquiry form" onClick={event=>event.stopPropagation()}><button type="button" className="booking-modal-close" aria-label="Close" onClick={()=>setBookingOpen(false)}>×</button><div className="enquiry-intro"><p className="section-kicker">PLAN YOUR EXPERIENCE</p><h2>Choose your <em>journey.</em></h2><p>Share your details and our team will confirm availability.</p><p className="enquiry-note"></p></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-title"><b>BOOKING ENQUIRY</b><small>* REQUIRED FIELDS</small></div><div className="form-grid">
       <label>Full name *<input name="name" placeholder="Enter your full name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address *<input name="email" type="email" placeholder="name@example.com" required/></label><label>Yacht *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Select a yacht</option>{slides.map(y=><option key={y.name} value={y.name}>{y.name}</option>)}</select></label><label>Preferred date *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Number of guests<select name="guests" defaultValue="2">{Array.from({length:25},(_,i)=>i+1).map(count=><option key={count} value={count}>{count}</option>)}</select></label><label className="full-field">Your message<textarea name="message" rows={4} placeholder="Tell us about your trip..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "SENDING..." : "SUBMIT BOOKING REQUEST"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Your request will be submitted through this website. Our team will confirm availability.</p></form></section></div>}
 

@@ -2681,7 +2681,7 @@ html, body { max-width:100%; overflow-x:clip; }
   .hero-orbit {
     width:330px !important;
     height:330px !important;
-    right:-165px !important;
+    right:-190px !important;
   }
   .hero-orbit-item { --orbit-radius:148px !important; }
   .hero-orbit-item.active {
@@ -2693,7 +2693,7 @@ html, body { max-width:100%; overflow-x:clip; }
   .hero-orbit {
     width:306px !important;
     height:306px !important;
-    right:-153px !important;
+    right:-175px !important;
   }
   .hero-orbit-item { --orbit-radius:137px !important; }
   .hero-orbit-item.active {
@@ -3247,10 +3247,10 @@ html, body, button, input, select, textarea,
 @keyframes africanRingTurn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media(max-width:760px){
   .african-circle-art{
-    width:clamp(230px,76vw,340px);
-    right:-120px;
+    width:clamp(180px,58vw,260px);
+    right:-105px;
     top:52%;
-    opacity:.25;
+    opacity:.18;
   }
 }
 @media(prefers-reduced-motion:reduce){

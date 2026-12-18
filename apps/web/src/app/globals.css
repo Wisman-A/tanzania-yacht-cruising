@@ -2201,10 +2201,10 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 }
 
 
-/* Solid editorial yacht title — no glass, blur, transparency or watermark treatment. */
+/* Editorial yacht title layer: outlined cream typography above the ocean background. */
 .hero-name-backdrop {
   position:absolute!important;
-  z-index:1!important;
+  z-index:2!important;
   left:50%!important;
   top:50%!important;
   bottom:auto!important;
@@ -2215,7 +2215,8 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
   padding:0!important;
   color:#fff4df!important;
   -webkit-text-fill-color:#fff4df!important;
-  -webkit-text-stroke:0!important;
+  -webkit-text-stroke:1.6px #392b20!important;
+  paint-order:stroke fill!important;
   background:none!important;
   text-shadow:0 4px 22px rgba(0,0,0,.34)!important;
   opacity:1!important;

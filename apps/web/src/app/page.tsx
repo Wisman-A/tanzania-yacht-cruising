@@ -140,9 +140,9 @@ export default function HomePage() {
         <div className="hero-orbit-track" aria-hidden="true"/>
         {slides.map((item,index)=>{
           const angle = 135 + (90 * index / Math.max(1, slides.length - 1));
-          return <div key={item.name} className={index===slide?"hero-orbit-item active":"hero-orbit-item"} style={{"--orbit-angle":angle+"deg","--orbit-radius":"218px"} as React.CSSProperties} aria-hidden="true">
+          return <button type="button" key={item.name} className={index===slide?"hero-orbit-item active":"hero-orbit-item"} style={{"--orbit-angle":angle+"deg","--orbit-radius":"218px"} as React.CSSProperties} aria-label={`Show ${item.name}`} aria-current={index===slide?"true":undefined} onClick={e=>{e.stopPropagation();setSlide(index);}}>
             <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer"/>
-          </div>;
+          </button>;
         })}
       </div>
 

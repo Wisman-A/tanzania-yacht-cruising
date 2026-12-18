@@ -28,6 +28,8 @@ export default function HomePage() {
   const lastSlide = useRef(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState("");
+  const [selectedYacht, setSelectedYacht] = useState("");
+  const [bookingBusy, setBookingBusy] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const current = slides[slide];
 
@@ -122,23 +124,37 @@ export default function HomePage() {
     return () => window.clearInterval(timer);
   }, [slide, heroPaused]);
 
-  function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
+  async function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (bookingBusy) return;
+    setBookingBusy(true);
+    setStatus("");
     const form = new FormData(event.currentTarget);
-    const inbox = process.env.NEXT_PUBLIC_BOOKING_EMAIL;
-    const body = encodeURIComponent([
-      "Tanzania Yacht Cruising enquiry",
-      `Name: ${form.get("name")}`,
-      `Phone: ${form.get("phone")}`,
-      `Email: ${form.get("email")}`,
-      `Experience: ${form.get("experience")}`,
-      `Date: ${form.get("date")}`,
-      `Guests: ${form.get("guests")}`,
-      `Message: ${form.get("message")}`
-    ].join("\\n"));
-    if (!inbox) { setStatus("The enquiry form is ready, but the booking email has not been connected yet."); return; }
-    window.location.href = `mailto:${inbox}?subject=${encodeURIComponent("Tanzania Yacht Cruising enquiry")}&body=${body}`;
-    setStatus("Your enquiry has been prepared in your email app. It is not a confirmed booking.");
+    const payload = {
+      yacht: String(form.get("yacht") || ""),
+      name: String(form.get("name") || ""),
+      phone: String(form.get("phone") || ""),
+      email: String(form.get("email") || ""),
+      date: String(form.get("date") || ""),
+      guests: Number(form.get("guests") || 0),
+      message: String(form.get("message") || "")
+    };
+    try {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Booking request could not be sent.");
+      setStatus(`Request received. Your reference is ${result.reference}. Our team will contact you to confirm availability.`);
+      event.currentTarget.reset();
+      setSelectedYacht("");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    } finally {
+      setBookingBusy(false);
+    }
   }
 
   return <main className="ocean-site">
@@ -185,7 +201,7 @@ export default function HomePage() {
       <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">OUR FLEET & EXPERIENCES</h2></div></div>
       <div className="yachts-grid">{yachts.map(y=><article className="yacht-card reveal" key={y.badge}>
         <div className="yacht-card-image"><img src={y.image} alt={y.name} loading="lazy"/><span className="yacht-card-badge">{y.badge}</span></div>
-        <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><a href={y.booking} target="_blank" rel="noreferrer" className="book-now">BOOK NOW <span>↗</span></a></div>
+        <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><a href="#enquiry" onClick={()=>setSelectedYacht(y.name)} className="book-now">BOOK NOW <span>↗</span></a></div>
       </article>)}</div>
     </section>
 
@@ -196,7 +212,7 @@ export default function HomePage() {
     <section className="cta-section" id="contact"><div className="cta-content reveal"><p className="section-kicker">04 — YOUR JOURNEY STARTS HERE</p><h2>Ready to Set <em>Sail?</em></h2><p>Tell us what your perfect day on the ocean looks like. Get in touch with our team to start planning your Tanzania yacht experience.</p><div className="cta-buttons"><a href="#enquiry" className="btn-primary">Send an Enquiry ↗</a><a href="#enquiry" className="btn-secondary">Contact Our Team</a></div></div></section>
 
     <section className="enquiry-section" id="enquiry"><div className="enquiry-intro"><p className="section-kicker">LET'S PLAN YOUR ESCAPE</p><h2>Make it <em>yours.</em></h2><p>Share a few details and our team can follow up about your preferred experience and availability.</p><p className="enquiry-note">NO ACCOUNT NEEDED<br/><b>No sign-up. Just your next escape.</b></p></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-title"><b>CRUISE ENQUIRY</b><small>* REQUIRED FIELDS</small></div><div className="form-grid">
-      <label>Your name *<input name="name" placeholder="Full name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address<input name="email" type="email" placeholder="you@example.com"/></label><label>Experience<select name="experience" defaultValue="Private yacht charter"><option>Private yacht charter</option><option>Sunset cruise</option><option>Island and sandbank trip</option><option>Snorkelling and diving</option><option>Fishing trip</option><option>Multi-day sailing</option><option>Other</option></select></label><label>Preferred date<input name="date" type="date"/></label><label>Number of guests<select name="guests" defaultValue="2"><option>1</option><option>2</option><option>3–5</option><option>6–10</option><option>11–20</option><option>21–25</option></select></label><label className="full-field">Your message<textarea name="message" rows={4} placeholder="Tell us about the cruise you have in mind..."/></label></div><button className="submit-enquiry" type="submit">SEND ENQUIRY <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">This is an enquiry only. Your cruise is not confirmed until availability and details are agreed.</p></form></section>
+      <label>Your name *<input name="name" placeholder="Full name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address *<input name="email" type="email" placeholder="you@example.com" required/></label><label>Yacht *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Select a yacht</option>{yachts.map(y=><option key={y.badge} value={y.name}>{y.name}</option>)}</select></label><label>Preferred date *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Number of guests<select name="guests" defaultValue="2"><option>1</option><option>2</option><option>3–5</option><option>6–10</option><option>11–20</option><option>21–25</option></select></label><label className="full-field">Your message<textarea name="message" rows={4} placeholder="Tell us about the cruise you have in mind..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "SENDING..." : "REQUEST BOOKING"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Your request is saved on this website. Your booking is confirmed only after our team verifies availability.</p></form></section>
 
     <footer className="footer"><div className="footer-container"><div className="footer-top"><div className="footer-brand"><a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a><p>Discover Tanzania from a different perspective. Your ocean escape begins here.</p></div><div className="footer-col"><h4>Explore</h4><a href="#yachts">Experiences</a><a href="#yachts">Experiences</a><a href="#about">About</a></div><div className="footer-col"><h4>Company</h4><a href="#contact">Contact Us</a><a href="#enquiry">Make an Enquiry</a></div><div className="footer-col"><h4>Discover</h4><a href="#home">Tanzania Coast</a><a href="#yachts">Private Charters</a><a href="#yachts">Island Escapes</a></div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} TANZANIA YACHT CRUISING. ALL RIGHTS RESERVED.</p><div className="footer-socials"><a href="#contact" aria-label="Contact">↗</a></div></div></div></footer>
   </main>;

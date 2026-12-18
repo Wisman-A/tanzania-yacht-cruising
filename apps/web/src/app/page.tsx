@@ -170,10 +170,20 @@ export default function HomePage() {
     </aside>
     <nav className="nav">
       <a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a>
-      <ul className={menuOpen ? "nav-links open" : "nav-links"}>
-        <li><a href="#home" onClick={()=>setMenuOpen(false)}>Home</a></li><li><a href="#yachts" onClick={()=>setMenuOpen(false)}>Experiences</a></li><li><a href="#about" onClick={()=>setMenuOpen(false)}>About</a></li><li><a href="#contact" onClick={()=>setMenuOpen(false)} className="nav-cta">Contact Us</a></li>
+      <ul className="nav-links desktop-nav-links">
+        <li><a href="#home">Home</a></li><li><a href="#yachts">Experiences</a></li><li><a href="#about">About</a></li><li><a href="#contact" className="nav-cta">Contact Us</a></li>
       </ul>
-      <button className="nav-toggle" aria-label="Toggle navigation" onClick={()=>setMenuOpen(v=>!v)}><span/><span/><span/></button>
+      <button className="nav-toggle" aria-label={menuOpen ? "Close yacht menu" : "Open yacht menu"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}><span/><span/><span/></button>
+      {menuOpen && <div className="fleet-menu-backdrop" onClick={()=>setMenuOpen(false)}>
+        <section className="fleet-menu" role="dialog" aria-modal="true" aria-label="Choose a yacht" onClick={event=>event.stopPropagation()}>
+          <div className="fleet-menu-heading"><div><p className="section-kicker">TANZANIA YACHT CRUISING</p><h2>CHOOSE YOUR <em>YACHT</em></h2></div><button type="button" className="fleet-menu-close" aria-label="Close menu" onClick={()=>setMenuOpen(false)}>×</button></div>
+          <div className="fleet-menu-list">{yachts.map(y=><article className="fleet-menu-item" key={y.badge}>
+            <img src={y.image} alt="" loading="lazy"/><div className="fleet-menu-copy"><b>{y.name}</b><span>{y.description}</span></div>
+            <button type="button" onClick={()=>{setSelectedYacht(y.name);setMenuOpen(false);window.setTimeout(()=>document.getElementById("enquiry")?.scrollIntoView({behavior:"smooth"}),80);}}>SELECT</button>
+          </article>)}</div>
+          <div className="fleet-menu-footer"><a href="#home" onClick={()=>setMenuOpen(false)}>HOME</a><a href="#about" onClick={()=>setMenuOpen(false)}>ABOUT</a><a href="#contact" onClick={()=>setMenuOpen(false)}>CONTACT</a></div>
+        </section>
+      </div>}
     </nav>
 
     <section className="hero" id="home" onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={(event)=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHeroPaused(false);}}>

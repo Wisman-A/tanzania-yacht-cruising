@@ -481,3 +481,130 @@ html{scroll-behavior:auto!important;scroll-padding-top:86px}
 @media(prefers-reduced-motion:reduce){
  .yachts-carousel .yacht-card,.yachts-carousel .yacht-card.is-active,.yachts-carousel .yacht-card.is-prev,.yachts-carousel .yacht-card.is-next{transition:none}
 }
+
+
+/* Distinct cinematic yacht selector: centered hero vessel with receding side vessels */
+.yacht-showcase{
+  min-height: min(820px,100svh)!important;
+  padding-top:118px!important;
+  padding-bottom:54px!important;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 54%,rgba(69,91,109,.30),transparent 48%),
+    linear-gradient(180deg,#060c14 0%,#0b1723 54%,#07111b 100%)!important;
+}
+.yacht-showcase:after{
+  content:"";position:absolute;left:8%;right:8%;bottom:38px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(191,158,122,.28),transparent);
+  pointer-events:none;
+}
+.yacht-showcase>.section-header{margin-bottom:0!important;text-align:center;justify-content:center}
+.yacht-showcase .section-header h2{
+  font-family:Georgia,serif!important;font-weight:400!important;
+  letter-spacing:2.5px!important;font-size:clamp(30px,4.3vw,52px)!important;
+}
+.yacht-showcase .section-kicker{color:#c5a27d!important;letter-spacing:4px!important}
+.yacht-showcase .fleet-intro{color:#aebbc6!important;letter-spacing:.25px}
+.yacht-carousel-controls{justify-content:center!important;margin:16px auto -18px!important;gap:20px!important}
+.yacht-carousel-controls>button{
+  width:48px!important;height:42px!important;border-radius:2px!important;
+  border:1px solid rgba(197,162,125,.55)!important;background:#0b1723!important;
+  color:#e6d5c2!important;font-size:22px!important;
+}
+.yacht-carousel-controls>button:hover{background:#b18a60!important;color:#101722!important}
+.yacht-carousel-controls>span{font-family:Georgia,serif!important;font-size:13px!important;letter-spacing:2px!important}
+.yachts-carousel{
+  overflow-x:auto!important;overflow-y:hidden!important;
+  perspective:1800px!important;scroll-padding-inline:30vw;
+  padding:54px 0 46px!important;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 91%,transparent 100%);
+}
+.yachts-track{
+  align-items:center!important;gap:20px!important;
+  padding:22px calc((100vw - min(40vw,460px))/2) 28px!important;
+  transform-style:preserve-3d!important;
+}
+.yachts-carousel .yacht-card{
+  flex:0 0 min(40vw,460px)!important;width:min(40vw,460px)!important;
+  min-height:0!important;border-radius:3px!important;
+  border:1px solid rgba(197,162,125,.24)!important;
+  background:linear-gradient(155deg,#182635,#0a1420)!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.52)!important;
+  opacity:.48!important;filter:brightness(.72) saturate(.72)!important;
+  transform:scale(.76) rotateY(0deg)!important;
+  transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .65s,filter .65s,box-shadow .65s!important;
+}
+.yachts-carousel .yacht-card.is-active{
+  opacity:1!important;filter:none!important;z-index:8!important;
+  transform:scale(1.035) translateZ(85px)!important;
+  border-color:rgba(209,174,137,.9)!important;
+  box-shadow:0 42px 100px rgba(0,0,0,.72),0 0 0 1px rgba(209,174,137,.16)!important;
+}
+.yachts-carousel .yacht-card.is-prev{
+  opacity:.76!important;filter:brightness(.82) saturate(.8)!important;
+  transform:scale(.82) rotateY(30deg) translateX(28px)!important;
+  transform-origin:right center!important;z-index:3!important;
+}
+.yachts-carousel .yacht-card.is-next{
+  opacity:.76!important;filter:brightness(.82) saturate(.8)!important;
+  transform:scale(.82) rotateY(-30deg) translateX(-28px)!important;
+  transform-origin:left center!important;z-index:3!important;
+}
+.yachts-carousel .yacht-card.is-away{opacity:.12!important;filter:brightness(.5) blur(.5px)!important;transform:scale(.68)!important}
+.yachts-carousel .yacht-card-image{
+  height:clamp(245px,31vw,370px)!important;padding:14px!important;
+  background:linear-gradient(180deg,#101f2d,#07111b)!important;
+  border-bottom:1px solid rgba(197,162,125,.25)!important;
+}
+.yachts-carousel .yacht-card-image img{object-fit:contain!important}
+.yachts-carousel .yacht-card-badge{
+  top:18px!important;left:18px!important;border-radius:0!important;
+  background:#b18a60!important;color:#101722!important;
+  font-family:Georgia,serif!important;letter-spacing:2px!important;
+}
+.yachts-carousel .yacht-card-body{padding:23px 24px 25px!important;text-align:center!important;align-items:center!important}
+.yachts-carousel .yacht-card-body h3{
+  font-family:Georgia,serif!important;font-weight:400!important;
+  font-size:clamp(18px,1.8vw,24px)!important;letter-spacing:1.7px!important;
+}
+.yachts-carousel .yacht-card-body>p{
+  max-width:330px!important;color:#b7c3ce!important;
+  font-size:13px!important;line-height:1.7!important;letter-spacing:.1px!important;
+}
+.yachts-carousel .book-now{
+  align-self:center!important;border-radius:0!important;
+  border:1px solid #b18a60!important;background:transparent!important;
+  color:#eadbc9!important;padding:13px 22px!important;letter-spacing:1.6px!important;
+}
+.yachts-carousel .book-now:hover{background:#b18a60!important;color:#101722!important}
+.yacht-shelf-timeline{
+  position:relative;width:min(420px,65vw);height:2px;margin:2px auto 0;
+  background:rgba(220,205,188,.2);overflow:hidden;
+}
+.yacht-shelf-timeline span{
+  display:block;height:100%;background:#c29b70;
+  transition:width .45s ease;box-shadow:0 0 12px rgba(194,155,112,.5);
+}
+@media(max-width:700px){
+ .yacht-showcase{min-height:0!important;padding-top:96px!important;padding-bottom:30px!important}
+ .yacht-showcase>.section-header{width:calc(100% - 34px)!important}
+ .yacht-showcase .section-header h2{font-size:27px!important;letter-spacing:1px!important}
+ .yacht-showcase .fleet-intro{font-size:11px!important;max-width:300px;margin:9px auto 0}
+ .yacht-carousel-controls{margin:12px auto -12px!important;gap:14px!important}
+ .yacht-carousel-controls>button{width:40px!important;height:36px!important}
+ .yachts-carousel{padding:38px 0 34px!important;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+ .yachts-track{gap:12px!important;padding:18px 11vw 22px!important}
+ .yachts-carousel .yacht-card{flex-basis:78vw!important;width:78vw!important;transform:scale(.79)!important}
+ .yachts-carousel .yacht-card.is-active{transform:scale(1.015) translateZ(30px)!important}
+ .yachts-carousel .yacht-card.is-prev{transform:scale(.77) rotateY(17deg) translateX(10px)!important}
+ .yachts-carousel .yacht-card.is-next{transform:scale(.77) rotateY(-17deg) translateX(-10px)!important}
+ .yachts-carousel .yacht-card.is-away{transform:scale(.68)!important}
+ .yachts-carousel .yacht-card-image{height:clamp(215px,59vw,285px)!important;padding:9px!important}
+ .yachts-carousel .yacht-card-body{padding:17px 15px 19px!important}
+ .yachts-carousel .yacht-card-body h3{font-size:16px!important}
+ .yachts-carousel .yacht-card-body>p{font-size:12px!important}
+ .yacht-shelf-timeline{width:58vw;margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .yachts-carousel .yacht-card,.yacht-shelf-timeline span{transition:none!important}
+}

@@ -221,8 +221,8 @@ export default function HomePage() {
         <h1><span>LUXURY IN</span><strong>MBUDYA ISLAND</strong></h1>
         <p className="cinematic-intro-tagline">THE INDIAN OCEAN, REIMAGINED</p>
         <small className="cinematic-intro-signature">CREATED BY WISE STUDIO</small>
-        <button type="button" className="cinematic-intro-start" onClick={finishIntro} disabled={introLeaving}>GET STARTED <span aria-hidden="true">↗</span></button>
       </div>
+      <button type="button" className="cinematic-intro-start" onClick={finishIntro} disabled={introLeaving}>GET STARTED <span aria-hidden="true">↗</span></button>
     </div>}
     
     <nav className="nav">

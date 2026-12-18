@@ -2383,3 +2383,12 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
     -webkit-text-stroke: 1.4px #302317 !important;
   }
 }
+
+
+/* Larger yacht names while keeping long titles inside the hero frame. */
+.hero-name-backdrop { font-size: clamp(2.6rem, 7.2vw, 7rem) !important; }
+.hero-name-backdrop.hero-name-long { font-size: clamp(2.5rem, 5.8vw, 5.8rem) !important; }
+@media (max-width: 640px) {
+  .hero-name-backdrop { font-size: clamp(2.05rem, 9vw, 3.4rem) !important; }
+  .hero-name-backdrop.hero-name-long { font-size: clamp(1.9rem, 7.1vw, 2.75rem) !important; }
+}

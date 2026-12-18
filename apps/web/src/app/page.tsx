@@ -87,6 +87,7 @@ export default function HomePage() {
     transitionTimer.current = window.setTimeout(() => setTransitionActive(false), 1550);
   };
   const [introVisible, setIntroVisible] = useState(false);
+  const [introLeaving, setIntroLeaving] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState("");
   const [selectedYacht, setSelectedYacht] = useState("");
@@ -100,11 +101,14 @@ export default function HomePage() {
     // Show the opening animation on every fresh page load; do not suppress it
     // because a previous visit in this browser tab already played it.
     setIntroVisible(true);
-    const finishTimer = window.setTimeout(() => setIntroVisible(false), 4200);
-    return () => window.clearTimeout(finishTimer);
+    return undefined;
   }, []);
 
-  const finishIntro = () => setIntroVisible(false);
+  const finishIntro = () => {
+    if (introLeaving) return;
+    setIntroLeaving(true);
+    window.setTimeout(() => setIntroVisible(false), 1100);
+  };
 
   useEffect(() => {
     const handleOrbitWheel = (event: WheelEvent) => {
@@ -204,20 +208,20 @@ export default function HomePage() {
   }
 
   return <main className="ocean-site">
-    {introVisible && <div className="cinematic-intro" aria-label="Luxury in Mbudya Island">
+    {introVisible && <div className={`cinematic-intro${introLeaving ? " is-leaving" : ""}`} aria-label="Luxury in Mbudya Island">
       <div className="cinematic-intro-photo" />
       <div className="cinematic-intro-shade" />
       <img
         className="cinematic-intro-logo"
         src="/brand/tanzania-yacht-cruising-logo.webp"
         alt="Tanzania Yacht Cruising"
-        onAnimationEnd={finishIntro}
       />
       <div className="cinematic-intro-copy">
         <p className="cinematic-intro-eyebrow">TANZANIA YACHT CRUISING PRESENTS</p>
         <h1><span>LUXURY IN</span><strong>MBUDYA ISLAND</strong></h1>
         <p className="cinematic-intro-tagline">THE INDIAN OCEAN, REIMAGINED</p>
         <small className="cinematic-intro-credit">Photo: Daniel Msirikale · Wikimedia Commons · CC BY-SA 4.0</small>
+        <button type="button" className="cinematic-intro-start" onClick={finishIntro} disabled={introLeaving}>GET STARTED <span aria-hidden="true">↗</span></button>
       </div>
     </div>}
     

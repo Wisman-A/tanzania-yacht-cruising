@@ -223,6 +223,9 @@ export default function HomePage() {
           </article>)}
         </div>
       </div>
+      <div className="yacht-shelf-timeline" aria-label={`Yacht ${activeYachtIndex + 1} of ${yachts.length}`}>
+        <span style={{ width: `${((activeYachtIndex + 1) / yachts.length) * 100}%` }} />
+      </div>
     </section>
 
     <section className="hero" id="home" onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={(event)=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHeroPaused(false);}}>

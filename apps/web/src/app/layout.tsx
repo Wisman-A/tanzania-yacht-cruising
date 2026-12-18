@@ -13,7 +13,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Mbudya_Island_3.jpg/1600px-Mbudya_Island_3.jpg" fetchPriority="high" />
+        <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Mbudya_Island_3.jpg/1280px-Mbudya_Island_3.jpg" fetchPriority="high" />
       </head>
       <body>{children}</body>
     </html>

@@ -2778,3 +2778,30 @@ html, body { max-width:100%; overflow-x:clip; }
     filter: none !important;
   }
 }
+
+
+/* Mobile yacht navigator: bring the visible thumbnails closer to the right edge. */
+@media (max-width:760px) {
+  .hero-orbit {
+    width:330px !important;
+    height:330px !important;
+    right:-165px !important;
+  }
+  .hero-orbit-item { --orbit-radius:148px !important; }
+  .hero-orbit-item.active {
+    width:62px !important;
+    height:62px !important;
+  }
+}
+@media (max-width:390px) {
+  .hero-orbit {
+    width:306px !important;
+    height:306px !important;
+    right:-153px !important;
+  }
+  .hero-orbit-item { --orbit-radius:137px !important; }
+  .hero-orbit-item.active {
+    width:56px !important;
+    height:56px !important;
+  }
+}

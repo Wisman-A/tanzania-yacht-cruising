@@ -3843,3 +3843,23 @@ body:has(.cinematic-intro:not(.is-leaving)) {
   overflow:hidden !important;
   overscroll-behavior:none !important;
 }
+
+
+/* Desktop-only logo correction: mask the final rendered pixels to a true circle. */
+@media (min-width:761px) {
+  .cinematic-intro-logo {
+    display:block !important;
+    border-radius:50% !important;
+    clip-path:circle(49.9% at 50% 50%) !important;
+    -webkit-clip-path:circle(49.9% at 50% 50%) !important;
+    mask-image:radial-gradient(circle at 50% 50%,#000 0 49.9%,transparent 50%) !important;
+    -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 49.9%,transparent 50%) !important;
+    transform-origin:50% 50% !important;
+    animation:tycDesktopLogoCircleIn 1.5s cubic-bezier(.2,.72,.22,1) both !important;
+    will-change:opacity,transform;
+  }
+}
+@keyframes tycDesktopLogoCircleIn {
+  0% {opacity:0;transform:translate(-50%,-50%) scale(.82)}
+  100% {opacity:1;transform:translate(-50%,-50%) scale(1)}
+}

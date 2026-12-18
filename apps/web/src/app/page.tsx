@@ -10,14 +10,14 @@ const slides = [
   { name: "OCEAN", image: "https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1920&q=85", subtitle: "LUXURY ON YOUR OWN TERMS", tagline: "Make every moment on the water unforgettable" }
 ];
 const yachts = [
-  { name: "MISSBEVIOUR CATAMARAN", description: "20 guests · Half-day, full-day and live-aboard charters.", image: "https://cdn3.take.app/media/cmh1tlwya000004l13hp97nf6.jpg?width=1400", badge: "01", booking: "https://take.app/tanzania_yacht_cruising/p/cmh12p9uj0004jv04b2p5l3q9" },
-  { name: "FASTA FASTA", description: "20 guests · Full-day boat experience · 11:00 AM–6:30 PM.", image: "https://cdn3.take.app/media/cmh3k3n6n000b04ju1eo021xl.jpg?width=1400", badge: "02", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3k43zu001zju04uirvbq5r" },
-  { name: "BUTTFLY CATAMARANI", description: "25 guests · Half-day, full-day and 24-hour packages.", image: "https://cdn3.take.app/media/cmh3ibken000004lc8tg46ndu.jpeg?width=1400", badge: "03", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3i46z30004i5040pw6lc1x" },
-  { name: "ALBION CATAMARANI", description: "25 guests · Half-day, full-day and 24-hour packages.", image: "https://cdn3.take.app/media/cmh3ko5n2000e04l27cradxj1.jpg?width=1400", badge: "04", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3koc50008mjr042leyqa47" },
-  { name: "WAVE RIDE", description: "10 guests · Full-day private boat · Food option available.", image: "https://cdn3.take.app/media/cmh3j9ld8000104l1cxmzabdd.jpeg?width=1400", badge: "05", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3j88480012ju04s8q9ougs" },
-  { name: "LUXURY SPEED BOAT", description: "10 guests · Full-day private charter · Standard or premium package.", image: "https://cdn3.take.app/media/cmh3jjp3j000004l736rg7p3g.jpg?width=1400", badge: "06", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3jjxpu0003l704xuq2qtuf" },
-  { name: "KOBA 2 SPEEDBOAT", description: "5 guests · Private boat experience · Food option available.", image: "https://cdn3.take.app/media/cmh3kvcaz000l04l2hzoi48s1.jpg?width=1400", badge: "07", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3kvk8b006zl204n4vbe9sc" },
-  { name: "PRIVATE BOAT", description: "5 guests · Full-day private charter · Standard or premium package.", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1400", badge: "08", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3lkbd6002nl704phowlj2k" }
+  { name: "MISSBEVIOUR CATAMARAN", description: "20 guests · Half-day, full-day and live-aboard charters.", image: "https://cdn3.take.app/media/cmh1tlwya000004l13hp97nf6.jpg?width=1400", badge: "01" },
+  { name: "FASTA FASTA", description: "20 guests · Full-day boat experience · 11:00 AM–6:30 PM.", image: "https://cdn3.take.app/media/cmh3k3n6n000b04ju1eo021xl.jpg?width=1400", badge: "02" },
+  { name: "BUTTFLY CATAMARANI", description: "25 guests · Half-day, full-day and 24-hour packages.", image: "https://cdn3.take.app/media/cmh3ibken000004lc8tg46ndu.jpeg?width=1400", badge: "03" },
+  { name: "ALBION CATAMARANI", description: "25 guests · Half-day, full-day and 24-hour packages.", image: "https://cdn3.take.app/media/cmh3ko5n2000e04l27cradxj1.jpg?width=1400", badge: "04" },
+  { name: "WAVE RIDE", description: "10 guests · Full-day private boat · Food option available.", image: "https://cdn3.take.app/media/cmh3j9ld8000104l1cxmzabdd.jpeg?width=1400", badge: "05" },
+  { name: "LUXURY SPEED BOAT", description: "10 guests · Full-day private charter · Standard or premium package.", image: "https://cdn3.take.app/media/cmh3jjp3j000004l736rg7p3g.jpg?width=1400", badge: "06" },
+  { name: "KOBA 2 SPEEDBOAT", description: "5 guests · Private boat experience · Food option available.", image: "https://cdn3.take.app/media/cmh3kvcaz000l04l2hzoi48s1.jpg?width=1400", badge: "07" },
+  { name: "PRIVATE BOAT", description: "5 guests · Full-day private charter · Standard or premium package.", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1400", badge: "08" }
 ];
 
 export default function HomePage() {

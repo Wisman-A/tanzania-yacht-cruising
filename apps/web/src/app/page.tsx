@@ -31,20 +31,20 @@ export default function HomePage() {
   const current = slides[slide];
 
   useEffect(() => {
-    const stopPageWheelOverOrbit = (event: WheelEvent) => {
+    const handleOrbitWheel = (event: WheelEvent) => {
       const target = event.target;
       if (!(target instanceof Element) || !target.closest(".hero-orbit")) return;
       if (event.cancelable) event.preventDefault();
       event.stopImmediatePropagation();
-      if (wheelLock.current || Math.abs(event.deltaY) < 8) return;
+      if (wheelLock.current || Math.abs(event.deltaY) < 12) return;
       wheelLock.current = true;
       const direction = event.deltaY > 0 ? 1 : -1;
       setSlideDirection(direction);
       setSlide(index => (index + direction + slides.length) % slides.length);
-      window.setTimeout(() => { wheelLock.current = false; }, 700);
+      window.setTimeout(() => { wheelLock.current = false; }, 900);
     };
-    window.addEventListener("wheel", stopPageWheelOverOrbit, { capture: true, passive: false });
-    return () => window.removeEventListener("wheel", stopPageWheelOverOrbit, true);
+    window.addEventListener("wheel", handleOrbitWheel, { capture: true, passive: false });
+    return () => window.removeEventListener("wheel", handleOrbitWheel, true);
   }, []);
 
   useEffect(() => {
@@ -149,20 +149,21 @@ export default function HomePage() {
     </nav>
 
     <div id="home" />
-    <section className="hero" id="yachts" onWheelCapture={e=>{if(!(e.target as HTMLElement).closest(".hero-orbit"))return;e.preventDefault();e.stopPropagation();if(wheelLock.current || Math.abs(e.deltaY)<10)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},700);}} onTouchStart={e=>{touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}} onWheel={e=>{if(wheelLock.current || Math.abs(e.deltaY)<24)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},850);}}>
+    <section className="hero" id="yachts" onTouchStart={e=>{touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}} onWheel={e=>{if(wheelLock.current || Math.abs(e.deltaY)<24)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},850);}}>
       <div className="hero-bg">
         <img key={`backdrop-${slide}`} className="hero-slide-image hero-slide-backdrop" data-slide={slide} data-direction={slideDirection} src={current.image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" data-slide={previousSlide} data-direction={slideDirection} src={slides[previousSlide].image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>}
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" data-slide={slide} data-direction={slideDirection} src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer" loading="eager" fetchPriority="high" decoding="async"/>
       </div><div className="hero-overlay"/>
-      <div className="hero-orbit" aria-label="Scroll up or down to explore yachts" onWheel={e=>{e.preventDefault();e.stopPropagation();if(wheelLock.current || Math.abs(e.deltaY)<12)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},700);}} onTouchStart={e=>{e.preventDefault();e.stopPropagation();touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchMove={e=>{e.preventDefault();e.stopPropagation();}} onTouchEnd={e=>{e.preventDefault();e.stopPropagation();const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>28)changeSlide(delta<0?1:-1);}}>
+      <div className="hero-orbit" aria-label="Scroll up or down to explore yachts" onTouchStart={e=>{e.preventDefault();e.stopPropagation();touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchMove={e=>{e.preventDefault();e.stopPropagation();}} onTouchEnd={e=>{e.preventDefault();e.stopPropagation();const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>28)changeSlide(delta<0?1:-1);}}>
         <div className="hero-orbit-track" aria-hidden="true"/>
         {slides.map((item,index)=>{
-          const relative = (index - slide + slides.length) % slides.length;
-          if (relative !== 0 && relative !== 1 && relative !== slides.length - 1) return null;
-          const slot = relative === 0 ? 0 : relative === 1 ? 1 : -1;
-          const angle = slot === 0 ? 180 : slot < 0 ? 150 : 210;
-          return <button type="button" key={item.name} className={slot===0?"hero-orbit-item active":"hero-orbit-item adjacent"} style={{"--orbit-angle":angle+"deg","--orbit-radius":"218px"} as React.CSSProperties} aria-label={`Show ${item.name}`} aria-current={slot===0?"true":undefined} onClick={e=>{e.stopPropagation();selectSlide(index);}}>
+          const rawOffset = index - slide;
+          const relative = rawOffset > slides.length / 2 ? rawOffset - slides.length : rawOffset < -slides.length / 2 ? rawOffset + slides.length : rawOffset;
+          const slot = relative === 0 ? 0 : relative < 0 ? -1 : 1;
+          const angle = 180 + relative * 30;
+          const visible = Math.abs(relative) <= 1;
+          return <button type="button" key={item.name} className={slot===0?"hero-orbit-item active":visible?"hero-orbit-item adjacent":"hero-orbit-item orbit-hidden"} style={{"--orbit-angle":angle+"deg","--orbit-radius":"218px"} as React.CSSProperties} aria-label={`Show ${item.name}`} aria-hidden={!visible} tabIndex={visible?0:-1} aria-current={slot===0?"true":undefined} onClick={e=>{e.stopPropagation();selectSlide(index);}}>
             <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer"/>
           </button>;
         })}
@@ -216,5 +217,5 @@ export default function HomePage() {
       <label>Full name *<input name="name" placeholder="Enter your full name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address *<input name="email" type="email" placeholder="name@example.com" required/></label><label>Yacht *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Select a yacht</option>{slides.map(y=><option key={y.name} value={y.name}>{y.name}</option>)}</select></label><label>Preferred date *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Number of guests<select name="guests" defaultValue="2">{Array.from({length:25},(_,i)=>i+1).map(count=><option key={count} value={count}>{count}</option>)}</select></label><label className="full-field">Your message<textarea name="message" rows={4} placeholder="Tell us about your trip..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "SENDING..." : "SUBMIT BOOKING REQUEST"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Your request will be submitted through this website. Our team will confirm availability.</p></form></section></div>}
 
     <footer className="footer"><div className="footer-container"><div className="footer-top"><div className="footer-brand"><a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a><p>Explore Tanzania from a different perspective. Your ocean journey starts here.</p></div><div className="footer-col"><h4>Explore</h4><a href="#yachts">Our Yachts</a><a href="#experiences">Experiences</a><a href="#about">About Us</a></div><div className="footer-col"><h4>Company</h4><a href="#contact">Contact Us</a><button type="button" onClick={()=>setBookingOpen(true)}>Book Now</button></div><div className="footer-col"><h4>Discover</h4><a href="#home">The Tanzanian Coast</a><a href="#yachts">Private Charters</a><a href="#yachts">Island Escapes</a></div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} TANZANIA YACHT CRUISING. ALL RIGHTS RESERVED.</p><div className="footer-socials"><a href="#contact" aria-label="Contact">↗</a></div></div></div></footer>
-  </main>;
+  </main>
 }

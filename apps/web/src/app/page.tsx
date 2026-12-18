@@ -99,11 +99,11 @@ export default function HomePage() {
   useEffect(() => {
     if (window.sessionStorage.getItem("tyc-intro-played") === "1" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setIntroVisible(true);
-    const fallback = window.setTimeout(() => {
+    const finishTimer = window.setTimeout(() => {
       window.sessionStorage.setItem("tyc-intro-played", "1");
       setIntroVisible(false);
-    }, 9500);
-    return () => window.clearTimeout(fallback);
+    }, 3150);
+    return () => window.clearTimeout(finishTimer);
   }, []);
 
   const finishIntro = () => {
@@ -209,11 +209,14 @@ export default function HomePage() {
   }
 
   return <main className="ocean-site">
-    {introVisible && <div className="cinematic-intro" role="dialog" aria-label="Tanzania Yacht Cruising introduction">
-      <video className="cinematic-intro-video" autoPlay muted playsInline preload="auto" onEnded={finishIntro} onError={finishIntro}>
-        <source src="/videos/tanzania-yacht-intro.mp4" type="video/mp4" />
-      </video>
-      <button type="button" className="cinematic-intro-skip" onClick={finishIntro}>SKIP INTRO</button>
+    {introVisible && <div className="cinematic-intro" aria-hidden="true">
+      <div className="cinematic-intro-blue-layer" />
+      <img
+        className="cinematic-intro-logo"
+        src="/brand/tanzania-yacht-cruising-logo.webp"
+        alt=""
+        onAnimationEnd={finishIntro}
+      />
     </div>}
     
     <nav className="nav">

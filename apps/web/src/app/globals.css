@@ -1475,3 +1475,283 @@ html{
     z-index:2!important;
   }
 }
+
+
+/* Responsive viewport sizing: keep the existing visual design and only
+   constrain the hero to the space below the fixed navigation. */
+:root { --nav-h: 86px; }
+html, body {
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+body { overflow-x:hidden; }
+.ocean-site { width:100%; max-width:100%; overflow-x:clip; }
+
+.hero {
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:calc(100vh - var(--nav-h))!important;
+  height:calc(100svh - var(--nav-h))!important;
+  min-height:420px!important;
+  max-height:900px!important;
+  margin:0!important;
+  overflow:hidden!important;
+  isolation:isolate;
+}
+.hero-bg {
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+.hero-bg .hero-slide-image,
+.hero-bg .hero-slide-current,
+.hero-bg .hero-slide-previous {
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center 60%!important;
+  transform:none!important;
+  filter:brightness(.62)!important;
+  animation:none!important;
+}
+.hero-bg .hero-slide-backdrop { display:none!important; }
+.hero-bg .hero-slide-previous { z-index:1!important; }
+.hero-bg .hero-slide-current { z-index:2!important; }
+.hero-overlay {
+  position:absolute!important;
+  inset:0!important;
+  z-index:3!important;
+  pointer-events:none!important;
+}
+.hero-name-backdrop {
+  z-index:4!important;
+  max-width:1200px;
+  left:50%!important;
+}
+.hero-content {
+  position:absolute!important;
+  z-index:8!important;
+  left:50%!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:clamp(76px,10vh,112px)!important;
+  transform:none!important;
+  width:100%!important;
+  max-width:1200px!important;
+  margin:0 auto!important;
+  padding:0 clamp(22px,5vw,64px)!important;
+  text-align:left!important;
+}
+.hero-copy {
+  width:min(100%,480px)!important;
+  max-width:480px!important;
+  margin:0!important;
+  text-align:left!important;
+}
+.hero-details { max-width:100%!important; }
+.hero-copy .hero-subtitle {
+  font-size:clamp(10px,1.05vw,14px)!important;
+  line-height:1.4!important;
+}
+.hero-copy .hero-tagline {
+  font-size:clamp(12px,1.2vw,16px)!important;
+  line-height:1.5!important;
+}
+.hero-buttons {
+  justify-content:flex-start!important;
+  margin-top:clamp(10px,1.5vh,18px)!important;
+}
+.hero-booking {
+  min-height:clamp(40px,5vh,48px)!important;
+  font-size:clamp(10px,1vw,12px)!important;
+}
+.hero-manual-controls {
+  z-index:12!important;
+  bottom:clamp(42px,6vh,62px)!important;
+}
+.hero-bottom { z-index:11!important; }
+.hero-slide-arrow,.hero-slide-dots button { touch-action:manipulation; }
+
+/* Other page imagery stays inside its responsive layout. */
+.ocean-site img,
+.ocean-site video {
+  max-width:100%;
+}
+.escape-image {
+  height:auto!important;
+  aspect-ratio:4 / 3;
+}
+.escape-image img {
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover;
+}
+.interior-section {
+  position:relative;
+  width:100%;
+  height:auto!important;
+  min-height:clamp(320px,42vw,620px);
+  max-height:680px;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+}
+.interior-image {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%;
+  object-fit:cover;
+}
+.yachts-grid {
+  width:100%;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+.yacht-card-image {
+  height:auto!important;
+  aspect-ratio:16 / 10;
+  overflow:hidden;
+}
+.yacht-card-image img {
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover;
+}
+.services-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+.escape-container,.section-header,.yachts-grid,.services-container,.footer-container {
+  width:100%;
+  max-width:1200px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+@media (min-width:1025px) {
+  :root { --nav-h:86px; }
+  .hero { max-height:900px!important; }
+  .hero-content { max-width:1200px!important; }
+}
+@media (min-width:641px) and (max-width:1024px) {
+  :root { --nav-h:82px; }
+  .hero { max-height:720px!important; }
+  .hero-content {
+    bottom:clamp(72px,9vh,104px)!important;
+    padding-left:clamp(24px,5vw,52px)!important;
+    padding-right:clamp(24px,5vw,52px)!important;
+  }
+  .hero-copy { width:min(100%,440px)!important; }
+  .yachts-grid,.services-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media (max-width:640px) {
+  :root { --nav-h:74px; }
+  .nav,.nav.scrolled {
+    min-height:var(--nav-h)!important;
+    padding:14px 16px!important;
+  }
+  .nav-toggle {
+    display:flex!important;
+    flex-direction:column;
+    gap:5px;
+    padding:8px;
+    border:0;
+    background:transparent;
+  }
+  .nav-toggle span {
+    display:block;
+    width:22px;
+    height:2px;
+    background:#fff;
+  }
+  .nav-links { display:none!important; }
+  .nav-links.open { display:flex!important; }
+  .nav-actions {
+    display:flex!important;
+    margin-left:auto!important;
+    gap:7px!important;
+  }
+  .nav-compare { display:none!important; }
+  .nav-actions .nav-cta {
+    display:inline-flex!important;
+    min-height:36px!important;
+    padding:0 11px!important;
+    font-size:clamp(8px,2.2vw,10px)!important;
+    white-space:nowrap!important;
+  }
+  .hero {
+    height:calc(100vh - var(--nav-h))!important;
+    height:calc(100svh - var(--nav-h))!important;
+    min-height:380px!important;
+    max-height:none!important;
+  }
+  .hero-bg .hero-slide-image,
+  .hero-bg .hero-slide-current,
+  .hero-bg .hero-slide-previous {
+    object-position:center 56%!important;
+    filter:brightness(.72) saturate(1.04)!important;
+  }
+  .hero-content {
+    left:0!important;
+    bottom:clamp(76px,11vh,104px)!important;
+    width:100%!important;
+    max-width:none!important;
+    padding:0 18px!important;
+  }
+  .hero-copy {
+    width:min(100%,390px)!important;
+    max-width:390px!important;
+  }
+  .hero-copy .hero-subtitle {
+    font-size:clamp(9px,2.6vw,12px)!important;
+    letter-spacing:1.2px!important;
+  }
+  .hero-copy .hero-tagline {
+    font-size:clamp(11px,3vw,14px)!important;
+  }
+  .hero-buttons { margin-top:11px!important; }
+  .hero-booking { min-height:39px!important; }
+  .hero-name-backdrop {
+    bottom:clamp(120px,19vh,170px)!important;
+    width:94%!important;
+    font-size:clamp(24px,7vw,42px)!important;
+    white-space:normal!important;
+    line-height:.96!important;
+  }
+  .hero-manual-controls {
+    bottom:40px!important;
+    gap:12px!important;
+  }
+  .hero-bottom {
+    min-height:30px;
+    padding:8px 14px!important;
+    font-size:7px!important;
+  }
+  .escape-container { grid-template-columns:1fr!important; }
+  .yachts-grid,.services-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .escape-image { aspect-ratio:4 / 3; }
+  .interior-section {
+    min-height:320px;
+    aspect-ratio:4 / 3;
+  }
+  .yacht-card-image { aspect-ratio:16 / 10; }
+}

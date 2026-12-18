@@ -10,14 +10,14 @@ const slides = [
   { name: "OCEAN", image: "https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1920&q=85", subtitle: "LUXURY ON YOUR OWN TERMS", tagline: "Make every moment on the water unforgettable" }
 ];
 const yachts = [
-  { name: "MISSBEHAVIOUR CATAMARAN", description: "20 guests · Half-day, full-day and live-aboard charters.", image: "https://cdn3.take.app/media/cmh1tlwya000004l13hp97nf6.jpg?width=1400", badge: "01", booking: "https://take.app/tanzania_yacht_cruising/p/cmh12p9uj0004jv04b2p5l3q9" },
+  { name: "MISSBEVIOUR CATAMARAN", description: "20 guests · Half-day, full-day and live-aboard charters.", image: "https://cdn3.take.app/media/cmh1tlwya000004l13hp97nf6.jpg?width=1400", badge: "01", booking: "https://take.app/tanzania_yacht_cruising/p/cmh12p9uj0004jv04b2p5l3q9" },
   { name: "FASTA FASTA", description: "20 guests · Full-day boat experience · 11:00 AM–6:30 PM.", image: "https://cdn3.take.app/media/cmh3k3n6n000b04ju1eo021xl.jpg?width=1400", badge: "02", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3k43zu001zju04uirvbq5r" },
-  { name: "BUTTFLY CATAMARAN", description: "25 guests · Half-day, full-day and 24-hour packages.", image: "https://cdn3.take.app/media/cmh3ibken000004lc8tg46ndu.jpeg?width=1400", badge: "03", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3i46z30004i5040pw6lc1x" },
-  { name: "ALBION CATAMARAN", description: "25 guests · Half-day, full-day and 24-hour packages.", image: "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=900&q=85", badge: "04", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3koc50008mjr042leyqa47" },
+  { name: "BUTTFLY CATAMARANI", description: "25 guests · Half-day, full-day and 24-hour packages.", image: "https://cdn3.take.app/media/cmh3ibken000004lc8tg46ndu.jpeg?width=1400", badge: "03", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3i46z30004i5040pw6lc1x" },
+  { name: "ALBION CATAMARANI", description: "25 guests · Half-day, full-day and 24-hour packages.", image: "https://cdn3.take.app/media/cmh3ko5n2000e04l27cradxj1.jpg?width=1400", badge: "04", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3koc50008mjr042leyqa47" },
   { name: "WAVE RIDE", description: "10 guests · Full-day private boat · Food option available.", image: "https://cdn3.take.app/media/cmh3j9ld8000104l1cxmzabdd.jpeg?width=1400", badge: "05", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3j88480012ju04s8q9ougs" },
-  { name: "LUXURY SPEED BOAT", description: "10 guests · Full-day private charter · Standard or premium package.", image: "https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=900&q=85", badge: "06", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3jjxpu0003l704xuq2qtuf" },
-  { name: "KOBA 2 SPEEDBOAT", description: "5 guests · Private boat experience · Food option available.", image: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=900&q=85", badge: "07", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3kvk8b006zl204n4vbe9sc" },
-  { name: "PRIVATE BOAT", description: "5 guests · Full-day private charter · Standard or premium package.", image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900&q=85", badge: "08", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3lkbd6002nl704phowlj2k" }
+  { name: "LUXURY SPEED BOAT", description: "10 guests · Full-day private charter · Standard or premium package.", image: "https://cdn3.take.app/media/cmh3jjp3j000004l736rg7p3g.jpg?width=1400", badge: "06", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3jjxpu0003l704xuq2qtuf" },
+  { name: "KOBA 2 SPEEDBOAT", description: "5 guests · Private boat experience · Food option available.", image: "https://cdn3.take.app/media/cmh3kvcaz000l04l2hzoi48s1.jpg?width=1400", badge: "07", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3kvk8b006zl204n4vbe9sc" },
+  { name: "PRIVATE BOAT", description: "5 guests · Full-day private charter · Standard or premium package.", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1400", badge: "08", booking: "https://take.app/tanzania_yacht_cruising/p/cmh3lkbd6002nl704phowlj2k" }
 ];
 
 export default function HomePage() {
@@ -182,7 +182,7 @@ export default function HomePage() {
     </div></section>
 
     <section className="featured-section" id="yachts">
-      <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">YACHT EXPERIENCES</h2></div></div>
+      <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">OUR FLEET & EXPERIENCES</h2></div></div>
       <div className="yachts-grid">{yachts.map(y=><article className="yacht-card reveal" key={y.badge}>
         <div className="yacht-card-image"><img src={y.image} alt={y.name} loading="lazy"/><span className="yacht-card-badge">{y.badge}</span></div>
         <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><a href={y.booking} target="_blank" rel="noreferrer" className="book-now">BOOK NOW <span>↗</span></a></div>

@@ -130,7 +130,7 @@ export default function HomePage() {
     </nav>
 
     <div id="home" />
-    <section className="hero" id="yachts" onTouchStart={e=>{touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}} onWheel={e=>{if(wheelLock.current || Math.abs(e.deltaY)<24)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},850);}}>
+    <section className="hero" id="yachts" onWheelCapture={e=>{if(!(e.target as HTMLElement).closest(".hero-orbit"))return;e.preventDefault();e.stopPropagation();if(wheelLock.current || Math.abs(e.deltaY)<10)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},700);}} onTouchStart={e=>{touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}} onWheel={e=>{if(wheelLock.current || Math.abs(e.deltaY)<24)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},850);}}>
       <div className="hero-bg">
         <img key={`backdrop-${slide}`} className="hero-slide-image hero-slide-backdrop" data-slide={slide} src={current.image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" data-slide={previousSlide} src={slides[previousSlide].image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>}

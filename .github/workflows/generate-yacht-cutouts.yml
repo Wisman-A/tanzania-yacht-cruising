@@ -2,8 +2,11 @@ name: Generate yacht foreground cutouts
 
 on:
   push:
+    branches: ["main"]
     paths:
       - ".github/workflows/generate-yacht-cutouts.yml"
+      - "apps/web/src/app/page.tsx"
+      - "apps/web/src/app/globals.css"
   workflow_dispatch:
 
 permissions:

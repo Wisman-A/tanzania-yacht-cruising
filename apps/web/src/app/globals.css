@@ -3219,7 +3219,7 @@ html, body, button, input, select, textarea,
 @media(max-width:760px){.experience-popup-backdrop{padding:12px}.experience-popup-backdrop>.experience-inline-detail{width:100%!important;max-width:560px!important;max-height:90dvh!important;grid-template-columns:1fr!important}.experience-popup-backdrop>.experience-inline-detail .experience-inline-visual,.experience-popup-backdrop>.experience-inline-detail .experience-inline-visual img{height:190px!important;min-height:190px!important}}
 
 
-/* African-inspired geometric medallions: layered circles, beadwork dots and angular motifs. */
+/* Blue African-inspired circular beadwork pattern, repeated around each dark section. */
 :where(.escape-section,.cta-section,.footer){
   position:relative;
   isolation:isolate;
@@ -3227,16 +3227,28 @@ html, body, button, input, select, textarea,
 .african-circle-art{
   position:absolute;
   z-index:0;
-  width:clamp(260px,38vw,520px);
-  aspect-ratio:1;
-  right:clamp(-170px,-10vw,-70px);
-  top:50%;
-  transform:translateY(-50%);
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
   pointer-events:none;
   user-select:none;
-  opacity:.34;
+  opacity:.72;
 }
-.african-circle-art svg{display:block;width:100%;height:100%;overflow:visible}
+.african-circle-art svg{
+  position:absolute;
+  display:block;
+  width:clamp(170px,22vw,300px);
+  height:auto;
+  overflow:visible;
+}
+.african-circle-art .art-a{top:-85px;left:3%;width:clamp(190px,25vw,330px)}
+.african-circle-art .art-b{top:12%;right:2%;width:clamp(170px,21vw,280px)}
+.african-circle-art .art-c{top:48%;left:20%;width:clamp(145px,18vw,235px)}
+.african-circle-art .art-d{top:62%;right:18%;width:clamp(190px,24vw,310px)}
+.african-circle-art .art-e{bottom:-105px;left:-2%;width:clamp(180px,23vw,300px)}
+.african-circle-art .art-f{bottom:-75px;right:1%;width:clamp(165px,20vw,270px)}
+.african-circle-art .art-g{top:27%;left:53%;width:clamp(125px,15vw,195px)}
 .african-art-outer{transform-origin:260px 260px;animation:africanRingTurn 110s linear infinite}
 .african-art-middle{transform-origin:260px 260px;animation:africanRingTurn 82s linear infinite reverse}
 .african-art-inner{transform-origin:260px 260px;animation:africanRingTurn 130s linear infinite}
@@ -3246,12 +3258,15 @@ html, body, button, input, select, textarea,
 }
 @keyframes africanRingTurn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media(max-width:760px){
-  .african-circle-art{
-    width:clamp(180px,58vw,260px);
-    right:-105px;
-    top:52%;
-    opacity:.18;
-  }
+  .african-circle-art{opacity:.55}
+  .african-circle-art svg{width:clamp(125px,38vw,175px)}
+  .african-circle-art .art-a{top:-35px;left:-35px;width:160px}
+  .african-circle-art .art-b{top:9%;right:-42px;width:155px}
+  .african-circle-art .art-c{top:34%;left:10%;width:125px}
+  .african-circle-art .art-d{top:48%;right:4%;width:165px}
+  .african-circle-art .art-e{bottom:8%;left:-45px;width:155px}
+  .african-circle-art .art-f{bottom:-40px;right:-35px;width:150px}
+  .african-circle-art .art-g{top:68%;left:48%;width:120px}
 }
 @media(prefers-reduced-motion:reduce){
   .african-art-outer,.african-art-middle,.african-art-inner{animation:none!important}

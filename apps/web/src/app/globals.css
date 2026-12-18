@@ -2502,7 +2502,7 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 
 /* Right-edge yacht image orbit navigator */
 .hero-orbit {
-  position:absolute; z-index:12; top:50%; right:-282px;
+  position:absolute; z-index:12; top:50%; right:-225px;
   width:460px; height:460px; transform:translateY(-50%);
   pointer-events:auto; touch-action:none; overscroll-behavior:contain; cursor:ns-resize;
 }
@@ -2531,12 +2531,12 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 }
 .hero-orbit-item:focus-visible {outline:2px solid #f0cc82;outline-offset:5px}
 @media(max-width:760px) {
-  .hero-orbit {right:-282px;width:390px;height:390px}
+  .hero-orbit {right:-225px;width:390px;height:390px}
   .hero-orbit-item {width:43px;height:43px;--orbit-radius:185px!important}
   .hero-orbit-item.active {width:64px;height:64px}
 }
 @media(max-width:390px) {
-  .hero-orbit {right:-292px;width:360px;height:360px}
+  .hero-orbit {right:-205px;width:360px;height:360px}
   .hero-orbit-item {width:38px;height:38px;--orbit-radius:172px!important}
   .hero-orbit-item.active {width:58px;height:58px}
 }
@@ -2621,13 +2621,13 @@ html, body { max-width:100%; overflow-x:clip; }
   animation-timing-function: cubic-bezier(.16,.78,.22,1) !important;
 }
 @media(max-width:760px) {
-  .hero-orbit { right: -282px !important; }
+  .hero-orbit { right: -225px !important; }
   .hero-orbit-item.active { width: 66px !important; height: 66px !important; }
   .hero-orbit-item { opacity: .24 !important; }
   .hero-orbit-item.adjacent { opacity: .32 !important; }
 }
 @media(max-width:390px) {
-  .hero-orbit { right: -292px !important; }
+  .hero-orbit { right: -205px !important; }
   .hero-orbit-item.active { width: 60px !important; height: 60px !important; }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -2641,7 +2641,7 @@ html, body { max-width:100%; overflow-x:clip; }
   overscroll-behavior-y: none !important;
   touch-action: none !important;
   -ms-touch-action: none !important;
-  contain: layout paint;
+  contain: layout;
 }
 .hero-orbit,
 .hero-orbit * {

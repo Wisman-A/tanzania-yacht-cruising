@@ -3483,3 +3483,50 @@ html, body, button, input, select, textarea,
   .cinematic-intro-copy { animation: none !important; opacity: 1 !important; }
   .cinematic-intro-start { animation: none !important; opacity: 1 !important; transform: translateX(-50%) !important; }
 }
+
+
+/* Desktop alignment and clean artwork: centre the logo and remove dark edging. */
+@media (min-width: 761px) {
+  .cinematic-intro-logo {
+    left: 50% !important;
+    top: 22% !important;
+    width: clamp(175px, 19vw, 238px) !important;
+    height: auto !important;
+    max-height: 25vh !important;
+    margin: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    object-fit: contain !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  .cinematic-intro-copy {
+    left: 50% !important;
+    top: 49% !important;
+    width: min(92vw, 1080px) !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    transform: translateX(-50%) !important;
+  }
+}
+.cinematic-intro-copy h1,
+.cinematic-intro-copy h1 span,
+.cinematic-intro-copy h1 strong,
+.cinematic-intro-eyebrow,
+.cinematic-intro-tagline {
+  -webkit-text-stroke: 0 transparent !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+.cinematic-intro-logo {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+@media (max-width: 760px) {
+  .cinematic-intro-logo {
+    left: 50% !important;
+    filter: none !important;
+  }
+}

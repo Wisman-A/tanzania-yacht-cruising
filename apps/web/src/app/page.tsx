@@ -204,19 +204,20 @@ export default function HomePage() {
   }
 
   return <main className="ocean-site">
-    {introVisible && <div className="cinematic-intro" aria-label="Tanzania Yacht Cruising">
-      <div className="cinematic-intro-blue-layer" />
-      <div className="cinematic-intro-copy">
-        <p className="cinematic-intro-eyebrow">TANZANIA · ZANZIBAR · INDIAN OCEAN</p>
-        <h1>DISCOVER THE OCEAN.</h1>
-        <p className="cinematic-intro-tagline">EXPERIENCE MORE.</p>
-      </div>
+    {introVisible && <div className="cinematic-intro" aria-label="Luxury in Mbudya Island">
+      <div className="cinematic-intro-photo" />
+      <div className="cinematic-intro-shade" />
       <img
         className="cinematic-intro-logo"
         src="/brand/tanzania-yacht-cruising-logo.webp"
         alt="Tanzania Yacht Cruising"
         onAnimationEnd={finishIntro}
       />
+      <div className="cinematic-intro-copy">
+        <p className="cinematic-intro-eyebrow">TANZANIA YACHT CRUISING PRESENTS</p>
+        <h1><span>LUXURY IN</span><strong>MBUDYA ISLAND</strong></h1>
+        <p className="cinematic-intro-tagline">THE INDIAN OCEAN, REIMAGINED</p>
+      </div>
     </div>}
     
     <nav className="nav">

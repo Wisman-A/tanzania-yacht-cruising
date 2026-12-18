@@ -18,7 +18,7 @@ export default function HomePage() {
   const [previousSlide, setPreviousSlide] = useState(0);
   const [transitionActive, setTransitionActive] = useState(false);
   const slideRef = useRef(0);
-  const transitionTimer = useRef<ReturnType<typeof window.setTimeout> | null>(null);
+  const transitionTimer = useRef<number | null>(null);
   const touchStartY = useRef(0);
   const wheelLock = useRef(false);
   const changeSlide = (direction: number) => {

@@ -2968,3 +2968,38 @@ html, body, button, input, select, textarea,
     filter:blur(0);
   }
 }
+
+
+/* Cinematic detail interaction for the moving ocean experience cards. */
+.experience-photo-clickable{cursor:pointer;outline:none}
+.experience-photo-clickable img{transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .6s ease!important}
+.experience-photo-clickable:hover img,.experience-photo-clickable:focus-visible img{transform:scale(1.09);filter:saturate(1.12)}
+.experience-photo-clickable figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.experience-card-open{font-size:9px;letter-spacing:.16em;color:#e5c78e;opacity:0;transform:translateY(7px);transition:opacity .3s ease,transform .3s ease}
+.experience-photo-clickable:hover .experience-card-open,.experience-photo-clickable:focus-visible .experience-card-open{opacity:1;transform:translateY(0)}
+.experience-detail-backdrop{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:clamp(12px,3vw,34px);background:rgba(2,10,17,.82);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);perspective:1500px;animation:experienceBackdropIn .35s ease both}
+.experience-detail-panel{position:relative;width:min(1080px,100%);max-height:min(90vh,900px);overflow:auto;overscroll-behavior:contain;color:#f7f1e7;background:linear-gradient(145deg,#172b37 0%,#091923 62%,#07131c 100%);border:1px solid rgba(222,190,133,.3);border-radius:22px;box-shadow:0 35px 110px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.08);transform-origin:50% 65%;animation:experiencePanelReveal .72s cubic-bezier(.16,.78,.2,1) both}
+.experience-detail-close{position:absolute;z-index:5;top:15px;right:15px;width:43px;height:43px;border-radius:50%;border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(4,16,24,.55);font-size:27px;line-height:1;cursor:pointer;backdrop-filter:blur(10px)}
+.experience-detail-visual{height:clamp(230px,37vh,390px);position:relative;overflow:hidden;background:#0b1d28}
+.experience-detail-visual img{width:100%;height:100%;display:block;object-fit:cover;animation:experienceImageReveal 1.1s cubic-bezier(.18,.72,.22,1) both}
+.experience-detail-image-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,13,21,.72),rgba(3,13,21,.08) 78%),linear-gradient(0deg,rgba(3,13,21,.68),transparent 65%)}
+.experience-detail-image-copy{position:absolute;left:clamp(22px,5vw,58px);right:22px;bottom:clamp(24px,4vw,42px)}
+.experience-detail-image-copy span,.experience-detail-label{color:#d8b979;font-size:9px;font-weight:700;letter-spacing:.2em}
+.experience-detail-image-copy h2{margin:12px 0 0;max-width:760px;color:#fff;font-size:clamp(27px,5vw,54px);line-height:1.04;letter-spacing:-.045em}
+.experience-detail-content{padding:clamp(24px,4vw,48px) clamp(22px,5vw,58px) clamp(26px,4vw,44px)}
+.experience-detail-content .section-kicker{margin:0 0 12px;color:#d8b979}
+.experience-detail-content h3{margin:0 0 13px;color:#fff;font-size:clamp(22px,3vw,34px);line-height:1.15}
+.experience-detail-description{max-width:790px;margin:0;color:rgba(247,241,231,.78);font-size:14px;line-height:1.85}
+.experience-detail-analysis{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,48px);margin-top:28px;padding-top:23px;border-top:1px solid rgba(255,255,255,.13)}
+.experience-detail-analysis ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.experience-detail-analysis li{position:relative;padding-left:19px;color:rgba(247,241,231,.86);font-size:12px;line-height:1.6}
+.experience-detail-analysis li:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#d8b979;box-shadow:0 0 12px rgba(216,185,121,.5)}
+.experience-detail-planning p{margin:14px 0 0;color:rgba(247,241,231,.72);font-size:12px;line-height:1.8}
+.experience-detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:15px 22px;margin-top:29px}
+.experience-detail-actions .btn-primary{cursor:pointer}
+.experience-detail-actions>span{color:rgba(247,241,231,.48);font-size:10px;line-height:1.5}
+@keyframes experienceBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes experiencePanelReveal{from{opacity:0;transform:translateY(32px) rotateX(7deg) scale(.94);filter:blur(8px)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1);filter:blur(0)}}
+@keyframes experienceImageReveal{from{transform:scale(1.12);filter:brightness(.65)}to{transform:scale(1);filter:brightness(1)}}
+@media(max-width:680px){.experience-detail-backdrop{padding:9px;align-items:center}.experience-detail-panel{max-height:94dvh;border-radius:16px}.experience-detail-visual{height:clamp(190px,30vh,280px)}.experience-detail-analysis{grid-template-columns:1fr;gap:20px;margin-top:21px;padding-top:18px}.experience-detail-content{padding:22px 20px 25px}.experience-detail-actions{align-items:flex-start;flex-direction:column}.experience-detail-actions .btn-primary{width:100%}.experience-card-open{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.experience-detail-backdrop,.experience-detail-panel,.experience-detail-visual img{animation:none!important}.experience-photo-clickable img,.experience-card-open{transition:none!important}}

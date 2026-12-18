@@ -1239,3 +1239,27 @@ html{
 @media(min-width:761px){
   .hero-manual-controls{bottom:64px}
 }
+
+
+/* Final hero hierarchy: low yacht title, left-side details and booking. */
+.hero-name-backdrop{position:absolute!important;z-index:2!important;left:50%!important;bottom:clamp(105px,16vh,175px)!important;transform:translateX(-50%)!important;width:94%!important;text-align:center!important;color:rgba(255,255,255,.48)!important;font-size:clamp(38px,7.6vw,112px)!important;font-weight:900!important;line-height:.9!important;letter-spacing:-.055em!important;white-space:nowrap!important;text-transform:uppercase!important;text-shadow:0 3px 24px rgba(0,0,0,.38)!important;pointer-events:none!important;animation:heroNameSettle .8s ease both!important}
+@keyframes heroNameSettle{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.hero-content{z-index:5!important;left:0!important;top:48%!important;bottom:auto!important;transform:translateY(-50%)!important;width:min(520px,48vw)!important;max-width:520px!important;padding:0 0 0 clamp(26px,7vw,110px)!important;text-align:left!important}
+.hero-copy{max-width:430px!important;margin:0!important;text-align:left!important}
+.hero-details{width:auto!important;max-width:430px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;backdrop-filter:none!important;text-align:left!important}
+.hero-copy .hero-subtitle{font-size:clamp(10px,.95vw,13px)!important;letter-spacing:1.5px!important;line-height:1.55!important;color:#fff!important}
+.hero-copy .hero-tagline{margin-top:10px!important;font-size:clamp(13px,1.15vw,16px)!important;line-height:1.65!important;color:rgba(255,255,255,.88)!important}
+.hero-buttons{justify-content:flex-start!important;margin-top:24px!important}
+.hero-manual-controls{z-index:12!important;bottom:46px!important;pointer-events:auto!important}
+.hero-manual-controls button{pointer-events:auto!important;touch-action:manipulation!important;position:relative!important;z-index:13!important}
+.hero-slide-arrow,.hero-slide-dots button{cursor:pointer!important}
+@media(max-width:760px){
+ .hero-content{top:38%!important;bottom:auto!important;left:0!important;width:min(88%,390px)!important;max-width:390px!important;padding:0 0 0 20px!important;transform:translateY(-50%)!important}
+ .hero-copy,.hero-details{max-width:100%!important}
+ .hero-copy .hero-subtitle{font-size:9px!important;letter-spacing:1.15px!important}
+ .hero-copy .hero-tagline{font-size:12px!important;line-height:1.5!important}
+ .hero-buttons{justify-content:flex-start!important;margin-top:16px!important}
+ .hero-name-backdrop{bottom:clamp(112px,17vh,150px)!important;width:96%!important;font-size:clamp(28px,8.2vw,58px)!important;letter-spacing:-.06em!important;white-space:normal!important;line-height:.95!important}
+ .hero-manual-controls{bottom:48px!important}
+}
+@media(max-width:390px){.hero-content{top:36%!important;padding-left:16px!important;width:90%!important}.hero-name-backdrop{font-size:clamp(25px,7.8vw,34px)!important;bottom:112px!important}}

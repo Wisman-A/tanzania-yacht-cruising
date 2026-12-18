@@ -3219,72 +3219,40 @@ html, body, button, input, select, textarea,
 @media(max-width:760px){.experience-popup-backdrop{padding:12px}.experience-popup-backdrop>.experience-inline-detail{width:100%!important;max-width:560px!important;max-height:90dvh!important;grid-template-columns:1fr!important}.experience-popup-backdrop>.experience-inline-detail .experience-inline-visual,.experience-popup-backdrop>.experience-inline-detail .experience-inline-visual img{height:190px!important;min-height:190px!important}}
 
 
-/* Small illustrated sea life following separate circular paths. */
+/* African-inspired geometric medallions: layered circles, beadwork dots and angular motifs. */
 :where(.escape-section,.cta-section,.footer){
   position:relative;
   isolation:isolate;
-  overflow:hidden;
 }
-.ocean-life-orbit{
+.african-circle-art{
   position:absolute;
-  inset:0;
   z-index:0;
-  overflow:hidden;
+  width:clamp(260px,38vw,520px);
+  aspect-ratio:1;
+  right:clamp(-170px,-10vw,-70px);
+  top:50%;
+  transform:translateY(-50%);
   pointer-events:none;
   user-select:none;
+  opacity:.34;
 }
-:where(.escape-section,.cta-section,.footer)>*:not(.ocean-life-orbit){
+.african-circle-art svg{display:block;width:100%;height:100%;overflow:visible}
+.african-art-outer{transform-origin:260px 260px;animation:africanRingTurn 110s linear infinite}
+.african-art-middle{transform-origin:260px 260px;animation:africanRingTurn 82s linear infinite reverse}
+.african-art-inner{transform-origin:260px 260px;animation:africanRingTurn 130s linear infinite}
+:where(.escape-section,.cta-section,.footer)>*:not(.african-circle-art){
   position:relative;
   z-index:1;
 }
-.ocean-life-item{
-  position:absolute;
-  top:0;
-  left:0;
-  display:block;
-  overflow:visible;
-  offset-path:ellipse(39% 34% at 50% 50%);
-  offset-anchor:center;
-  offset-rotate:auto;
-  opacity:.56;
-}
-.ocean-fish{
-  width:28px;
-  height:19px;
-  animation:oceanOrbitFish 31s linear infinite;
-}
-.ocean-shark{
-  width:42px;
-  height:23px;
-  animation:oceanOrbitShark 43s linear infinite;
-  animation-delay:-13s;
-  opacity:.43;
-}
-.ocean-anchor{
-  width:22px;
-  height:27px;
-  animation:oceanOrbitAnchor 51s linear infinite reverse;
-  animation-delay:-21s;
-  opacity:.48;
-}
-.ocean-boat{
-  width:34px;
-  height:25px;
-  animation:oceanOrbitBoat 39s linear infinite reverse;
-  animation-delay:-8s;
-  opacity:.52;
-}
-@keyframes oceanOrbitFish{from{offset-distance:0%}to{offset-distance:100%}}
-@keyframes oceanOrbitShark{from{offset-distance:0%}to{offset-distance:100%}}
-@keyframes oceanOrbitAnchor{from{offset-distance:0%}to{offset-distance:100%}}
-@keyframes oceanOrbitBoat{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes africanRingTurn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media(max-width:760px){
-  .ocean-life-item{offset-path:ellipse(43% 29% at 50% 50%)}
-  .ocean-fish{width:23px;height:16px}
-  .ocean-shark{width:34px;height:19px}
-  .ocean-anchor{width:18px;height:23px}
-  .ocean-boat{width:28px;height:21px}
+  .african-circle-art{
+    width:clamp(230px,76vw,340px);
+    right:-120px;
+    top:52%;
+    opacity:.25;
+  }
 }
 @media(prefers-reduced-motion:reduce){
-  .ocean-life-item{animation:none!important;offset-path:none;display:none}
+  .african-art-outer,.african-art-middle,.african-art-inner{animation:none!important}
 }

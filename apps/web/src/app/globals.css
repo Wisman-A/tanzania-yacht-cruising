@@ -2504,7 +2504,7 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 .hero-orbit {
   position:absolute; z-index:12; top:50%; right:-282px;
   width:460px; height:460px; transform:translateY(-50%);
-  pointer-events:auto; touch-action:pan-y; cursor:ns-resize;
+  pointer-events:auto; touch-action:none; overscroll-behavior:contain; cursor:ns-resize;
 }
 .hero-orbit-track {
   position:absolute; inset:0; border:1px solid rgba(224,190,119,.48);

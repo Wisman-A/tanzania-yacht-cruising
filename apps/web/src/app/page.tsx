@@ -139,8 +139,8 @@ export default function HomePage() {
       <div className="hero-content">
         <h1 className="hero-yacht-title" key={current.name}>{current.name}</h1>
         <div className="hero-copy">
-          <div className="hero-details"><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p></div>
-          <div className="hero-buttons"><button type="button" className="hero-booking" onClick={()=>{setSelectedYacht(current.name);setBookingOpen(true);}} aria-label="Book this yacht"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg><span>BOOK NOW</span></button></div>
+          <div className="hero-details" key={`details-${current.name}`}><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p></div>
+          <div className="hero-buttons" key={`actions-${current.name}`}><button type="button" className="hero-booking" onClick={()=>{setSelectedYacht(current.name);setBookingOpen(true);}} aria-label="Book this yacht"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg><span>BOOK NOW</span></button></div>
         </div>
       </div>
       <div className="hero-footer-row">

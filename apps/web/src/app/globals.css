@@ -3260,12 +3260,12 @@ html, body, button, input, select, textarea,
   z-index:1;
 }
 @keyframes oceanFishOrbit{
-  from{transform:rotate(0deg) translateX(145px) rotate(0deg)}
-  to{transform:rotate(360deg) translateX(145px) rotate(-360deg)}
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
 }
 @keyframes oceanFleetOrbit{
-  from{transform:rotate(0deg) translateX(215px) rotate(0deg)}
-  to{transform:rotate(-360deg) translateX(215px) rotate(360deg)}
+  from{transform:rotate(0deg)}
+  to{transform:rotate(-360deg)}
 }
 @media(max-width:760px){
   :where(.escape-section,.services-section,.cta-section,.enquiry-section,.footer)::before{
@@ -3278,12 +3278,12 @@ html, body, button, input, select, textarea,
   }
 }
 @keyframes oceanFishOrbitMobile{
-  from{transform:rotate(0deg) translateX(92px) rotate(0deg)}
-  to{transform:rotate(360deg) translateX(92px) rotate(-360deg)}
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
 }
 @keyframes oceanFleetOrbitMobile{
-  from{transform:rotate(0deg) translateX(138px) rotate(0deg)}
-  to{transform:rotate(-360deg) translateX(138px) rotate(360deg)}
+  from{transform:rotate(0deg)}
+  to{transform:rotate(-360deg)}
 }
 @media(prefers-reduced-motion:reduce){
   :where(.escape-section,.services-section,.cta-section,.enquiry-section,.footer)::before,

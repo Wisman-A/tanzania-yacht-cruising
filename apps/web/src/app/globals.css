@@ -2549,3 +2549,87 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 html, body { max-width:100%; overflow-x:clip; }
 #__next { overflow-x:clip; }
 .hero { overflow-x:clip; }
+
+
+/* Three-item yacht orbit: active vessel stays clear, adjacent vessels fade softly. */
+.hero-orbit-item {
+  z-index: 2 !important;
+  opacity: .3 !important;
+  filter: blur(1.15px) saturate(.72) !important;
+  transform: translate(-50%,-50%) rotate(var(--orbit-angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--orbit-angle))) scale(.86) !important;
+  transition:
+    width .85s cubic-bezier(.2,.75,.2,1),
+    height .85s cubic-bezier(.2,.75,.2,1),
+    opacity .85s ease,
+    filter .85s ease,
+    border-color .85s ease,
+    box-shadow .85s ease,
+    transform .85s cubic-bezier(.2,.75,.2,1) !important;
+}
+.hero-orbit-item.adjacent {
+  opacity: .38 !important;
+  filter: blur(1px) saturate(.78) !important;
+}
+.hero-orbit-item.active {
+  z-index: 4 !important;
+  width: 88px !important;
+  height: 88px !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: translate(-50%,-50%) rotate(var(--orbit-angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--orbit-angle))) scale(1) !important;
+}
+.hero-orbit-item:hover {
+  opacity: .72 !important;
+}
+.hero-orbit-item.active:hover {
+  opacity: 1 !important;
+}
+.hero-orbit-track {
+  opacity: .42 !important;
+  mask-image: linear-gradient(90deg,#000 0%,#000 55%,transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg,#000 0%,#000 55%,transparent 100%);
+}
+
+/* Keep the full Koba 2 and Private Boat photographs visible; the cover backdrop
+   fills the frame behind them so no source content is cropped. */
+.hero-bg .hero-slide-current[data-slide="6"],
+.hero-bg .hero-slide-current[data-slide="7"],
+.hero-bg .hero-slide-previous[data-slide="6"],
+.hero-bg .hero-slide-previous[data-slide="7"] {
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+/* Consistent, unhurried text entrance on desktop and mobile. */
+.hero-yacht-title {
+  animation-duration: 1.12s !important;
+  animation-timing-function: cubic-bezier(.16,.78,.22,1) !important;
+}
+.hero-details .hero-subtitle {
+  animation-duration: .92s !important;
+  animation-delay: .18s !important;
+  animation-timing-function: cubic-bezier(.16,.78,.22,1) !important;
+}
+.hero-details .hero-tagline {
+  animation-duration: 1.02s !important;
+  animation-delay: .34s !important;
+  animation-timing-function: cubic-bezier(.16,.78,.22,1) !important;
+}
+.hero-buttons {
+  animation-duration: .98s !important;
+  animation-delay: .5s !important;
+  animation-timing-function: cubic-bezier(.16,.78,.22,1) !important;
+}
+@media(max-width:760px) {
+  .hero-orbit { right: -282px !important; }
+  .hero-orbit-item.active { width: 66px !important; height: 66px !important; }
+  .hero-orbit-item { opacity: .24 !important; }
+  .hero-orbit-item.adjacent { opacity: .32 !important; }
+}
+@media(max-width:390px) {
+  .hero-orbit { right: -292px !important; }
+  .hero-orbit-item.active { width: 60px !important; height: 60px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-orbit-item { transition: none !important; filter: none !important; }
+}

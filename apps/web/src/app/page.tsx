@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 const slides = [
   { name: "MISSBEVIOUR CATAMARAN", image: "https://www.daressalaamrocktheyacht.com/__l5e/assets-v1/7573dd1a-4c73-4492-8e5d-da85f9b30545/cat-ms-behavior-01.jpg", subtitle: "PRIVATE CATAMARAN CHARTER · ZANZIBAR", tagline: "20 guests · Half day, full day and live aboard experiences" },
   { name: "FASTA FASTA", image: "https://cdn3.take.app/media/cmh3k3n6n000b04ju1eo021xl.jpg?width=1920", subtitle: "PRIVATE YACHT CHARTER · TANZANIA", tagline: "20 guests · Full day at sea" },
-  { name: "BUTTFLY CATAMARANI", image: "https://www.daressalaamrocktheyacht.com/__l5e/assets-v1/05a89bee-a492-4507-8ea5-6a25a805029c/cat-butterfly-05.jpg", subtitle: "CATAMARAN EXPERIENCES · ZANZIBAR", tagline: "25 guests · Half day, full day and 24-hour charters" },
+  { name: "BUTTFLY CATAMARANI", image: "https://www.daressalaamrocktheyacht.com/__l5e/assets-v1/02e9a2ee-8bcf-4a42-bc8d-893c46668e69/cat-butterfly-01.jpg", subtitle: "CATAMARAN EXPERIENCES · ZANZIBAR", tagline: "25 guests · Half day, full day and 24-hour charters" },
   { name: "ALBION CATAMARANI", image: "https://zanzibarrocktheyacht.com/__l5e/assets-v1/448b3896-a383-4ec9-a93a-1d509a0e7512/cat-albion-01.jpg", subtitle: "PRIVATE CATAMARAN CHARTER · TANZANIA", tagline: "25 guests · Half day, full day and 24-hour charters" },
-  { name: "WAVE RIDE", image: "https://www.yanmar.com/media/news/2021/10/19044725/20211020-img-01.jpg", subtitle: "PRIVATE BOAT EXPERIENCE · ZANZIBAR", tagline: "10 guests · Full day charter with food option" },
+  { name: "WAVE RIDE", image: "https://static.wixstatic.com/media/5eb0b6_6746f1541a18422ca8187912462f437c~mv2_d_2566_1440_s_2.jpg/v1/fit/w_2500%2Ch_1330%2Cal_c/5eb0b6_6746f1541a18422ca8187912462f437c~mv2_d_2566_1440_s_2.jpg", subtitle: "PRIVATE BOAT EXPERIENCE · ZANZIBAR", tagline: "10 guests · Full day charter with food option" },
   { name: "LUXURY SPEED BOAT", image: "https://images.boatsgroup.com/resize/1/9/28/2025-cigarette-52-thunder-power-9980928-20251015074143712-2.jpg", subtitle: "LUXURY SPEED BOAT · TANZANIA", tagline: "10 guests · Standard and premium packages" },
   { name: "KOBA 2 SPEEDBOAT", image: "https://cdn3.take.app/media/cmh3kvcaz000l04l2hzoi48s1.jpg?width=1920", subtitle: "PRIVATE SPEEDBOAT · ZANZIBAR", tagline: "5 guests · Private boat experience" },
   { name: "PRIVATE BOAT", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1920", subtitle: "YOUR PRIVATE ESCAPE · TANZANIA", tagline: "5 guests · Full day private charter" }
@@ -48,6 +48,8 @@ export default function HomePage() {
   useEffect(() => {
     slides.forEach(({ image }) => {
       const preloadImage = new window.Image();
+      preloadImage.referrerPolicy = "no-referrer";
+      preloadImage.decoding = "async";
       preloadImage.src = image;
     });
   }, []);
@@ -129,9 +131,9 @@ export default function HomePage() {
     <div id="home" />
     <section className="hero" id="yachts" onTouchStart={e=>{touchStartX.current=e.changedTouches[0]?.clientX ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientX ?? 0)-touchStartX.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}}>
       <div className="hero-bg">
-        <img key={`backdrop-${slide}`} className="hero-slide-image hero-slide-backdrop" src={current.image} alt="" aria-hidden="true"/>
-        {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true"/>}
-        <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer"/>
+        <img key={`backdrop-${slide}`} className="hero-slide-image hero-slide-backdrop" src={current.image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>
+        {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>}
+        <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer" loading="eager" fetchPriority="high" decoding="async"/>
       </div><div className="hero-overlay"/>
 
       <div className="hero-name-backdrop" aria-hidden="true" key={"backdrop-"+current.name}>{current.name}</div>

@@ -3587,7 +3587,7 @@ html, body, button, input, select, textarea,
 
 /* Desktop intro motion and a smaller, preloaded background image. */
 .cinematic-intro-photo {
-  background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Mbudya_Island_3.jpg/1600px-Mbudya_Island_3.jpg') !important;
+  background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Mbudya_Island_3.jpg/1280px-Mbudya_Island_3.jpg') !important;
   animation:mbudyaPhotoFast 2.8s cubic-bezier(.18,.68,.22,1) both !important;
   will-change:transform;
 }
@@ -3687,4 +3687,31 @@ html, body, button, input, select, textarea,
   opacity:0 !important;
   visibility:hidden !important;
   pointer-events:none !important;
+}
+
+
+/* Mbudya intro reliability/performance override: use a real Commons thumbnail. */
+.cinematic-intro {
+  background:#07131b !important;
+  background-image:none !important;
+}
+.cinematic-intro-photo {
+  background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Mbudya_Island_3.jpg/1280px-Mbudya_Island_3.jpg") !important;
+  background-size:cover !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  transform:none !important;
+  filter:none !important;
+  animation:mbudyaPhotoAppear .65s ease-out both !important;
+  will-change:opacity !important;
+}
+@keyframes mbudyaPhotoAppear {
+  from {opacity:.35}
+  to {opacity:1}
+}
+.cinematic-intro-shade {
+  background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.38)) !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  .cinematic-intro-photo {animation:none !important;opacity:1 !important}
 }

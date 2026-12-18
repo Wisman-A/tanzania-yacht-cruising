@@ -27,7 +27,6 @@ export default function HomePage() {
   const [slide, setSlide] = useState(0);
   const [previousSlide, setPreviousSlide] = useState(0);
   const [transitionActive, setTransitionActive] = useState(false);
-  const [heroPaused, setHeroPaused] = useState(false);
   const lastSlide = useRef(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState("");
@@ -162,10 +161,9 @@ export default function HomePage() {
   }, [slide]);
 
   useEffect(() => {
-    if (heroPaused) return;
-    const timer = window.setInterval(() => setSlide(v => (v + 1) % slides.length), 12000);
+    const timer = window.setInterval(() => setSlide(v => (v + 1) % slides.length), 9000);
     return () => window.clearInterval(timer);
-  }, [slide, heroPaused]);
+  }, [slide]);
 
   async function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -227,12 +225,12 @@ export default function HomePage() {
       </div>}
     </nav>
 
-    <section className="hero" id="home" onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={(event)=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHeroPaused(false);}}>
+    <section className="hero" id="home">
       <div className="hero-bg">
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true"/>}
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht cruising on the Indian Ocean"/>
       </div><div className="hero-overlay"/>
-      <div className="hero-arc" aria-label="Choose a yacht">{slides.map((s,i)=><button key={s.name} type="button" aria-label={`View ${s.name}`} aria-current={slide===i?"true":undefined} className={slide===i?"hero-arc-item active":"hero-arc-item"} onClick={()=>setSlide(i)}><img src={s.image} alt="" loading="lazy"/><span>{String(i+1).padStart(2,"0")}</span></button>)}</div>
+      <div className="hero-arc" aria-label="Choose a yacht">{[-3,-2,-1,0,1,2,3].map(offset=>{const i=(slide+offset+slides.length)%slides.length;const s=slides[i];return <button key={offset} type="button" data-arc-offset={offset} aria-label={`View ${s.name}`} aria-current={offset===0?"true":undefined} className={offset===0?"hero-arc-item active":"hero-arc-item"} onClick={()=>setSlide(i)}><img src={s.image} alt="" loading="lazy"/><span>{String(i+1).padStart(2,"0")}</span></button>})}</div>
       <div className="hero-content"><div className="hero-copy" key={current.name}>
         <p className="hero-kicker">TANZANIA · INDIAN OCEAN</p><h1>{current.name}</h1><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p>
         

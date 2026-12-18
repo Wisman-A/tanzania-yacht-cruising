@@ -1755,3 +1755,10 @@ body { overflow-x:hidden; }
   }
   .yacht-card-image { aspect-ratio:16 / 10; }
 }
+
+
+/* Match the compact navigation's real height on phone and small tablet. */
+@media (max-width:760px) {
+  :root { --nav-h:66px; }
+  .nav,.nav.scrolled { min-height:66px!important; }
+}

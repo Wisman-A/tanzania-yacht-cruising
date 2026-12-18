@@ -220,7 +220,7 @@ export default function HomePage() {
         <p className="cinematic-intro-eyebrow">TANZANIA YACHT CRUISING PRESENTS</p>
         <h1><span>LUXURY IN</span><strong>MBUDYA ISLAND</strong></h1>
         <p className="cinematic-intro-tagline">THE INDIAN OCEAN, REIMAGINED</p>
-        <small className="cinematic-intro-credit">Photo: Daniel Msirikale · Wikimedia Commons · CC BY-SA 4.0</small>
+        <small className="cinematic-intro-signature">CREATED BY WISE STUDIO</small>
         <button type="button" className="cinematic-intro-start" onClick={finishIntro} disabled={introLeaving}>GET STARTED <span aria-hidden="true">↗</span></button>
       </div>
     </div>}

@@ -2201,66 +2201,50 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 }
 
 
-/* Yacht names: oversized, understated watermark; yacht photography remains dominant. */
+/* Cutout yacht typography: the vessel photograph is revealed inside the lettering. */
 .hero-name-backdrop {
-  position: relative !important;
-  z-index: 2 !important;
-  color: rgba(255,255,255,.22) !important;
-  -webkit-text-stroke: .7px rgba(255,255,255,.16) !important;
-  text-shadow: 0 5px 24px rgba(0,0,0,.18) !important;
-  font-size: clamp(2rem, min(8.5vw, 12vh), 7.5rem) !important;
-  font-weight: 900 !important;
-  letter-spacing: -.065em !important;
-  line-height: .88 !important;
-  text-align: center !important;
-  max-width: 100% !important;
-  overflow-wrap: normal !important;
-  pointer-events: none !important;
-  animation: yachtTitleFit .7s ease both !important;
+  position:absolute!important;
+  z-index:1!important;
+  left:50%!important;
+  top:50%!important;
+  bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  width:94%!important;
+  max-width:1500px!important;
+  margin:0!important;
+  padding:0!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:1.2px rgba(255,248,232,.9)!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:center 58%!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  font-size:clamp(3rem,8.2vw,8.8rem)!important;
+  font-weight:950!important;
+  letter-spacing:-.075em!important;
+  line-height:.84!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  pointer-events:none!important;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.22))!important;
 }
-@media (max-width: 640px) {
+.hero-content { z-index:3!important; }
+@media(max-width:640px) {
   .hero-name-backdrop {
-    font-size: clamp(1.8rem, min(8vw, 9vh), 3.6rem) !important;
-    line-height: .92 !important;
-    -webkit-text-stroke: .45px rgba(255,255,255,.14) !important;
+    top:42%!important;
+    width:96%!important;
+    font-size:clamp(2.1rem,9vw,3.7rem)!important;
+    line-height:.9!important;
+    letter-spacing:-.06em!important;
+    -webkit-text-stroke:.8px rgba(255,248,232,.9)!important;
+    background-position:center 58%!important;
   }
 }
-@keyframes yachtTitleFit {
-  from { opacity: .35; }
-  to { opacity: 1; }
-}
-
-/* Keep the floating navigation pinned above every section while the page scrolls. */
-.nav,
-.nav.scrolled {
-  position: fixed !important;
-  top: 12px !important;
-  left: 50% !important;
-  right: auto !important;
-  z-index: 10000 !important;
-  transform: translateX(-50%) !important;
-  will-change: transform;
-}
-@media (max-width: 640px) {
-  .nav,
-  .nav.scrolled {
-    position: fixed !important;
-    top: 8px !important;
-    left: 10px !important;
-    right: 10px !important;
-    width: calc(100% - 20px) !important;
-    transform: none !important;
-    z-index: 10000 !important;
-  }
-}
-
-/* Keep replacement yacht photography framed consistently on desktop and mobile. */
-.hero-bg .hero-slide-image {
-  width:100% !important;
-  height:100% !important;
-  object-fit:cover !important;
-  object-position:center 55% !important;
-}
-@media (max-width:640px) {
-  .hero-bg .hero-slide-image { object-position:center 58% !important; }
+@media(prefers-reduced-motion:reduce) {
+  .hero-name-backdrop { animation:none!important; }
 }

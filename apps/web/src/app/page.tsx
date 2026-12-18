@@ -29,7 +29,7 @@ export default function HomePage() {
   const [selectedYacht, setSelectedYacht] = useState("");
   const [bookingBusy, setBookingBusy] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [activeVessel, setActiveVessel] = useState(0);
+  const [bookingOpen, setBookingOpen] = useState(false);
   const current = slides[slide];
 
   useEffect(() => {
@@ -95,12 +95,12 @@ export default function HomePage() {
         body: JSON.stringify(payload)
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Booking request could not be sent.");
-      setStatus(`Request received. Your reference is ${result.reference}. Our team will contact you to confirm availability.`);
+      if (!response.ok) throw new Error(result.error || "Ombi la booking halikutumwa. Jaribu tena.");
+      setStatus("Tumepokea ombi lako. Namba ya kumbukumbu ni " + result.reference + ". Tutawasiliana nawe kuthibitisha upatikanaji.");
       formElement.reset();
       setSelectedYacht("");
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+      setStatus(error instanceof Error ? error.message : "Hitilafu imetokea. Tafadhali jaribu tena.");
     } finally {
       setBookingBusy(false);
     }
@@ -108,57 +108,27 @@ export default function HomePage() {
 
   return <main className="ocean-site">
     
-    <aside className="desktop-rail" aria-label="Page sections">
-      <span className="rail-caption">EXPLORE</span>
-      {[
-        ["home","01","HOME"],["yachts","02","EXPERIENCES"],["about","03","ABOUT"],["contact","04","CONTACT"]
-      ].map(([id,num,label]) => <a key={id} href={`#${id}`} className={activeSection===id?"rail-link active":"rail-link"} aria-label={label}>
-        <span className="rail-number">{num}</span><span className="rail-label">{label}</span><i/>
-      </a>)}
-    </aside>
     <nav className="nav">
       <a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a>
       <ul className="nav-links desktop-nav-links">
         <li><a href="#yachts">Vyombo</a></li><li><a href="#about">Maeneo</a></li><li><a href="#experiences">Safari</a></li><li><a href="#contact">Mawasiliano</a></li>
       </ul>
       <div className="nav-actions">
-        <a href="#yachts" className="nav-compare">Linganisha Vyombo</a>
-        <a href="#enquiry" className="nav-cta">WEKA BOOKING</a>
+        <a href="#yachts" className="nav-compare">Vyombo</a>
+        <button type="button" className="nav-cta" onClick={()=>setBookingOpen(true)}>WEKA BOOKING</button>
       </div>
       <button className="nav-toggle" aria-label={menuOpen ? "Close yacht menu" : "Open yacht menu"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}><span/><span/><span/></button>
       {menuOpen && <div className="fleet-menu-backdrop" onClick={()=>setMenuOpen(false)}>
-        <section className="fleet-menu" role="dialog" aria-modal="true" aria-label="Choose a yacht" onClick={event=>event.stopPropagation()}>
-          <div className="fleet-menu-heading"><div><p className="section-kicker">TANZANIA YACHT CRUISING</p><h2>CHOOSE YOUR <em>YACHT</em></h2></div><button type="button" className="fleet-menu-close" aria-label="Close menu" onClick={()=>setMenuOpen(false)}>×</button></div>
+        <section className="fleet-menu" role="dialog" aria-modal="true" aria-label="Chagua chombo" onClick={event=>event.stopPropagation()}>
+          <div className="fleet-menu-heading"><div><p className="section-kicker">TANZANIA YACHT CRUISING</p><h2>CHAGUA <em>CHOMBO</em></h2></div><button type="button" className="fleet-menu-close" aria-label="Close menu" onClick={()=>setMenuOpen(false)}>×</button></div>
           <div className="fleet-menu-list">{yachts.map((y,i)=><article className="fleet-menu-item" key={y.badge}>
             <img src={y.image} alt="" loading="lazy"/><div className="fleet-menu-copy"><b>{y.name}</b><span>{y.description}</span></div>
-            <button type="button" onClick={()=>{setSelectedYacht(y.name);setActiveVessel(i);setMenuOpen(false);document.getElementById("enquiry")?.scrollIntoView({behavior:"auto"});}}>SELECT</button>
+            <button type="button" onClick={()=>{setSelectedYacht(y.name);setMenuOpen(false);setBookingOpen(true);}}>CHAGUA</button>
           </article>)}</div>
           <div className="fleet-menu-footer"><a href="#home" onClick={()=>setMenuOpen(false)}>HOME</a><a href="#about" onClick={()=>setMenuOpen(false)}>DESTINATIONS</a><a href="#contact" onClick={()=>setMenuOpen(false)}>CONTACT</a></div>
         </section>
       </div>}
     </nav>
-
-    <section className="vessel-switcher" aria-label="Quick yacht navigation">
-      <div className="vessel-switcher-inner">
-        <div className="vessel-tabs" role="tablist" aria-label="Chagua chombo">
-          {yachts.map((y,i)=><button key={y.badge} type="button" role="tab" aria-selected={activeVessel===i} className={activeVessel===i?"vessel-tab active":"vessel-tab"} onClick={()=>setActiveVessel(i)}>
-            <span className="vessel-tab-number">{y.badge}</span><span>{y.name}</span>
-          </button>)}
-        </div>
-        <article className="vessel-preview">
-          <img src={yachts[activeVessel].image} alt={yachts[activeVessel].name} />
-          <div className="vessel-preview-copy">
-            <p className="section-kicker">SELECTED VESSEL · {yachts[activeVessel].badge}</p>
-            <h2>{yachts[activeVessel].name}</h2>
-            <p>{yachts[activeVessel].description}</p>
-            <div className="vessel-preview-actions">
-              <span>Explore the Tanzanian coast</span>
-              <button type="button" className="btn-primary" onClick={()=>{setSelectedYacht(yachts[activeVessel].name);document.getElementById("enquiry")?.scrollIntoView({behavior:"auto"});}}>CHAGUA CHOMBO HIKI <span>↗</span></button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
 
     <section className="hero" id="home" onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={(event)=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHeroPaused(false);}}>
       <div className="hero-bg">
@@ -183,21 +153,21 @@ export default function HomePage() {
     </div></section>
 
     <section className="featured-section" id="yachts">
-      <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">OUR FLEET & EXPERIENCES</h2></div></div>
+      <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">VYOMBO VYETU NA SAFARI</h2></div></div>
       <div className="yachts-grid">{yachts.map(y=><article className="yacht-card reveal" key={y.badge}>
         <div className="yacht-card-image"><img src={y.image} alt={y.name} loading="lazy"/><span className="yacht-card-badge">{y.badge}</span></div>
-        <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><a href="#enquiry" onClick={()=>setSelectedYacht(y.name)} className="book-now">BOOK NOW <span>↗</span></a></div>
+        <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><button type="button" onClick={()=>{setSelectedYacht(y.name);setBookingOpen(true);}} className="book-now">WEKA BOOKING <span>↗</span></button></div>
       </article>)}</div>
     </section>
 
-    <section className="interior-section" id="experiences"><img src="https://images.unsplash.com/photo-1600077106724-9467e0ee9363?w=1920&q=85" alt="Luxury yacht interior" className="interior-image parallax-img"/><div className="interior-overlay"><div className="interior-content reveal"><p className="section-kicker">THE ART OF SLOWING DOWN</p><h2>Experience <em>Unmatched</em> Luxury</h2><p>Step away from the everyday and discover a different rhythm on the Indian Ocean. Every journey begins with your idea of the perfect escape.</p><a href="#contact" className="btn-primary">Make an Enquiry ↗</a></div></div></section>
+    <section className="interior-section" id="experiences"><img src="https://images.unsplash.com/photo-1600077106724-9467e0ee9363?w=1920&q=85" alt="Luxury yacht interior" className="interior-image parallax-img"/><div className="interior-overlay"><div className="interior-content reveal"><p className="section-kicker">THE ART OF SLOWING DOWN</p><h2>Experience <em>Unmatched</em> Luxury</h2><p>Step away from the everyday and discover a different rhythm on the Indian Ocean. Every journey begins with your idea of the perfect escape.</p><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>Weka Booking ↗</button></div></div></section>
 
 
 
-    <section className="cta-section" id="contact"><div className="cta-content reveal"><p className="section-kicker">04 — YOUR JOURNEY STARTS HERE</p><h2>Ready to Set <em>Sail?</em></h2><p>Tell us what your perfect day on the ocean looks like. Get in touch with our team to start planning your Tanzania yacht experience.</p><div className="cta-buttons"><a href="#enquiry" className="btn-primary">Send an Enquiry ↗</a><a href="#enquiry" className="btn-secondary">Contact Our Team</a></div></div></section>
+    <section className="cta-section" id="contact"><div className="cta-content reveal"><p className="section-kicker">04 — YOUR JOURNEY STARTS HERE</p><h2>Uko tayari <em>kusafiri?</em></h2><p>Tell us what your perfect day on the ocean looks like. Get in touch with our team to start planning your Tanzania yacht experience.</p><div className="cta-buttons"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>Weka Booking ↗</button><a href="#contact" className="btn-secondary">Wasiliana nasi</a></div></div></section>
 
-    <section className="enquiry-section" id="enquiry"><div className="enquiry-intro"><p className="section-kicker">LET'S PLAN YOUR ESCAPE</p><h2>Make it <em>yours.</em></h2><p>Share a few details and our team can follow up about your preferred experience and availability.</p><p className="enquiry-note">NO ACCOUNT NEEDED<br/><b>No sign-up. Just your next escape.</b></p></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-title"><b>CRUISE ENQUIRY</b><small>* REQUIRED FIELDS</small></div><div className="form-grid">
-      <label>Your name *<input name="name" placeholder="Full name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address *<input name="email" type="email" placeholder="you@example.com" required/></label><label>Yacht *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Select a yacht</option>{yachts.map(y=><option key={y.badge} value={y.name}>{y.name}</option>)}</select></label><label>Preferred date *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Number of guests<select name="guests" defaultValue="2">{Array.from({length:25},(_,i)=>i+1).map(count=><option key={count} value={count}>{count}</option>)}</select></label><label className="full-field">Your message<textarea name="message" rows={4} placeholder="Tell us about the cruise you have in mind..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "SENDING..." : "REQUEST BOOKING"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Your request is saved on this website. Your booking is confirmed only after our team verifies availability.</p></form></section>
+    {bookingOpen && <div className="booking-modal-backdrop" role="presentation" onClick={()=>setBookingOpen(false)}><section className="enquiry-section booking-modal" role="dialog" aria-modal="true" aria-label="Fomu ya booking" onClick={event=>event.stopPropagation()}><button type="button" className="booking-modal-close" aria-label="Funga" onClick={()=>setBookingOpen(false)}>×</button><div className="enquiry-intro"><p className="section-kicker">LET'S PLAN YOUR ESCAPE</p><h2>Make it <em>yours.</em></h2><p>Share a few details and our team can follow up about your preferred experience and availability.</p><p className="enquiry-note">NO ACCOUNT NEEDED<br/><b>No sign-up. Just your next escape.</b></p></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-title"><b>FOMU YA BOOKING</b><small>* SEHEMU ZA LAZIMA</small></div><div className="form-grid">
+      <label>Jina kamili *<input name="name" placeholder="Andika jina lako" required/></label><label>Namba ya simu *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Barua pepe *<input name="email" type="email" placeholder="barua@mfano.com" required/></label><label>Chombo *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Chagua chombo</option>{yachts.map(y=><option key={y.badge} value={y.name}>{y.name}</option>)}</select></label><label>Tarehe unayopendelea *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Idadi ya wageni<select name="guests" defaultValue="2">{Array.from({length:25},(_,i)=>i+1).map(count=><option key={count} value={count}>{count}</option>)}</select></label><label className="full-field">Ujumbe wako<textarea name="message" rows={4} placeholder="Andika maelezo ya safari unayotaka..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "INATUMA..." : "TUMA BOOKING"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Ombi lako litahifadhiwa kwenye tovuti. Booking itathibitishwa baada ya timu yetu kukagua upatikanaji.</p></form></section>
 
     <footer className="footer"><div className="footer-container"><div className="footer-top"><div className="footer-brand"><a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a><p>Discover Tanzania from a different perspective. Your ocean escape begins here.</p></div><div className="footer-col"><h4>Explore</h4><a href="#yachts">Experiences</a><a href="#yachts">Experiences</a><a href="#about">About</a></div><div className="footer-col"><h4>Company</h4><a href="#contact">Contact Us</a><a href="#enquiry">Make an Enquiry</a></div><div className="footer-col"><h4>Discover</h4><a href="#home">Tanzania Coast</a><a href="#yachts">Private Charters</a><a href="#yachts">Island Escapes</a></div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} TANZANIA YACHT CRUISING. ALL RIGHTS RESERVED.</p><div className="footer-socials"><a href="#contact" aria-label="Contact">↗</a></div></div></div></footer>
   </main>;

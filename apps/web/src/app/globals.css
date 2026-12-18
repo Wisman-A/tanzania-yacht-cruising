@@ -2924,3 +2924,22 @@ html, body, button, input, select, textarea,
   #yachts .hero-yacht-title,
   #yachts .hero-details { animation:none !important; }
 }
+
+/* During a yacht change, hide the instant duplicate backdrop so the
+   incoming and outgoing photo layers are the only visible transition layers. */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) {
+  #yachts .hero-bg.is-transitioning img.hero-slide-backdrop {
+    opacity:0 !important;
+    visibility:hidden !important;
+    animation:none !important;
+  }
+  #yachts .hero-bg.is-transitioning img.hero-slide-previous {
+    z-index:2 !important;
+    opacity:1 !important;
+    animation:pcYachtExitUp 1.55s cubic-bezier(.55,.05,.75,.4) both !important;
+  }
+  #yachts .hero-bg.is-transitioning img.hero-slide-current {
+    z-index:3 !important;
+    animation:pcYachtEnterUp 1.55s cubic-bezier(.2,.7,.25,1) both !important;
+  }
+}

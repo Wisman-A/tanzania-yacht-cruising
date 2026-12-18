@@ -3254,4 +3254,4 @@ html, body, button, input, select, textarea,
 @keyframes oceanIntroCurrent{0%,100%{transform:rotate(-13deg) translate3d(-1%,0,0) scale(1)}50%{transform:rotate(-9deg) translate3d(1.5%,-1%,0) scale(1.04)}}
 @keyframes oceanIntroFade{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){.cinematic-intro-logo{width:184px;height:184px}@keyframes logoRiseToNav{0%{transform:translate(-50%,-50%) rotateY(0deg) scale(.9)}38%{transform:translate(-50%,-50%) rotateY(360deg) scale(1.08)}72%{transform:translate3d(calc(-50vw + 43px),calc(-50vh + 37px),0) rotateY(630deg) scale(.48)}100%{transform:translate3d(calc(-50vw + 43px),calc(-50vh + 37px),0) rotateY(720deg) scale(.25)}}}
-@media(prefers-reduced-motion:reduce){.cinematic-intro{display:none}.cinematic-intro-logo,.cinematic-intro-blue-layer:before,.cinematic-intro-blue-layer:after{animation:none}}
+@media(prefers-reduced-motion:reduce){.cinematic-intro{animation:none;opacity:1}.cinematic-intro-logo{animation:none;transform:translate(-50%,-50%);}.cinematic-intro-blue-layer:before,.cinematic-intro-blue-layer:after{animation:none}}

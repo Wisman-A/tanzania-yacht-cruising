@@ -191,7 +191,8 @@ export default function HomePage() {
       <img src={yachts[activeYachtIndex].image} alt="" />
     </div>
 
-    <section className="escape-section" id="about" data-fleet-anchor="yachts"><div className="escape-container">
+    <div id="yachts" />
+    <section className="escape-section" id="about"><div className="escape-container">
       <div className="escape-header"><p className="section-kicker">01 — GUNDUA INDIAN OCEAN</p><h2 className="reveal">DISCOVER THE OCEAN,<br/>EXPERIENCE <em>MORE.</em></h2><p className="section-description reveal">Discover Tanzania from the water. Enjoy private charters, island escapes and unforgettable sunsets, planned around you.</p>
         <div className="escape-options reveal"><article><div className="escape-option-icon">◷</div><h4>Private yacht charter</h4><p>Enjoy time at sea with an experience tailored to your plans.</p></article><article><div className="escape-option-icon">⌖</div><h4>Plan your trip</h4><p>Share your preferred date and group size. Our team will help plan your trip.</p></article></div>
       </div>

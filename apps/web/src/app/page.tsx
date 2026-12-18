@@ -124,7 +124,8 @@ export default function HomePage() {
   const finishIntro = () => {
     if (introLeaving) return;
     setIntroLeaving(true);
-    window.setTimeout(() => setIntroVisible(false), 1100);
+    // Keep the intro mounted until its opacity transition has fully completed.
+    window.setTimeout(() => setIntroVisible(false), 1750);
   };
 
   useEffect(() => {

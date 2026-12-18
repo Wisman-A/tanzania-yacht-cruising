@@ -127,6 +127,7 @@ export default function HomePage() {
   async function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (bookingBusy) return;
+    const formElement = event.currentTarget;
     setBookingBusy(true);
     setStatus("");
     const form = new FormData(event.currentTarget);
@@ -148,7 +149,7 @@ export default function HomePage() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Booking request could not be sent.");
       setStatus(`Request received. Your reference is ${result.reference}. Our team will contact you to confirm availability.`);
-      event.currentTarget.reset();
+      formElement.reset();
       setSelectedYacht("");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Something went wrong. Please try again.");

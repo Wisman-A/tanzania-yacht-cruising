@@ -51,12 +51,30 @@ const experienceDetails = {
   }
 } as const;
 
-function OceanLifeOrbit() {
-  return <div className="ocean-life-orbit" aria-hidden="true">
-    <svg className="ocean-life-item ocean-fish" viewBox="0 0 64 40"><path d="M7 20C17 5 38 5 49 20 38 35 17 35 7 20Z" fill="#67d6df" fillOpacity=".72"/><path d="M48 20 61 9v22Z" fill="#67d6df" fillOpacity=".72"/><circle cx="20" cy="17" r="2" fill="#092033"/><path d="M27 10 35 2l5 10" fill="#67d6df" fillOpacity=".72"/></svg>
-    <svg className="ocean-life-item ocean-shark" viewBox="0 0 90 48"><path d="M5 26C20 10 49 9 69 21L85 12 81 28 88 37 67 31C46 42 20 40 5 26Z" fill="#9bb9c8" fillOpacity=".8"/><path d="m38 15 10-13 8 16" fill="#9bb9c8" fillOpacity=".8"/><circle cx="22" cy="22" r="2" fill="#10283b"/></svg>
-    <svg className="ocean-life-item ocean-anchor" viewBox="0 0 48 58"><path d="M24 9V39M14 19H34M24 9a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM8 29c0 13 7 21 16 21s16-8 16-21M8 29l-5 6m5-6 6 1m26-1 5 6m-5-6-6 1" fill="none" stroke="#e7b96b" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-    <svg className="ocean-life-item ocean-boat" viewBox="0 0 72 52"><path d="M8 33h56L54 46H20Z" fill="#e7b96b" fillOpacity=".86"/><path d="M35 5v27H15Z" fill="#d9eef1" fillOpacity=".88"/><path d="M39 10v22h19Z" fill="#67d6df" fillOpacity=".85"/><path d="M5 49q8-5 16 0t16 0 16 0 14 0" fill="none" stroke="#67d6df" strokeWidth="2" strokeLinecap="round"/></svg>
+function AfricanCircleArt() {
+  return <div className="african-circle-art" aria-hidden="true">
+    <svg viewBox="0 0 520 520" role="presentation">
+      <g className="african-art-outer">
+        <circle cx="260" cy="260" r="244" fill="none" stroke="#c99a58" strokeWidth="1.5" strokeOpacity=".48"/>
+        <circle cx="260" cy="260" r="229" fill="none" stroke="#e6c58c" strokeWidth="2" strokeDasharray="2 9" strokeOpacity=".62"/>
+        <circle cx="260" cy="260" r="210" fill="none" stroke="#c99a58" strokeWidth="1" strokeOpacity=".58"/>
+        <circle cx="260" cy="260" r="195" fill="none" stroke="#e6c58c" strokeWidth="5" strokeDasharray="1 13" strokeLinecap="round" strokeOpacity=".58"/>
+      </g>
+      <g className="african-art-middle">
+        <circle cx="260" cy="260" r="174" fill="none" stroke="#c99a58" strokeWidth="2" strokeOpacity=".55"/>
+        <circle cx="260" cy="260" r="158" fill="none" stroke="#e6c58c" strokeWidth="1.5" strokeDasharray="12 8" strokeOpacity=".55"/>
+        {Array.from({length:24},(_,i)=><path key={i} d="M260 76l-9 15 9 15 9-15Z" transform={`rotate(${i*15} 260 260)`} fill="#c99a58" fillOpacity=".58"/>)}
+        <circle cx="260" cy="260" r="135" fill="none" stroke="#c99a58" strokeWidth="2" strokeOpacity=".6"/>
+      </g>
+      <g className="african-art-inner">
+        <circle cx="260" cy="260" r="116" fill="none" stroke="#e6c58c" strokeWidth="5" strokeDasharray="3 10" strokeLinecap="round" strokeOpacity=".66"/>
+        <circle cx="260" cy="260" r="96" fill="none" stroke="#c99a58" strokeWidth="2" strokeOpacity=".7"/>
+        <circle cx="260" cy="260" r="78" fill="none" stroke="#e6c58c" strokeWidth="1.5" strokeDasharray="5 7" strokeOpacity=".65"/>
+        <path d="M260 196 274 246 324 260 274 274 260 324 246 274 196 260 246 246Z" fill="none" stroke="#c99a58" strokeWidth="2" strokeOpacity=".72"/>
+        <circle cx="260" cy="260" r="18" fill="none" stroke="#e6c58c" strokeWidth="2" strokeOpacity=".72"/>
+        <circle cx="260" cy="260" r="5" fill="#c99a58" fillOpacity=".8"/>
+      </g>
+    </svg>
   </div>;
 }
 
@@ -260,7 +278,7 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="escape-section" id="about"><OceanLifeOrbit/><div className="escape-container">
+    <section className="escape-section" id="about"><AfricanCircleArt/><div className="escape-container">
       <div className="escape-header"><p className="section-kicker">01 — THE INDIAN OCEAN, REIMAGINED</p><h2 className="reveal">DISCOVER THE OCEAN,<br/>EXPERIENCE <em>MORE.</em></h2><p className="section-description reveal">Discover Tanzania from the water. Enjoy private charters, island escapes and unforgettable sunsets, planned around you.</p>
         <div className="escape-options reveal"><article><div className="escape-option-icon">◷</div><h4>Private Boat Charters</h4><p>Enjoy time on the water with a charter tailored to your plans.</p></article><article><div className="escape-option-icon">⌖</div><h4>Plan Your Experience</h4><p>Tell us your preferred date and group size. Our team will help arrange your trip.</p></article></div>
       </div>
@@ -307,11 +325,11 @@ export default function HomePage() {
 
 
 
-    <section className="cta-section" id="contact"><OceanLifeOrbit/><div className="cta-content reveal"><p className="section-kicker">04 — YOUR JOURNEY STARTS HERE</p><h2>Ready to <em>set sail?</em></h2><p>Tell us what you have in mind. Our team will help plan your perfect ocean experience in Tanzania.</p><div className="cta-buttons"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>BOOK NOW ↗</button><a href="#contact" className="btn-secondary">CONTACT US</a></div></div></section>
+    <section className="cta-section" id="contact"><AfricanCircleArt/><div className="cta-content reveal"><p className="section-kicker">04 — YOUR JOURNEY STARTS HERE</p><h2>Ready to <em>set sail?</em></h2><p>Tell us what you have in mind. Our team will help plan your perfect ocean experience in Tanzania.</p><div className="cta-buttons"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>BOOK NOW ↗</button><a href="#contact" className="btn-secondary">CONTACT US</a></div></div></section>
 
     {bookingOpen && <div className="booking-modal-backdrop" role="presentation" onClick={()=>setBookingOpen(false)}><section className="enquiry-section booking-modal" role="dialog" aria-modal="true" aria-label="Booking enquiry form" onClick={event=>event.stopPropagation()}><button type="button" className="booking-modal-close" aria-label="Close" onClick={()=>setBookingOpen(false)}>×</button><div className="enquiry-intro"><p className="section-kicker">PLAN YOUR EXPERIENCE</p><h2>Choose your <em>journey.</em></h2><p>Share your details and our team will confirm availability.</p><p className="enquiry-note"></p></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-title"><b>BOOKING ENQUIRY</b><small>* REQUIRED FIELDS</small></div><div className="form-grid">
       <label>Full name *<input name="name" placeholder="Enter your full name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address *<input name="email" type="email" placeholder="name@example.com" required/></label><label>Yacht *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Select a yacht</option>{slides.map(y=><option key={y.name} value={y.name}>{y.name}</option>)}</select></label><label>Preferred date *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Number of guests<select name="guests" defaultValue="2">{Array.from({length:25},(_,i)=>i+1).map(count=><option key={count} value={count}>{count}</option>)}</select></label><label className="full-field">Your message<textarea name="message" rows={4} placeholder="Tell us about your trip..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "SENDING..." : "SUBMIT BOOKING REQUEST"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Your request will be submitted through this website. Our team will confirm availability.</p></form></section></div>}
 
-    <footer className="footer"><OceanLifeOrbit/><div className="footer-container"><div className="footer-top"><div className="footer-brand"><a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a><p>Explore Tanzania from a different perspective. Your ocean journey starts here.</p></div><div className="footer-col"><h4>Explore</h4><a href="#yachts">Our Yachts</a><a href="#experiences">Experiences</a><a href="#about">About Us</a></div><div className="footer-col"><h4>Company</h4><a href="#contact">Contact Us</a><button type="button" onClick={()=>setBookingOpen(true)}>Book Now</button></div><div className="footer-col"><h4>Discover</h4><a href="#home">The Tanzanian Coast</a><a href="#yachts">Private Charters</a><a href="#yachts">Island Escapes</a></div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} TANZANIA YACHT CRUISING. ALL RIGHTS RESERVED.</p><div className="footer-socials"><a href="#contact" aria-label="Contact">↗</a></div></div></div></footer>
+    <footer className="footer"><AfricanCircleArt/><div className="footer-container"><div className="footer-top"><div className="footer-brand"><a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a><p>Explore Tanzania from a different perspective. Your ocean journey starts here.</p></div><div className="footer-col"><h4>Explore</h4><a href="#yachts">Our Yachts</a><a href="#experiences">Experiences</a><a href="#about">About Us</a></div><div className="footer-col"><h4>Company</h4><a href="#contact">Contact Us</a><button type="button" onClick={()=>setBookingOpen(true)}>Book Now</button></div><div className="footer-col"><h4>Discover</h4><a href="#home">The Tanzanian Coast</a><a href="#yachts">Private Charters</a><a href="#yachts">Island Escapes</a></div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} TANZANIA YACHT CRUISING. ALL RIGHTS RESERVED.</p><div className="footer-socials"><a href="#contact" aria-label="Contact">↗</a></div></div></div></footer>
   </main>
 }

@@ -691,3 +691,139 @@ html{scroll-behavior:auto!important;scroll-padding-top:86px}
   }
   .yacht-traveller{display:none!important}
 }
+
+
+/* Full-screen yacht-first opening with a cinematic 3D arc selector. */
+.hero{
+  position:relative!important;
+  width:100%!important;
+  height:100svh!important;
+  min-height:620px!important;
+  max-height:none!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:flex-start!important;
+  padding:0!important;
+  background:#06111d!important;
+}
+.hero-bg{position:absolute!important;inset:0!important;overflow:hidden!important;background:#06111d!important}
+.hero-bg .hero-slide-image{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center 54%!important;
+  filter:brightness(.76) saturate(1.05)!important;
+}
+.hero-overlay{
+  position:absolute!important;inset:0!important;z-index:1!important;
+  background:
+    linear-gradient(90deg,rgba(3,11,19,.78) 0%,rgba(3,11,19,.48) 34%,rgba(3,11,19,.08) 76%),
+    linear-gradient(0deg,rgba(3,11,19,.86) 0%,rgba(3,11,19,.24) 40%,rgba(3,11,19,.2) 100%)!important;
+}
+.hero-content{
+  position:absolute!important;z-index:3!important;left:0!important;bottom:clamp(128px,16vh,178px)!important;
+  width:min(1180px,100%)!important;max-width:none!important;margin:0!important;
+  padding:0 clamp(24px,7vw,112px)!important;text-align:left!important;
+}
+.hero-copy{max-width:900px!important;margin:0!important}
+.hero-copy .hero-kicker{
+  color:#e8b77f!important;font-size:10px!important;letter-spacing:3.5px!important;
+  margin-bottom:18px!important;opacity:0;animation:yachtTextEnter .8s .08s cubic-bezier(.22,.8,.24,1) forwards;
+}
+.hero-copy h1{
+  max-width:1000px!important;color:#fff!important;
+  font-size:clamp(44px,7.2vw,112px)!important;font-weight:800!important;
+  letter-spacing:-.055em!important;line-height:.98!important;
+  margin:0 0 18px!important;text-wrap:balance;
+  text-shadow:0 8px 38px rgba(0,0,0,.34)!important;
+  opacity:0;animation:yachtTextEnter .95s .16s cubic-bezier(.22,.8,.24,1) forwards;
+}
+.hero-copy .hero-subtitle{
+  display:block!important;color:#fff!important;font-size:clamp(10px,1.1vw,14px)!important;
+  font-weight:700!important;letter-spacing:2.1px!important;line-height:1.6!important;
+  margin:0!important;opacity:0;animation:yachtTextEnter .8s .28s cubic-bezier(.22,.8,.24,1) forwards;
+}
+.hero-copy .hero-tagline{
+  max-width:620px!important;color:rgba(245,248,251,.88)!important;
+  font-size:clamp(13px,1.25vw,17px)!important;line-height:1.65!important;
+  margin:9px 0 0!important;opacity:0;animation:yachtTextEnter .85s .38s cubic-bezier(.22,.8,.24,1) forwards;
+}
+.hero-buttons{justify-content:flex-start!important;margin-top:25px!important;gap:12px!important}
+.hero-buttons a{min-height:48px!important}
+.hero-arc{
+  position:absolute;z-index:5;left:50%;bottom:54px;transform:translateX(-50%);
+  width:min(920px,calc(100% - 48px));height:94px;
+  display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.2vw,16px);
+  perspective:1000px;pointer-events:auto;
+}
+.hero-arc-item{
+  position:relative;flex:0 1 92px;width:92px;height:62px;min-width:0;
+  padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.32);
+  border-radius:5px;background:#0b1723;opacity:.58;
+  transform:translateY(8px) rotateY(22deg) scale(.86);
+  transform-origin:center center;box-shadow:0 8px 24px rgba(0,0,0,.28);
+  transition:transform .85s cubic-bezier(.22,.8,.24,1),opacity .65s ease,border-color .65s ease,box-shadow .65s ease;
+  cursor:pointer;
+}
+.hero-arc-item:nth-child(4),.hero-arc-item:nth-child(5){transform:translateY(0) rotateY(0) scale(.94)}
+.hero-arc-item:nth-child(n+6){transform:translateY(8px) rotateY(-22deg) scale(.86)}
+.hero-arc-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.22,.8,.24,1);pointer-events:none}
+.hero-arc-item span{
+  position:absolute;left:6px;bottom:5px;color:#fff;font:500 9px/1 "DM Mono",monospace;
+  text-shadow:0 1px 6px #000;opacity:.85;
+}
+.hero-arc-item.active{
+  flex-basis:132px;width:132px;height:82px;opacity:1;
+  transform:translateY(-7px) translateZ(60px) rotateY(0) scale(1.04)!important;
+  border-color:#e8b77f;box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 0 1px rgba(232,183,127,.35);
+}
+.hero-arc-item.active img{transform:scale(1.06)}
+.hero-arc-item:hover{opacity:1;border-color:#fff}
+.hero-slider-dots{display:none!important}
+.hero-bottom{z-index:4!important;padding:15px clamp(22px,4vw,52px)!important;font-size:8px!important;background:linear-gradient(90deg,rgba(3,11,19,.5),transparent)!important;border:0!important}
+.scroll-indicator{z-index:4;left:auto!important;right:clamp(24px,5vw,70px)!important;bottom:clamp(165px,20vh,220px)!important;transform:none!important;color:rgba(255,255,255,.72)!important}
+.nav{z-index:50!important}
+@keyframes yachtTextEnter{
+  from{opacity:0;transform:translate3d(0,26px,0);filter:blur(5px)}
+  to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@media(max-width:760px){
+  .hero{height:100svh!important;min-height:680px!important;align-items:flex-end!important}
+  .hero-bg .hero-slide-image{object-position:center center!important}
+  .hero-overlay{
+    background:linear-gradient(0deg,rgba(3,11,19,.92) 0%,rgba(3,11,19,.58) 40%,rgba(3,11,19,.08) 100%)!important;
+  }
+  .hero-content{
+    bottom:clamp(158px,23vh,205px)!important;
+    padding:0 22px!important;width:100%!important;
+  }
+  .hero-copy{max-width:100%!important}
+  .hero-copy .hero-kicker{font-size:9px!important;letter-spacing:2.5px!important;margin-bottom:12px!important}
+  .hero-copy h1{font-size:clamp(39px,10.5vw,66px)!important;line-height:1!important;margin-bottom:13px!important}
+  .hero-copy .hero-subtitle{font-size:9px!important;letter-spacing:1.4px!important}
+  .hero-copy .hero-tagline{font-size:13px!important;line-height:1.55!important;max-width:440px}
+  .hero-buttons{margin-top:18px!important;flex-direction:row!important;justify-content:flex-start!important}
+  .hero-buttons a{width:auto!important;min-height:43px!important;padding:0 17px!important;font-size:9px!important}
+  .hero-arc{
+    bottom:44px;width:calc(100% - 24px);height:78px;gap:5px;
+    justify-content:center;overflow:visible;
+  }
+  .hero-arc-item{flex:0 1 10%;height:46px;transform:translateY(5px) rotateY(18deg) scale(.88)!important}
+  .hero-arc-item:nth-child(4),.hero-arc-item:nth-child(5){transform:translateY(0) rotateY(0) scale(.94)!important}
+  .hero-arc-item:nth-child(n+6){transform:translateY(5px) rotateY(-18deg) scale(.88)!important}
+  .hero-arc-item.active{flex:0 1 19%;height:64px;transform:translateY(-5px) translateZ(25px) scale(1.04)!important}
+  .hero-arc-item span{font-size:7px;left:4px;bottom:4px}
+  .scroll-indicator{display:none!important}
+  .hero-bottom{padding:10px 16px!important;font-size:7px!important}
+}
+@media(max-width:390px){
+  .hero-content{bottom:166px!important;padding:0 17px!important}
+  .hero-copy h1{font-size:clamp(36px,10vw,48px)!important}
+  .hero-arc{width:calc(100% - 18px);gap:3px;bottom:42px}
+  .hero-arc-item{height:40px}
+  .hero-arc-item.active{height:56px}
+  .hero-arc-item span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy .hero-kicker,.hero-copy h1,.hero-copy .hero-subtitle,.hero-copy .hero-tagline{opacity:1;animation:none!important;filter:none!important}
+  .hero-arc-item,.hero-arc-item img{transition:none!important}
+}

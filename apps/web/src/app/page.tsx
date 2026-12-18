@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const slides = [
   { name: "TANZANIA", image: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=1920&q=85", subtitle: "THE INDIAN OCEAN, REIMAGINED", tagline: "Your private escape along the Tanzanian coast" },
@@ -31,64 +29,14 @@ export default function HomePage() {
   const [selectedYacht, setSelectedYacht] = useState("");
   const [bookingBusy, setBookingBusy] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [activeVessel, setActiveVessel] = useState(0);
   const current = slides[slide];
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(".hero-copy > *",
-        { y: reducedMotion ? 0 : 28, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: reducedMotion ? .35 : .8, stagger: reducedMotion ? 0 : .1, ease: "power3.out", delay: .12, clearProps: "all" }
-      );
-
-      gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
-        gsap.fromTo(el,
-          { y: reducedMotion ? 0 : 34, autoAlpha: 0 },
-          {
-            y: 0, autoAlpha: 1,
-            duration: reducedMotion ? .35 : .75,
-            ease: "power2.out",
-            clearProps: "transform,opacity,visibility",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 88%",
-              once: true,
-              invalidateOnRefresh: true
-            }
-          }
-        );
-      });
-
-      if (!reducedMotion) {
-        gsap.utils.toArray<HTMLElement>(".parallax-img").forEach((el) => {
-          gsap.to(el, {
-            yPercent: 8,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el.closest("section") || el,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: .7,
-              invalidateOnRefresh: true
-            }
-          });
-        });
-      }
-    });
-
-    const refresh = () => ScrollTrigger.refresh();
-    if (document.readyState === "complete") refresh();
-    else window.addEventListener("load", refresh, { once: true });
-    const refreshTimer = window.setTimeout(refresh, 900);
-    const onScroll = () => document.querySelector(".nav")?.classList.toggle("scrolled", window.scrollY > 50);
+    const onScroll = () => document.querySelector(".nav")?.classList.toggle("scrolled", window.scrollY > 24);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.clearTimeout(refreshTimer);
-      window.removeEventListener("load", refresh);
-      window.removeEventListener("scroll", onScroll);
-      ctx.revert();
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -159,7 +107,7 @@ export default function HomePage() {
   }
 
   return <main className="ocean-site">
-    <div className="loader" aria-hidden="true"><b>TANZANIA YACHT CRUISING</b><span><i/></span></div>
+    
     <aside className="desktop-rail" aria-label="Page sections">
       <span className="rail-caption">EXPLORE</span>
       {[
@@ -171,20 +119,46 @@ export default function HomePage() {
     <nav className="nav">
       <a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a>
       <ul className="nav-links desktop-nav-links">
-        <li><a href="#home">Home</a></li><li><a href="#yachts">Experiences</a></li><li><a href="#about">About</a></li><li><a href="#contact" className="nav-cta">Contact Us</a></li>
+        <li><a href="#yachts">Vyombo</a></li><li><a href="#about">Maeneo</a></li><li><a href="#experiences">Safari</a></li><li><a href="#contact">Mawasiliano</a></li>
       </ul>
+      <div className="nav-actions">
+        <a href="#yachts" className="nav-compare">Linganisha Vyombo</a>
+        <a href="#enquiry" className="nav-cta">WEKA BOOKING</a>
+      </div>
       <button className="nav-toggle" aria-label={menuOpen ? "Close yacht menu" : "Open yacht menu"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}><span/><span/><span/></button>
       {menuOpen && <div className="fleet-menu-backdrop" onClick={()=>setMenuOpen(false)}>
         <section className="fleet-menu" role="dialog" aria-modal="true" aria-label="Choose a yacht" onClick={event=>event.stopPropagation()}>
           <div className="fleet-menu-heading"><div><p className="section-kicker">TANZANIA YACHT CRUISING</p><h2>CHOOSE YOUR <em>YACHT</em></h2></div><button type="button" className="fleet-menu-close" aria-label="Close menu" onClick={()=>setMenuOpen(false)}>×</button></div>
-          <div className="fleet-menu-list">{yachts.map(y=><article className="fleet-menu-item" key={y.badge}>
+          <div className="fleet-menu-list">{yachts.map((y,i)=><article className="fleet-menu-item" key={y.badge}>
             <img src={y.image} alt="" loading="lazy"/><div className="fleet-menu-copy"><b>{y.name}</b><span>{y.description}</span></div>
-            <button type="button" onClick={()=>{setSelectedYacht(y.name);setMenuOpen(false);window.setTimeout(()=>document.getElementById("enquiry")?.scrollIntoView({behavior:"smooth"}),80);}}>SELECT</button>
+            <button type="button" onClick={()=>{setSelectedYacht(y.name);setActiveVessel(i);setMenuOpen(false);document.getElementById("enquiry")?.scrollIntoView({behavior:"auto"});}}>SELECT</button>
           </article>)}</div>
-          <div className="fleet-menu-footer"><a href="#home" onClick={()=>setMenuOpen(false)}>HOME</a><a href="#about" onClick={()=>setMenuOpen(false)}>ABOUT</a><a href="#contact" onClick={()=>setMenuOpen(false)}>CONTACT</a></div>
+          <div className="fleet-menu-footer"><a href="#home" onClick={()=>setMenuOpen(false)}>HOME</a><a href="#about" onClick={()=>setMenuOpen(false)}>DESTINATIONS</a><a href="#contact" onClick={()=>setMenuOpen(false)}>CONTACT</a></div>
         </section>
       </div>}
     </nav>
+
+    <section className="vessel-switcher" aria-label="Quick yacht navigation">
+      <div className="vessel-switcher-inner">
+        <div className="vessel-tabs" role="tablist" aria-label="Chagua chombo">
+          {yachts.map((y,i)=><button key={y.badge} type="button" role="tab" aria-selected={activeVessel===i} className={activeVessel===i?"vessel-tab active":"vessel-tab"} onClick={()=>setActiveVessel(i)}>
+            <span className="vessel-tab-number">{y.badge}</span><span>{y.name}</span>
+          </button>)}
+        </div>
+        <article className="vessel-preview">
+          <img src={yachts[activeVessel].image} alt={yachts[activeVessel].name} />
+          <div className="vessel-preview-copy">
+            <p className="section-kicker">SELECTED VESSEL · {yachts[activeVessel].badge}</p>
+            <h2>{yachts[activeVessel].name}</h2>
+            <p>{yachts[activeVessel].description}</p>
+            <div className="vessel-preview-actions">
+              <span>Explore the Tanzanian coast</span>
+              <button type="button" className="btn-primary" onClick={()=>{setSelectedYacht(yachts[activeVessel].name);document.getElementById("enquiry")?.scrollIntoView({behavior:"auto"});}}>CHAGUA CHOMBO HIKI <span>↗</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section className="hero" id="home" onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={(event)=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHeroPaused(false);}}>
       <div className="hero-bg">
@@ -216,7 +190,7 @@ export default function HomePage() {
       </article>)}</div>
     </section>
 
-    <section className="interior-section"><img src="https://images.unsplash.com/photo-1600077106724-9467e0ee9363?w=1920&q=85" alt="Luxury yacht interior" className="interior-image parallax-img"/><div className="interior-overlay"><div className="interior-content reveal"><p className="section-kicker">THE ART OF SLOWING DOWN</p><h2>Experience <em>Unmatched</em> Luxury</h2><p>Step away from the everyday and discover a different rhythm on the Indian Ocean. Every journey begins with your idea of the perfect escape.</p><a href="#contact" className="btn-primary">Make an Enquiry ↗</a></div></div></section>
+    <section className="interior-section" id="experiences"><img src="https://images.unsplash.com/photo-1600077106724-9467e0ee9363?w=1920&q=85" alt="Luxury yacht interior" className="interior-image parallax-img"/><div className="interior-overlay"><div className="interior-content reveal"><p className="section-kicker">THE ART OF SLOWING DOWN</p><h2>Experience <em>Unmatched</em> Luxury</h2><p>Step away from the everyday and discover a different rhythm on the Indian Ocean. Every journey begins with your idea of the perfect escape.</p><a href="#contact" className="btn-primary">Make an Enquiry ↗</a></div></div></section>
 
 
 

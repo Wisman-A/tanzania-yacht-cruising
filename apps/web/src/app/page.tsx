@@ -17,7 +17,8 @@ export default function HomePage() {
   const [previousSlide, setPreviousSlide] = useState(0);
   const [transitionActive, setTransitionActive] = useState(false);
   const lastSlide = useRef(0);
-  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+  const wheelLock = useRef(false);
   const changeSlide = (direction: number) => setSlide(index => (index + direction + slides.length) % slides.length);
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState("");
@@ -129,12 +130,21 @@ export default function HomePage() {
     </nav>
 
     <div id="home" />
-    <section className="hero" id="yachts" onTouchStart={e=>{touchStartX.current=e.changedTouches[0]?.clientX ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientX ?? 0)-touchStartX.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}}>
+    <section className="hero" id="yachts" onTouchStart={e=>{touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}} onWheel={e=>{if(wheelLock.current || Math.abs(e.deltaY)<24)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},850);}}>
       <div className="hero-bg">
         <img key={`backdrop-${slide}`} className="hero-slide-image hero-slide-backdrop" src={current.image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>}
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer" loading="eager" fetchPriority="high" decoding="async"/>
       </div><div className="hero-overlay"/>
+      <nav className="hero-orbit" aria-label="Choose a yacht slide">
+        <div className="hero-orbit-track" aria-hidden="true"/>
+        {slides.map((item,index)=>{
+          const angle = 135 + (90 * index / Math.max(1, slides.length - 1));
+          return <button key={item.name} type="button" className={index===slide?"hero-orbit-item active":"hero-orbit-item"} style={{"--orbit-angle":angle+"deg","--orbit-radius":"218px"} as React.CSSProperties} onClick={()=>setSlide(index)} aria-label={"Show "+item.name} aria-current={index===slide?"true":undefined}>
+            <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer"/>
+          </button>;
+        })}
+      </nav>
 
       <div className="hero-content">
         <h1 className="hero-yacht-title" key={current.name}>{current.name}</h1>

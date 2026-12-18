@@ -34,7 +34,7 @@ jobs:
       - name: Install background-removal engine
         run: |
           python -m pip install --upgrade pip
-          python -m pip install "rembg[cpu]" pillow
+          python -m pip install "rembg[cpu,cli]" pillow
 
       - name: Download original yacht photos and create transparent PNGs
         shell: bash

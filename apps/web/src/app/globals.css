@@ -2317,13 +2317,13 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 }
 .hero-copy {
   position:absolute!important;
-  left:clamp(24px,6vw,96px)!important;
-  bottom:clamp(112px,16vh,168px)!important;
+  left:24px!important;
+  bottom:68px!important;
   display:block!important;
   width:min(760px,calc(100% - 12vw))!important;
   max-width:760px!important;
   margin:0!important;
-  padding:18px 20px!important;
+  padding:0!important;
   text-align:left!important;
   pointer-events:auto!important;
 }
@@ -2352,10 +2352,10 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
   .hero-copy {
     left:14px!important;
     right:14px!important;
-    bottom:clamp(86px,13vh,116px)!important;
+    bottom:66px!important;
     width:auto!important;
     max-width:none!important;
-    padding:12px 14px!important;
+    padding:0!important;
   }
   .hero-copy,.hero-details { max-width:none!important; }
 }

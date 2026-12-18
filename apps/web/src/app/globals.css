@@ -3959,24 +3959,27 @@ body:has(.cinematic-intro:not(.is-leaving)) {
 }
 
 
-/* Desktop logo edge fix: crop away the dark square/perimeter without adding a border. */
+/* Desktop logo correction: preserve the complete original artwork without circular cropping. */
 @media (min-width:761px) {
   .cinematic-intro-logo {
-    width:clamp(210px,22vw,290px) !important;
-    height:clamp(210px,22vw,290px) !important;
-    max-width:34vw !important;
+    left:50% !important;
+    top:22% !important;
+    width:clamp(230px,24vw,320px) !important;
+    height:auto !important;
+    max-width:38vw !important;
     max-height:32vh !important;
     object-fit:contain !important;
     border:0 !important;
     outline:0 !important;
     box-shadow:none !important;
-    border-radius:50% !important;
-    clip-path:circle(48.5% at 50% 50%) !important;
-    -webkit-clip-path:circle(48.5% at 50% 50%) !important;
+    border-radius:0 !important;
+    clip-path:none !important;
+    -webkit-clip-path:none !important;
     mask:none !important;
     -webkit-mask:none !important;
     mask-image:none !important;
     -webkit-mask-image:none !important;
+    overflow:visible !important;
     background:transparent !important;
     filter:none !important;
   }

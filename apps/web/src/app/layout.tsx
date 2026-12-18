@@ -3,7 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Tanzania Yacht Cruising | Luxury Yacht Experiences",
-  description: "Discover private yacht charters, island escapes and unforgettable ocean experiences along the coast of Tanzania."
+  description: "Private yacht charters, sunset cruises, island trips, snorkelling, diving and fishing experiences in Tanzania and Zanzibar.",
+  icons: { icon: "/brand/tanzania-yacht-cruising-logo.webp", shortcut: "/brand/tanzania-yacht-cruising-logo.webp" }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

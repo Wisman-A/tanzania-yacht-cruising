@@ -851,3 +851,26 @@ html,body{
 @media(max-width:760px){
   .hero{height:100svh!important;min-height:680px!important}
 }
+
+
+/* Infinite 3D yacht arc: cyclic neighbors are centered around the active yacht. */
+.hero-arc{width:min(1040px,calc(100% - 64px))!important;height:112px!important;gap:clamp(7px,1.05vw,15px)!important;overflow:visible!important}
+.hero-arc-item{flex:1 1 0!important;width:auto!important;min-width:0!important;height:66px!important;opacity:.52!important;transform:translate3d(0,13px,-90px) rotateY(26deg) scale(.82)!important;transition:flex .9s cubic-bezier(.22,.8,.24,1),height .9s cubic-bezier(.22,.8,.24,1),transform .9s cubic-bezier(.22,.8,.24,1),opacity .75s ease,border-color .75s ease!important}
+.hero-arc-item[data-arc-offset="-2"]{opacity:.72!important;transform:translate3d(0,7px,-45px) rotateY(19deg) scale(.9)!important}
+.hero-arc-item[data-arc-offset="-1"]{opacity:.88!important;transform:translate3d(0,1px,0) rotateY(10deg) scale(.96)!important}
+.hero-arc-item[data-arc-offset="1"]{opacity:.88!important;transform:translate3d(0,1px,0) rotateY(-10deg) scale(.96)!important}
+.hero-arc-item[data-arc-offset="2"]{opacity:.72!important;transform:translate3d(0,7px,-45px) rotateY(-19deg) scale(.9)!important}
+.hero-arc-item[data-arc-offset="3"]{transform:translate3d(0,13px,-90px) rotateY(-26deg) scale(.82)!important}
+.hero-arc-item.active{flex:1.65 1 0!important;height:92px!important;opacity:1!important;transform:translate3d(0,-8px,75px) rotateY(0) scale(1.04)!important;border-color:#e8b77f!important}
+.hero-arc-item img{object-fit:cover!important}
+@media(max-width:760px){
+.hero-arc{width:calc(100% - 24px)!important;height:78px!important;gap:4px!important}
+.hero-arc-item{flex:1 1 0!important;height:45px!important;transform:translate3d(0,5px,-35px) rotateY(16deg) scale(.88)!important}
+.hero-arc-item[data-arc-offset="-2"]{transform:translate3d(0,3px,-18px) rotateY(12deg) scale(.93)!important}
+.hero-arc-item[data-arc-offset="-1"]{transform:translate3d(0,1px,0) rotateY(7deg) scale(.97)!important}
+.hero-arc-item[data-arc-offset="1"]{transform:translate3d(0,1px,0) rotateY(-7deg) scale(.97)!important}
+.hero-arc-item[data-arc-offset="2"]{transform:translate3d(0,3px,-18px) rotateY(-12deg) scale(.93)!important}
+.hero-arc-item[data-arc-offset="3"]{transform:translate3d(0,5px,-35px) rotateY(-16deg) scale(.88)!important}
+.hero-arc-item.active{flex:1.75 1 0!important;height:64px!important;transform:translate3d(0,-5px,30px) scale(1.03)!important}
+}
+@media(prefers-reduced-motion:reduce){.hero-arc-item{transition:none!important}}

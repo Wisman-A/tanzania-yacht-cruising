@@ -1,3 +1,4 @@
+# Deploys the complete production site, including generated yacht foreground cutouts.
 name: Deploy Tanzania Yacht Cruising
 
 on:

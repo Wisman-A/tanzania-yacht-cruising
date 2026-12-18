@@ -212,7 +212,7 @@ export default function HomePage() {
       >
         <div className="yachts-track">
           {yachts.map((y, index) => <article
-            className={index === activeYachtIndex ? "yacht-card reveal is-active" : "yacht-card reveal"}
+            className={index === activeYachtIndex ? "yacht-card reveal is-active" : index === (activeYachtIndex + yachts.length - 1) % yachts.length ? "yacht-card reveal is-prev" : index === (activeYachtIndex + 1) % yachts.length ? "yacht-card reveal is-next" : "yacht-card reveal is-away"}
             key={y.badge}
             ref={element => { yachtCardRefs.current[index] = element; }}
             onClick={() => { if (index !== activeYachtIndex) goToYacht(index); }}

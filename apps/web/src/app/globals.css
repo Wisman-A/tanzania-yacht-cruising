@@ -1338,3 +1338,28 @@ html{
   .hero-booking { position:relative!important; z-index:9!important; }
   .hero-manual-controls { z-index:12!important; }
 }
+
+
+/* Keep every yacht fully visible on desktop; use a soft duplicate backdrop
+   to fill the hero without cropping the actual yacht photo. */
+@media (min-width:761px) {
+  .hero-bg { background:#071a22!important; overflow:hidden!important; }
+  .hero-bg .hero-slide-backdrop {
+    position:absolute!important; inset:-22px!important; z-index:0!important;
+    display:block!important; width:calc(100% + 44px)!important; height:calc(100% + 44px)!important;
+    max-width:none!important; max-height:none!important; object-fit:cover!important;
+    object-position:center center!important; filter:blur(18px) brightness(.42)!important;
+    transform:scale(1.04)!important; opacity:.9!important;
+  }
+  .hero-bg .hero-slide-current {
+    position:absolute!important; inset:0!important; z-index:2!important;
+    display:block!important; width:100%!important; height:100%!important;
+    max-width:none!important; max-height:none!important; object-fit:contain!important;
+    object-position:center center!important; filter:none!important;
+  }
+  .hero-bg .hero-slide-previous {
+    position:absolute!important; inset:0!important; z-index:1!important;
+    width:100%!important; height:100%!important; object-fit:contain!important;
+    object-position:center center!important;
+  }
+}

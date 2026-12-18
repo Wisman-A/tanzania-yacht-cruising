@@ -3,9 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 const slides = [
-  { name: "TANZANIA", image: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=1920&q=85", subtitle: "A NEW WAY TO EXPERIENCE THE INDIAN OCEAN", tagline: "Your private escape along the coast of Tanzania" },
-  { name: "ZANZIBAR", image: "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=1920&q=85", subtitle: "FREEDOM LIKE NO OTHER", tagline: "Discover islands, hidden beaches and open waters" },
-  { name: "BAHARI", image: "https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1920&q=85", subtitle: "LUXURY, YOUR WAY", tagline: "Make every moment at sea unforgettable" }
+  { name: "MISSBEVIOUR CATAMARAN", image: "https://cdn3.take.app/media/cmh1tlwya000004l13hp97nf6.jpg?width=1920", subtitle: "PRIVATE CATAMARAN CHARTER · ZANZIBAR", tagline: "20 guests · Half day, full day and live aboard experiences" },
+  { name: "FASTA FASTA", image: "https://cdn3.take.app/media/cmh3k3n6n000b04ju1eo021xl.jpg?width=1920", subtitle: "PRIVATE YACHT CHARTER · TANZANIA", tagline: "20 guests · Full day at sea" },
+  { name: "BUTTFLY CATAMARANI", image: "https://cdn3.take.app/media/cmh3ibken000004lc8tg46ndu.jpeg?width=1920", subtitle: "CATAMARAN EXPERIENCES · ZANZIBAR", tagline: "25 guests · Half day, full day and 24-hour charters" },
+  { name: "ALBION CATAMARANI", image: "https://cdn3.take.app/media/cmh3ko5n2000e04l27cradxj1.jpg?width=1920", subtitle: "PRIVATE CATAMARAN CHARTER · TANZANIA", tagline: "25 guests · Half day, full day and 24-hour charters" },
+  { name: "WAVE RIDE", image: "https://cdn3.take.app/media/cmh3j9ld8000104l1cxmzabdd.jpeg?width=1920", subtitle: "PRIVATE BOAT EXPERIENCE · ZANZIBAR", tagline: "10 guests · Full day charter with food option" },
+  { name: "LUXURY SPEED BOAT", image: "https://cdn3.take.app/media/cmh3jjp3j000004l736rg7p3g.jpg?width=1920", subtitle: "LUXURY SPEED BOAT · TANZANIA", tagline: "10 guests · Standard and premium packages" },
+  { name: "KOBA 2 SPEEDBOAT", image: "https://cdn3.take.app/media/cmh3kvcaz000l04l2hzoi48s1.jpg?width=1920", subtitle: "PRIVATE SPEEDBOAT · ZANZIBAR", tagline: "5 guests · Private boat experience" },
+  { name: "PRIVATE BOAT", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1920", subtitle: "YOUR PRIVATE ESCAPE · TANZANIA", tagline: "5 guests · Full day private charter" }
 ];
 const yachts = [
   { name: "MISSBEVIOUR CATAMARAN", description: "Wageni 20 · Safari ya nusu siku, siku nzima au kukaa ndani ya boti.", image: "https://cdn3.take.app/media/cmh1tlwya000004l13hp97nf6.jpg?width=1400", badge: "01" },
@@ -222,6 +227,21 @@ export default function HomePage() {
       </div>}
     </nav>
 
+    <section className="hero" id="home" onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={(event)=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHeroPaused(false);}}>
+      <div className="hero-bg">
+        {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true"/>}
+        <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht cruising on the Indian Ocean"/>
+      </div><div className="hero-overlay"/>
+      <div className="hero-arc" aria-label="Choose a yacht">{slides.map((s,i)=><button key={s.name} type="button" aria-label={`View ${s.name}`} aria-current={slide===i?"true":undefined} className={slide===i?"hero-arc-item active":"hero-arc-item"} onClick={()=>setSlide(i)}><img src={s.image} alt="" loading="lazy"/><span>{String(i+1).padStart(2,"0")}</span></button>)}</div>
+      <div className="hero-content"><div className="hero-copy" key={current.name}>
+        <p className="hero-kicker">TANZANIA · INDIAN OCEAN</p><h1>{current.name}</h1><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p>
+        
+        <div className="hero-buttons"><a href="#yachts" className="btn-primary">Explore the fleet <span>↗</span></a><a href="#contact" className="btn-secondary">Plan your trip</a></div>
+      </div></div>
+      <div className="scroll-indicator"><span>SCROLL TO EXPLORE</span><i/></div>
+      <div className="hero-bottom"><span>01 / 03 — GUNDUA COAST</span><span>CHARTERS PRIVATE ZA YACHT · TANZANIA</span></div>
+    </section>
+
     <section className="featured-section yacht-showcase" id="yachts">
       <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">CHOOSE YOUR YACHT</h2><p className="fleet-intro">Swipe or drag to explore the fleet, then book your preferred yacht.</p></div></div>
       <div
@@ -273,21 +293,6 @@ export default function HomePage() {
     <div className="yacht-traveller" ref={yachtTravellerRef} aria-hidden="true">
       <img src={yachts[activeYachtIndex].image} alt="" />
     </div>
-
-    <section className="hero" id="home" onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={(event)=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHeroPaused(false);}}>
-      <div className="hero-bg">
-        {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true"/>}
-        <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht cruising on the Indian Ocean"/>
-      </div><div className="hero-overlay"/>
-      <div className="hero-slider-dots">{slides.map((s,i)=><button key={s.name} aria-label={`Show slide ${i+1}`} className={slide===i?"slider-dot active":"slider-dot"} onClick={()=>setSlide(i)}/>)}</div>
-      <div className="hero-content"><div className="hero-copy" key={current.name}>
-        <p className="hero-kicker">TANZANIA · INDIAN OCEAN</p><h1>{current.name}</h1><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p>
-        <div className="hero-stats"><div><b>PRIVATE</b><small>CHARTERS</small></div><div><b>INDIAN</b><small>OCEAN</small></div><div><b>TANZANIA</b><small>COAST</small></div></div>
-        <div className="hero-buttons"><a href="#yachts" className="btn-primary">Explore the fleet <span>↗</span></a><a href="#contact" className="btn-secondary">Plan your trip</a></div>
-      </div></div>
-      <div className="scroll-indicator"><span>SCROLL TO EXPLORE</span><i/></div>
-      <div className="hero-bottom"><span>01 / 03 — GUNDUA COAST</span><span>CHARTERS PRIVATE ZA YACHT · TANZANIA</span></div>
-    </section>
 
     <section className="escape-section" id="about"><div className="escape-container">
       <div className="escape-header"><p className="section-kicker">01 — GUNDUA INDIAN OCEAN</p><h2 className="reveal">DISCOVER THE OCEAN,<br/>EXPERIENCE <em>MORE.</em></h2><p className="section-description reveal">Discover Tanzania from the water. Enjoy private charters, island escapes and unforgettable sunsets, planned around you.</p>

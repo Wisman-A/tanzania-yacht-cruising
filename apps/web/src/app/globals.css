@@ -1376,3 +1376,19 @@ html{
     z-index:9!important;
   }
 }
+
+
+/* Cleaner yacht photography presentation: remove enlarged blurred duplicate. */
+@media (min-width:761px) {
+  .hero-bg {
+    background:linear-gradient(135deg,#102c38 0%,#071a22 55%,#0b2632 100%)!important;
+  }
+  .hero-bg .hero-slide-backdrop { display:none!important; filter:none!important; }
+  .hero-bg .hero-slide-current,
+  .hero-bg .hero-slide-previous {
+    image-rendering:auto!important;
+    filter:contrast(1.035) saturate(1.045)!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+  }
+}

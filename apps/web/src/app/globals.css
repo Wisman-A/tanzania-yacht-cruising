@@ -1424,3 +1424,54 @@ html{
   .hero-bg .hero-slide-current { z-index:2!important; }
   .hero-bg .hero-slide-previous { z-index:1!important; }
 }
+
+
+/* Full-bleed natural photo: fill the screen width with the complete image.
+   The hero takes the image's natural height, so there are no blank side bars
+   and the yacht is not cropped. */
+@media (min-width:761px) {
+  .hero {
+    position:relative!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:hidden!important;
+  }
+  .hero-bg {
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    background:transparent!important;
+    z-index:1!important;
+  }
+  .hero-bg .hero-slide-backdrop,
+  .hero-bg .hero-slide-previous {
+    display:none!important;
+  }
+  .hero-bg .hero-slide-current {
+    position:relative!important;
+    display:block!important;
+    left:auto!important;
+    top:auto!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:100%!important;
+    height:auto!important;
+    max-width:100%!important;
+    max-height:none!important;
+    object-fit:initial!important;
+    object-position:center!important;
+    transform:none!important;
+    animation:none!important;
+    filter:none!important;
+  }
+  .hero-overlay {
+    position:absolute!important;
+    inset:0!important;
+    z-index:2!important;
+  }
+}

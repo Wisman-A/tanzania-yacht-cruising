@@ -183,7 +183,7 @@ export default function HomePage() {
       <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">YACHT EXPERIENCES</h2></div></div>
       <div className="yachts-grid">{yachts.map(y=><article className="yacht-card reveal" key={y.badge}>
         <div className="yacht-card-image"><img src={y.image} alt={y.name} loading="lazy"/><span className="yacht-card-badge">{y.badge}</span></div>
-        <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><a href="#enquiry" className="book-now">BOOK NOW <span>↗</span></a></div>
+        <div className="yacht-card-body"><h3>{y.name}</h3><p>{y.description}</p><a href={`https://wa.me/255787278083?text=${encodeURIComponent(`Hello, I would like to book ${y.name} in Tanzania/Zanzibar.`)}`} target="_blank" rel="noreferrer" className="book-now">BOOK NOW <span>↗</span></a></div>
       </article>)}</div>
     </section>
 

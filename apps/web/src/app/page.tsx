@@ -31,6 +31,7 @@ export default function HomePage() {
   const yachtTrackRef = useRef<HTMLDivElement>(null);
   const yachtCardRefs = useRef<(HTMLElement | null)[]>([]);
   const yachtDrag = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
+  const yachtScrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [bookingBusy, setBookingBusy] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -45,7 +46,6 @@ export default function HomePage() {
 
   function goToYacht(index: number) {
     const next = (index + yachts.length) % yachts.length;
-    setActiveYachtIndex(next);
     const track = yachtTrackRef.current;
     const card = yachtCardRefs.current[next];
     if (track && card) {
@@ -57,29 +57,27 @@ export default function HomePage() {
   }
 
   function handleYachtScroll() {
-    const track = yachtTrackRef.current;
-    if (!track) return;
-    const center = track.getBoundingClientRect().left + track.clientWidth / 2;
-    let closest = 0;
-    let distance = Number.POSITIVE_INFINITY;
-    yachtCardRefs.current.forEach((card, index) => {
-      if (!card) return;
-      const cardCenter = card.getBoundingClientRect().left + card.clientWidth / 2;
-      const currentDistance = Math.abs(center - cardCenter);
-      if (currentDistance < distance) {
-        distance = currentDistance;
-        closest = index;
-      }
-    });
-    setActiveYachtIndex(current => current === closest ? current : closest);
+    if (yachtScrollTimer.current) window.clearTimeout(yachtScrollTimer.current);
+    yachtScrollTimer.current = window.setTimeout(() => {
+      const track = yachtTrackRef.current;
+      if (!track) return;
+      const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+      let closest = 0;
+      let distance = Number.POSITIVE_INFINITY;
+      yachtCardRefs.current.forEach((card, index) => {
+        if (!card) return;
+        const cardCenter = card.getBoundingClientRect().left + card.clientWidth / 2;
+        const currentDistance = Math.abs(center - cardCenter);
+        if (currentDistance < distance) {
+          distance = currentDistance;
+          closest = index;
+        }
+      });
+      setActiveYachtIndex(current => current === closest ? current : closest);
+    }, 170);
   }
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      if (!yachtDrag.current.active) goToYacht(activeYachtIndex + 1);
-    }, 4800);
-    return () => window.clearInterval(timer);
-  }, [activeYachtIndex]);
+
 
   useEffect(() => {
     const ids = ["home", "yachts", "about", "contact"];
@@ -176,11 +174,6 @@ export default function HomePage() {
 
     <section className="featured-section yacht-showcase" id="yachts">
       <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">CHOOSE YOUR YACHT</h2><p className="fleet-intro">Swipe or drag to explore the fleet, then book your preferred yacht.</p></div></div>
-      <div className="yacht-carousel-controls">
-        <button type="button" aria-label="Previous yacht" onClick={() => goToYacht(activeYachtIndex - 1)}>←</button>
-        <span>{String(activeYachtIndex + 1).padStart(2, "0")} <i>/</i> {String(yachts.length).padStart(2, "0")}</span>
-        <button type="button" aria-label="Next yacht" onClick={() => goToYacht(activeYachtIndex + 1)}>→</button>
-      </div>
       <div
         className="yachts-carousel"
         ref={yachtTrackRef}

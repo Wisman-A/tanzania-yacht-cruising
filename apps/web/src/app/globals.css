@@ -3211,3 +3211,9 @@ html, body, button, input, select, textarea,
     animation:none !important;
   }
 }
+
+
+/* Render experience details above the page layout, independent of animated ancestors. */
+.experience-popup-backdrop{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:24px;background:rgba(2,9,15,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.experience-popup-backdrop>.experience-inline-detail{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:min(1080px,calc(100vw - 48px))!important;max-width:1080px!important;max-height:88vh!important;max-height:88dvh!important;margin:0!important;overflow-y:auto!important;transform:none!important;box-shadow:0 28px 85px rgba(0,0,0,.58)!important}
+@media(max-width:760px){.experience-popup-backdrop{padding:12px}.experience-popup-backdrop>.experience-inline-detail{width:100%!important;max-width:560px!important;max-height:90dvh!important;grid-template-columns:1fr!important}.experience-popup-backdrop>.experience-inline-detail .experience-inline-visual,.experience-popup-backdrop>.experience-inline-detail .experience-inline-visual img{height:190px!important;min-height:190px!important}}

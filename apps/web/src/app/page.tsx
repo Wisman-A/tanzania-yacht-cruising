@@ -232,16 +232,16 @@ export default function HomePage() {
       </div><div className="hero-overlay"/>
       <div className="hero-arc" aria-label="Choose a yacht">{[-3,-2,-1,0,1,2,3].map(offset=>{const i=(slide+offset+slides.length)%slides.length;const s=slides[i];return <button key={offset} type="button" data-arc-offset={offset} aria-label={`View ${s.name}`} aria-current={offset===0?"true":undefined} className={offset===0?"hero-arc-item active":"hero-arc-item"} onClick={()=>setSlide(i)}><img src={s.image} alt="" loading="lazy"/><span>{String(i+1).padStart(2,"0")}</span></button>})}</div>
       <div className="hero-content"><div className="hero-copy" key={current.name}>
-        <p className="hero-kicker">TANZANIA · INDIAN OCEAN</p><h1>{current.name}</h1><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p>
-        
-        <div className="hero-buttons"><a href="#yachts" className="btn-primary">Explore the fleet <span>↗</span></a><a href="#contact" className="btn-secondary">Plan your trip</a></div>
+        <p className="hero-kicker">TANZANIA · INDIAN OCEAN</p>
+        <h1>{current.name}</h1>
+        <div className="hero-details"><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p></div>
+        <div className="hero-buttons"><button type="button" className="hero-booking" onClick={()=>{setSelectedYacht(current.name);setBookingOpen(true);}} aria-label="Open yacht booking"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg><span>BOOKING</span></button></div>
       </div></div>
       <div className="scroll-indicator"><span>SCROLL TO EXPLORE</span><i/></div>
       <div className="hero-bottom"><span>01 / 03 — GUNDUA COAST</span><span>CHARTERS PRIVATE ZA YACHT · TANZANIA</span></div>
     </section>
 
     <section className="featured-section yacht-showcase" id="yachts">
-      <div className="section-header"><div><p className="section-kicker">TANZANIA · ZANZIBAR</p><h2 className="reveal">CHOOSE YOUR YACHT</h2><p className="fleet-intro">Swipe or drag to explore the fleet, then book your preferred yacht.</p></div></div>
       <div
         className="yachts-carousel"
         ref={yachtTrackRef}

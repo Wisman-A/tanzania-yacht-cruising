@@ -129,8 +129,8 @@
 .hero-bg .hero-slide-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62);will-change:opacity,transform}
 .hero-bg .hero-slide-current{z-index:2;animation:hero-crossfade 1.65s cubic-bezier(.22,.65,.25,1) both}
 .hero-bg .hero-slide-previous{z-index:1;animation:hero-fade-away 1.65s ease both}
-@keyframes hero-crossfade{0%{opacity:0;transform:scale(1.045)}100%{opacity:1;transform:scale(1)}}
-@keyframes hero-fade-away{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.99)}}
+@keyframes hero-crossfade{0%{opacity:0;transform:scale(1)}18%{opacity:1}100%{opacity:1;transform:scale(1.035)}}
+@keyframes hero-fade-away{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.025)}}
 @media(prefers-reduced-motion:reduce){
  .hero-bg .hero-slide-current,.hero-bg .hero-slide-previous{animation:none}
  .hero-bg .hero-slide-current{opacity:1;transform:none}

@@ -164,7 +164,7 @@ export default function HomePage() {
 
     <div id="home" />
     <section className="hero" id="yachts" onTouchStart={e=>{touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}}>
-      <div className="hero-bg">
+      <div className={`hero-bg${transitionActive ? " is-transitioning" : ""}`}>
         <img key={`backdrop-${slide}`} className="hero-slide-image hero-slide-backdrop" data-slide={slide} data-direction={slideDirection} src={current.image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" data-slide={previousSlide} data-direction={slideDirection} src={slides[previousSlide].image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>}
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" data-slide={slide} data-direction={slideDirection} src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer" loading="eager" fetchPriority="high" decoding="async"/>

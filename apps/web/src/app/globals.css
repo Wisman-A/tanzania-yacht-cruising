@@ -4061,3 +4061,14 @@ body:has(.cinematic-intro:not(.is-leaving)) {
     transform:none !important;
   }
 }
+
+
+/* Final exit behaviour: use a real opacity transition, not a competing keyframe animation. */
+.cinematic-intro {
+  transition: opacity 1.6s cubic-bezier(.4, 0, .2, 1) !important;
+}
+.cinematic-intro.is-leaving {
+  animation: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

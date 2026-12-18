@@ -2097,9 +2097,6 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 }
 
 
-}
-
-
 
 /* Standard hero presentation: original yacht photo only, no cutout overlay. */
 .hero-yacht-title {
@@ -2590,7 +2587,7 @@ html, body { max-width:100%; overflow-x:clip; }
 }
 
 .experience-gallery{height:300px;overflow:hidden;position:relative;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.experience-gallery-track{display:flex;width:max-content;height:100%;animation:experience-billboard 42s linear infinite;will-change:transform}
+.experience-gallery-track{display:flex;width:max-content;height:100%;animation:experience-billboard 34s linear infinite;will-change:transform}
 .experience-gallery-group{display:flex;flex:0 0 auto;gap:14px;padding-right:14px;height:100%}
 .experience-photo{position:relative;overflow:hidden;border-radius:14px;margin:0;background:#102332;flex:0 0 clamp(250px,27vw,370px);height:100%}
 .experience-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .65s ease}
@@ -2893,24 +2890,17 @@ html, body, button, input, select, textarea,
 }
 
 
-/* PC-only: reliable overlapping yacht crossfade and gently floating typography. */
+/* PC-only: outgoing yacht rises and fades; the next rises into its place. */
 @media (min-width:761px) and (prefers-reduced-motion:no-preference) {
   #yachts .hero-bg { isolation:isolate !important; }
-  #yachts .hero-bg img.hero-slide-backdrop {
-    z-index:0 !important;
-    opacity:1 !important;
-    animation:none !important;
-  }
+  #yachts .hero-bg img.hero-slide-backdrop { z-index:0 !important; opacity:1 !important; animation:none !important; }
   #yachts .hero-bg img.hero-slide-previous {
-    display:block !important;
-    z-index:2 !important;
-    opacity:1 !important;
-    animation:pcYachtFadeOut 1.65s cubic-bezier(.22,.61,.36,1) both !important;
+    display:block !important; z-index:2 !important; opacity:1 !important;
+    animation:pcYachtExitUp 1.05s cubic-bezier(.55,.05,.75,.4) both !important;
   }
   #yachts .hero-bg img.hero-slide-current {
-    z-index:3 !important;
-    opacity:1 !important;
-    animation:pcYachtFadeIn 1.65s cubic-bezier(.22,.61,.36,1) both !important;
+    z-index:3 !important; opacity:1 !important;
+    animation:pcYachtEnterUp 1.05s cubic-bezier(.2,.7,.25,1) both !important;
   }
   #yachts .hero-yacht-title {
     transform-origin:50% 55% !important;
@@ -2918,18 +2908,15 @@ html, body, button, input, select, textarea,
               pcYachtTitleArrive .9s cubic-bezier(.2,.75,.25,1) both !important;
     will-change:transform,opacity !important;
   }
-  #yachts .hero-details {
-    animation:pcYachtDetailsFloat 7.5s ease-in-out infinite !important;
-    will-change:transform !important;
-  }
+  #yachts .hero-details { animation:pcYachtDetailsFloat 7.5s ease-in-out infinite !important; will-change:transform !important; }
 }
-@keyframes pcYachtFadeIn {
-  from { opacity:0; }
-  to { opacity:1; }
+@keyframes pcYachtEnterUp {
+  from { opacity:0; transform:translate3d(0,7vh,0) scale(1.015); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
 }
-@keyframes pcYachtFadeOut {
-  from { opacity:1; }
-  to { opacity:0; }
+@keyframes pcYachtExitUp {
+  from { opacity:1; transform:translate3d(0,0,0) scale(1); }
+  to { opacity:0; transform:translate3d(0,-9vh,0) scale(.99); }
 }
 @keyframes pcYachtTitleArrive {
   from { opacity:0; transform:translate(-50%,calc(-50% + 22px)) rotateX(5deg); filter:blur(3px); }

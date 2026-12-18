@@ -3351,3 +3351,135 @@ html, body, button, input, select, textarea,
   .cinematic-intro,.cinematic-intro-photo,.cinematic-intro-logo,.cinematic-intro-copy,.cinematic-intro-start {animation:none!important;transition:none!important}
   .cinematic-intro-logo,.cinematic-intro-copy,.cinematic-intro-start {opacity:1!important;transform:none!important;filter:none!important}
 }
+
+
+/* Final cinematic intro layout: logo clear, typography refined, CTA anchored low. */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+.cinematic-intro-logo {
+  top: 25% !important;
+  width: clamp(158px, 17vw, 218px) !important;
+  max-height: 25vh !important;
+  animation: mbudyaLogoTurn 2.2s cubic-bezier(.2,.65,.25,1) both !important;
+}
+.cinematic-intro-copy {
+  top: 49% !important;
+  left: 50% !important;
+  width: min(92vw, 1080px) !important;
+  padding: 10px 20px 70px !important;
+  transform: translateX(-50%) !important;
+  animation: mbudyaWords 1.2s .35s ease both !important;
+}
+.cinematic-intro-eyebrow {
+  margin: 0 0 16px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: clamp(9px, .9vw, 11px) !important;
+  font-weight: 600 !important;
+  letter-spacing: .28em !important;
+  color: #f3dfb9 !important;
+}
+.cinematic-intro-copy h1 {
+  gap: 7px !important;
+  font-family: 'Bodoni Moda', 'Times New Roman', serif !important;
+  font-weight: 500 !important;
+  line-height: 1.02 !important;
+  letter-spacing: .015em !important;
+}
+.cinematic-intro-copy h1 span {
+  font-size: clamp(24px, 3.3vw, 43px) !important;
+  font-weight: 500 !important;
+  letter-spacing: .19em !important;
+}
+.cinematic-intro-copy h1 strong {
+  font-size: clamp(43px, 7.2vw, 88px) !important;
+  font-weight: 600 !important;
+  letter-spacing: .055em !important;
+}
+.cinematic-intro-tagline {
+  margin: 17px 0 0 !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: clamp(9px, 1vw, 12px) !important;
+  font-weight: 500 !important;
+  letter-spacing: .25em !important;
+}
+.cinematic-intro-credit {
+  margin-top: 12px !important;
+  font-family: 'DM Sans', sans-serif !important;
+}
+.cinematic-intro-start {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 7.5vh !important;
+  z-index: 8 !important;
+  min-width: 218px !important;
+  min-height: 58px !important;
+  margin: 0 !important;
+  transform: translateX(-50%) translateY(14px) !important;
+  border: 1px solid rgba(244, 224, 184, .95) !important;
+  border-radius: 3px !important;
+  background: linear-gradient(135deg, rgba(190,151,91,.96), rgba(119,83,42,.96)) !important;
+  color: #fffaf0 !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .23em !important;
+  box-shadow: 0 12px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.2) !important;
+  animation: getStartedBottomReveal .75s 1.25s cubic-bezier(.18,.72,.22,1) forwards !important;
+}
+.cinematic-intro-start:hover {
+  background: linear-gradient(135deg, #d4b276, #997044) !important;
+  transform: translateX(-50%) translateY(-2px) !important;
+}
+.cinematic-intro-start span { margin-left: 3px; }
+@keyframes getStartedBottomReveal {
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@media (max-width: 760px) {
+  .cinematic-intro-logo {
+    top: 23% !important;
+    width: clamp(132px, 37vw, 172px) !important;
+    max-height: 22vh !important;
+  }
+  .cinematic-intro-copy {
+    top: 46% !important;
+    width: 96vw !important;
+    padding: 8px 12px 76px !important;
+  }
+  .cinematic-intro-eyebrow {
+    font-size: 8px !important;
+    letter-spacing: .17em !important;
+    margin-bottom: 13px !important;
+  }
+  .cinematic-intro-copy h1 { gap: 5px !important; }
+  .cinematic-intro-copy h1 span {
+    font-size: clamp(21px, 6.4vw, 30px) !important;
+    letter-spacing: .13em !important;
+  }
+  .cinematic-intro-copy h1 strong {
+    font-size: clamp(39px, 10.5vw, 58px) !important;
+    letter-spacing: .025em !important;
+  }
+  .cinematic-intro-tagline {
+    margin-top: 13px !important;
+    font-size: 8px !important;
+    letter-spacing: .14em !important;
+  }
+  .cinematic-intro-credit { font-size: 6.5px !important; }
+  .cinematic-intro-start {
+    bottom: 6vh !important;
+    min-width: 196px !important;
+    min-height: 53px !important;
+    font-size: 10px !important;
+    letter-spacing: .19em !important;
+  }
+}
+@media (max-height: 650px) {
+  .cinematic-intro-logo { top: 20% !important; width: 128px !important; }
+  .cinematic-intro-copy { top: 42% !important; }
+  .cinematic-intro-start { bottom: 4vh !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-intro-logo { animation: none !important; opacity: 1 !important; }
+  .cinematic-intro-copy { animation: none !important; opacity: 1 !important; }
+  .cinematic-intro-start { animation: none !important; opacity: 1 !important; transform: translateX(-50%) !important; }
+}

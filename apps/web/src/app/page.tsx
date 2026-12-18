@@ -136,11 +136,13 @@ export default function HomePage() {
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer" loading="eager" fetchPriority="high" decoding="async"/>
       </div><div className="hero-overlay"/>
 
-      <div className="hero-content"><div className="hero-copy" key={current.name}>
-        <h1 className="hero-yacht-title">{current.name}</h1>
-        <div className="hero-details"><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p></div>
-        <div className="hero-buttons"><button type="button" className="hero-booking" onClick={()=>{setSelectedYacht(current.name);setBookingOpen(true);}} aria-label="Book this yacht"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg><span>BOOK NOW</span></button></div>
-      </div></div>
+      <div className="hero-content">
+        <h1 className="hero-yacht-title" key={current.name}>{current.name}</h1>
+        <div className="hero-copy">
+          <div className="hero-details"><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p></div>
+          <div className="hero-buttons"><button type="button" className="hero-booking" onClick={()=>{setSelectedYacht(current.name);setBookingOpen(true);}} aria-label="Book this yacht"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg><span>BOOK NOW</span></button></div>
+        </div>
+      </div>
       <div className="hero-footer-row">
         <div className="hero-manual-controls" aria-label="Yacht slideshow controls"><button type="button" className="hero-slide-arrow" onClick={(e)=>{e.stopPropagation();changeSlide(-1);}} aria-label="Previous yacht">‹</button><div className="hero-slide-dots">{slides.map((item,index)=><button key={item.name} type="button" className={index===slide?"active":""} onClick={(e)=>{e.stopPropagation();setSlide(index);}} aria-label={"Show "+item.name} aria-current={index===slide?"true":undefined}/>)}</div><button type="button" className="hero-slide-arrow" onClick={(e)=>{e.stopPropagation();changeSlide(1);}} aria-label="Next yacht">›</button></div>
         <div className="scroll-indicator"><span>SCROLL TO EXPLORE</span><i/></div>

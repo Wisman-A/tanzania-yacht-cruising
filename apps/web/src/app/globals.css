@@ -2430,3 +2430,42 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
     transform: none !important;
   }
 }
+
+
+/* Clean floating hero details: remove the dark panel/blur treatment. */
+.hero-copy {
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  padding: 0 !important;
+  animation: heroDetailsFloat 5.8s ease-in-out infinite !important;
+  will-change: transform;
+}
+.hero-copy::before,
+.hero-copy::after,
+.hero-details::before,
+.hero-details::after {
+  content: none !important;
+  display: none !important;
+}
+.hero-details {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+}
+@keyframes heroDetailsFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy { animation: none !important; }
+}

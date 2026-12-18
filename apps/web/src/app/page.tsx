@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 const slides = [
   { name: "TANZANIA", image: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=1920&q=85", subtitle: "BAHARI YA HINDI, KWA MTINDO MPYA", tagline: "Safari yako binafsi katika pwani ya Tanzania" },
   { name: "ZANZIBAR", image: "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=1920&q=85", subtitle: "UHURU WA AINA YA PEKEE", tagline: "Gundua visiwa, fukwe zilizojificha na bahari wazi" },
-  { name: "HINDI", image: "https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1920&q=85", subtitle: "ANASA KWA CHAGUO LAKO", tagline: "Fanya kila dakika baharini iwe ya kukumbukwa" }
+  { name: "OCEAN", image: "https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1920&q=85", subtitle: "ANASA KWA CHAGUO LAKO", tagline: "Fanya kila dakika baharini iwe ya kukumbukwa" }
 ];
 const yachts = [
   { name: "MISSBEVIOUR CATAMARAN", description: "Wageni 20 · Safari ya nusu siku, siku nzima au kukaa ndani ya boti.", image: "https://cdn3.take.app/media/cmh1tlwya000004l13hp97nf6.jpg?width=1400", badge: "01" },
@@ -15,7 +15,7 @@ const yachts = [
   { name: "WAVE RIDE", description: "Wageni 10 · Safari ya siku nzima · Chakula kinapatikana.", image: "https://cdn3.take.app/media/cmh3j9ld8000104l1cxmzabdd.jpeg?width=1400", badge: "05" },
   { name: "LUXURY SPEED BOAT", description: "Wageni 10 · Safari binafsi ya siku nzima · Kifurushi cha kawaida au cha daraja la juu.", image: "https://cdn3.take.app/media/cmh3jjp3j000004l736rg7p3g.jpg?width=1400", badge: "06" },
   { name: "KOBA 2 SPEEDBOAT", description: "Wageni 5 · Safari ya boti binafsi · Chakula kinapatikana.", image: "https://cdn3.take.app/media/cmh3kvcaz000l04l2hzoi48s1.jpg?width=1400", badge: "07" },
-  { name: "BINAFSI BOAT", description: "Wageni 5 · Safari binafsi ya siku nzima · Kifurushi cha kawaida au cha daraja la juu.", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1400", badge: "08" }
+  { name: "PRIVATE BOAT", description: "Wageni 5 · Safari binafsi ya siku nzima · Kifurushi cha kawaida au cha daraja la juu.", image: "https://cdn3.take.app/media/cmh3ljz6h000104jv125l16dy.jpg?width=1400", badge: "08" }
 ];
 
 export default function HomePage() {

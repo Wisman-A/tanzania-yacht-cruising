@@ -3217,3 +3217,174 @@ html, body, button, input, select, textarea,
 .experience-popup-backdrop{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:24px;background:rgba(2,9,15,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .experience-popup-backdrop>.experience-inline-detail{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:min(1080px,calc(100vw - 48px))!important;max-width:1080px!important;max-height:88vh!important;max-height:88dvh!important;margin:0!important;overflow-y:auto!important;transform:none!important;box-shadow:0 28px 85px rgba(0,0,0,.58)!important}
 @media(max-width:760px){.experience-popup-backdrop{padding:12px}.experience-popup-backdrop>.experience-inline-detail{width:100%!important;max-width:560px!important;max-height:90dvh!important;grid-template-columns:1fr!important}.experience-popup-backdrop>.experience-inline-detail .experience-inline-visual,.experience-popup-backdrop>.experience-inline-detail .experience-inline-visual img{height:190px!important;min-height:190px!important}}
+
+
+/* Rotating nautical mandala ambience for every dark-blue surface.
+   Decorative layers stay behind content and never intercept interaction. */
+:where(
+  .escape-section,
+  .services-section,
+  .cta-section,
+  .enquiry-section,
+  .footer,
+  .vessel-switcher,
+  .yacht-showcase,
+  .yacht-card,
+  .service-card,
+  .vessel-preview,
+  .fleet-menu,
+  .enquiry-form,
+  .experience-inline-detail,
+  .booking-modal
+){
+  position:relative;
+  isolation:isolate;
+}
+:where(
+  .escape-section,
+  .services-section,
+  .cta-section,
+  .enquiry-section,
+  .footer,
+  .vessel-switcher,
+  .yacht-showcase,
+  .yacht-card,
+  .service-card,
+  .vessel-preview,
+  .fleet-menu,
+  .enquiry-form,
+  .experience-inline-detail,
+  .booking-modal
+)::before,
+:where(
+  .escape-section,
+  .services-section,
+  .cta-section,
+  .enquiry-section,
+  .footer,
+  .vessel-switcher,
+  .yacht-showcase,
+  .yacht-card,
+  .service-card,
+  .vessel-preview,
+  .fleet-menu,
+  .enquiry-form,
+  .experience-inline-detail,
+  .booking-modal
+)::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+:where(
+  .escape-section,
+  .services-section,
+  .cta-section,
+  .enquiry-section,
+  .footer,
+  .vessel-switcher,
+  .yacht-showcase,
+  .yacht-card,
+  .service-card,
+  .vessel-preview,
+  .fleet-menu,
+  .enquiry-form,
+  .experience-inline-detail,
+  .booking-modal
+)::before{
+  width:max(130vmin,700px);
+  height:max(130vmin,700px);
+  top:50%;
+  left:-38vmin;
+  border-radius:50%;
+  opacity:.34;
+  background:
+    radial-gradient(ellipse at 60% 45%,rgba(13,52,112,.78) 0%,rgba(6,26,61,.08) 72%,transparent 100%),
+    repeating-conic-gradient(from 0deg,rgba(91,145,205,.56) 0deg .55deg,transparent .7deg 6.42deg),
+    repeating-conic-gradient(from 3.2deg,transparent 0deg 2.8deg,rgba(91,145,205,.28) 2.9deg 3.25deg,transparent 3.4deg 6deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 7%,#000 8% 48%,transparent 69%);
+  mask:radial-gradient(circle,transparent 0 7%,#000 8% 48%,transparent 69%);
+  animation:nauticalMandalaClockwise 140s linear infinite;
+}
+:where(
+  .escape-section,
+  .services-section,
+  .cta-section,
+  .enquiry-section,
+  .footer,
+  .vessel-switcher,
+  .yacht-showcase,
+  .yacht-card,
+  .service-card,
+  .vessel-preview,
+  .fleet-menu,
+  .enquiry-form,
+  .experience-inline-detail,
+  .booking-modal
+)::after{
+  width:max(92vmin,520px);
+  height:max(92vmin,520px);
+  top:50%;
+  left:-23vmin;
+  border-radius:50%;
+  opacity:.23;
+  background:
+    radial-gradient(circle,transparent 0 31%,rgba(91,145,205,.7) 31.2% 31.55%,transparent 31.8% 35%,rgba(91,145,205,.52) 35.2% 35.5%,transparent 35.8% 100%),
+    repeating-radial-gradient(circle,transparent 0 17px,rgba(91,145,205,.48) 18px 19px,transparent 20px 27px);
+  -webkit-mask:radial-gradient(circle,transparent 0 18%,#000 19% 58%,transparent 76%);
+  mask:radial-gradient(circle,transparent 0 18%,#000 19% 58%,transparent 76%);
+  animation:nauticalMandalaCounter 110s linear infinite;
+}
+:where(
+  .escape-section,
+  .services-section,
+  .cta-section,
+  .enquiry-section,
+  .footer,
+  .vessel-switcher,
+  .yacht-showcase,
+  .yacht-card,
+  .service-card,
+  .vessel-preview,
+  .fleet-menu,
+  .enquiry-form,
+  .experience-inline-detail,
+  .booking-modal
+)>*{
+  position:relative;
+  z-index:1;
+}
+@keyframes nauticalMandalaClockwise{
+  from{transform:translateY(-50%) rotate(0deg)}
+  to{transform:translateY(-50%) rotate(360deg)}
+}
+@keyframes nauticalMandalaCounter{
+  from{transform:translateY(-50%) rotate(0deg)}
+  to{transform:translateY(-50%) rotate(-360deg)}
+}
+@media(max-width:760px){
+  :where(
+    .escape-section,.services-section,.cta-section,.enquiry-section,.footer,
+    .vessel-switcher,.yacht-showcase,.yacht-card,.service-card,.vessel-preview,
+    .fleet-menu,.enquiry-form,.experience-inline-detail,.booking-modal
+  )::before{left:-54vmin;opacity:.28}
+  :where(
+    .escape-section,.services-section,.cta-section,.enquiry-section,.footer,
+    .vessel-switcher,.yacht-showcase,.yacht-card,.service-card,.vessel-preview,
+    .fleet-menu,.enquiry-form,.experience-inline-detail,.booking-modal
+  )::after{left:-38vmin;opacity:.18}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(
+    .escape-section,.services-section,.cta-section,.enquiry-section,.footer,
+    .vessel-switcher,.yacht-showcase,.yacht-card,.service-card,.vessel-preview,
+    .fleet-menu,.enquiry-form,.experience-inline-detail,.booking-modal
+  )::before,
+  :where(
+    .escape-section,.services-section,.cta-section,.enquiry-section,.footer,
+    .vessel-switcher,.yacht-showcase,.yacht-card,.service-card,.vessel-preview,
+    .fleet-menu,.enquiry-form,.experience-inline-detail,.booking-modal
+  )::after{animation:none}
+}

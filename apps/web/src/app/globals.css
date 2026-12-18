@@ -3863,3 +3863,52 @@ body:has(.cinematic-intro:not(.is-leaving)) {
   0% {opacity:0;transform:translate(-50%,-50%) scale(.82)}
   100% {opacity:1;transform:translate(-50%,-50%) scale(1)}
 }
+
+
+/* Desktop entrance: keep the intro above the initial site loader so its motion is visible. */
+@media (min-width:761px) {
+  .cinematic-intro {
+    z-index:3001 !important;
+    opacity:0;
+    animation:tycDesktopIntroReveal 1.15s cubic-bezier(.2,.72,.22,1) .12s both !important;
+    will-change:opacity;
+  }
+  .cinematic-intro-photo {
+    opacity:0;
+    animation:tycDesktopPhotoReveal 1.8s ease-out .15s both !important;
+  }
+  .cinematic-intro-logo {
+    opacity:0;
+    animation:tycDesktopLogoCircleIn 1.55s cubic-bezier(.2,.72,.22,1) .22s both !important;
+  }
+  .cinematic-intro-copy {
+    opacity:0;
+    animation:tycDesktopCopyReveal 1.2s cubic-bezier(.2,.72,.22,1) .55s both !important;
+  }
+}
+@keyframes tycDesktopIntroReveal {
+  from {opacity:0}
+  to {opacity:1}
+}
+@keyframes tycDesktopPhotoReveal {
+  0% {opacity:0;transform:scale(1.035)}
+  100% {opacity:1;transform:scale(1)}
+}
+@keyframes tycDesktopCopyReveal {
+  from {opacity:0;translate:0 26px}
+  to {opacity:1;translate:0 0}
+}
+@media (min-width:761px) and (prefers-reduced-motion:reduce) {
+  .cinematic-intro {
+    animation:tycDesktopIntroReveal .8s ease-out both !important;
+  }
+  .cinematic-intro-photo {
+    animation:tycDesktopPhotoReveal 1s ease-out both !important;
+  }
+  .cinematic-intro-logo {
+    animation:tycDesktopLogoCircleIn 1s ease-out both !important;
+  }
+  .cinematic-intro-copy {
+    animation:tycDesktopCopyReveal .9s ease-out both !important;
+  }
+}

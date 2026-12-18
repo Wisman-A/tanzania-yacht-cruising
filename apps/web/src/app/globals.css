@@ -3715,3 +3715,38 @@ html, body, button, input, select, textarea,
 @media(prefers-reduced-motion:reduce) {
   .cinematic-intro-photo {animation:none !important;opacity:1 !important}
 }
+
+
+/* Final responsive intro image: use a real image element rather than a CSS background. */
+.cinematic-intro-photo {
+  position:absolute !important;
+  inset:0 !important;
+  z-index:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center 48% !important;
+  background:none !important;
+  transform:none !important;
+  filter:none !important;
+  animation:mbudyaPhotoAppear .65s ease-out both !important;
+}
+.cinematic-intro-shade {
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.42)) !important;
+}
+.cinematic-intro-logo {z-index:3 !important;filter:none !important}
+.cinematic-intro-copy {z-index:4 !important}
+.cinematic-intro > .cinematic-intro-start {z-index:5 !important;bottom:10px !important}
+.cinematic-intro-signature {z-index:5 !important}
+@keyframes mbudyaPhotoAppear {from{opacity:.45}to{opacity:1}}
+@media(max-width:760px) {
+  .cinematic-intro-photo {object-position:52% center !important}
+  .cinematic-intro > .cinematic-intro-start {bottom:10px !important}
+}
+@media(prefers-reduced-motion:reduce) {
+  .cinematic-intro-photo {animation:none !important;opacity:1 !important}
+}

@@ -1114,3 +1114,43 @@ html{
 .hero-content,.hero-bottom,.scroll-indicator{z-index:3!important}
 .hero-arc,.yacht-showcase,.yacht-traveller,.yachts-carousel,.yachts-track,.yacht-shelf-timeline{display:none!important}
 @media(max-width:760px){.hero-bg::before{filter:blur(18px) brightness(.38)!important}.hero-bg .hero-slide-image{object-fit:contain!important;object-position:center center!important}}
+
+
+/* Desktop hero: use the entire viewport and preserve the complete source photo. */
+@media (min-width: 761px) {
+  .hero {
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100svh !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  .hero-bg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: #06111d !important;
+    overflow: hidden !important;
+  }
+  .hero-bg::before {
+    display: none !important;
+    content: none !important;
+  }
+  .hero-bg .hero-slide-image {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

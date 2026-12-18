@@ -3750,3 +3750,57 @@ html, body, button, input, select, textarea,
 @media(prefers-reduced-motion:reduce) {
   .cinematic-intro-photo {animation:none !important;opacity:1 !important}
 }
+
+
+/* Final polish: hard-crop the supplied logo to a clean circle and restore desktop entrance motion. */
+.cinematic-intro-logo {
+  border-radius:50% !important;
+  clip-path:circle(50% at 50% 50%) !important;
+  -webkit-clip-path:circle(50% at 50% 50%) !important;
+  overflow:hidden !important;
+  background:transparent !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  filter:none !important;
+  -webkit-filter:none !important;
+}
+@media (min-width:761px) {
+  .cinematic-intro {
+    animation:tycDesktopBackdropIn .9s ease-out both !important;
+  }
+  .cinematic-intro-photo {
+    animation:tycDesktopPhotoIn 1.6s ease-out both !important;
+  }
+  .cinematic-intro-logo {
+    left:50% !important;
+    top:25% !important;
+    width:clamp(158px,17vw,218px) !important;
+    height:clamp(158px,17vw,218px) !important;
+    max-height:25vh !important;
+    object-fit:contain !important;
+    animation:tycDesktopLogoIn 1.65s cubic-bezier(.2,.72,.22,1) both !important;
+    will-change:opacity,transform;
+  }
+  .cinematic-intro-copy {
+    animation:tycDesktopWordsIn 1.25s .28s cubic-bezier(.2,.72,.22,1) both !important;
+    will-change:opacity,translate;
+  }
+}
+@keyframes tycDesktopBackdropIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+@keyframes tycDesktopPhotoIn {
+  from {opacity:.35}
+  to {opacity:1}
+}
+@keyframes tycDesktopLogoIn {
+  0% {opacity:0;transform:translate(-50%,-50%) scale(.68) rotate(-18deg)}
+  65% {opacity:1;transform:translate(-50%,-50%) scale(1.06) rotate(5deg)}
+  100% {opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+}
+@keyframes tycDesktopWordsIn {
+  from {opacity:0;translate:0 28px}
+  to {opacity:1;translate:0 0}
+}

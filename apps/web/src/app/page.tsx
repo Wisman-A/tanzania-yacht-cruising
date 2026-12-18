@@ -187,11 +187,22 @@ export default function HomePage() {
         <div className="escape-options reveal"><article><div className="escape-option-icon">◷</div><h4>Safari ya boti binafsi</h4><p>Furahia muda baharini kwa safari inayolingana na mipango yako.</p></article><article><div className="escape-option-icon">⌖</div><h4>Panga safari yako</h4><p>Tujulishe tarehe unayopendelea na idadi ya wageni. Timu yetu itakusaidia kupanga safari yako.</p></article></div>
       </div>
       <div className="experience-gallery reveal" aria-label="Picha za matukio ya safari za baharini">
-        <figure className="experience-photo experience-photo-main"><img src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D720/QwRY54Li1HMwD7oNfprWybOmhZxPvIEE0EieoCnGoh" alt="Mwonekano wa angani wa Mbudya Island na maji ya bahari ya turquoise" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Mbudya Island</figcaption></figure>
-        <figure className="experience-photo"><img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/13/ca/4e/b6.jpg" alt="Wageni wakifurahia sherehe ya boti wakati wa machweo" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Sherehe za boti na muziki</figcaption></figure>
-        <figure className="experience-photo"><img src="https://images.squarespace-cdn.com/content/v1/63f4313e6c4950456ac058ef/2378859f-5b66-45ef-9b5f-83f997f0dce2/Tanya%2BIvanova.png" alt="Chakula cha baharini kikiwa kimeandaliwa kwenye meza ya yacht" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Chakula ndani ya boti</figcaption></figure>
-        <figure className="experience-photo"><img src="https://book.holidaypackages.co.za/images/upload/HotelImages/Zanzibar/ZnzBay/7.jpg" alt="Michezo ya mpira wa wavu ufukweni Zanzibar" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Michezo ya ufukweni</figcaption></figure>
-        <figure className="experience-photo"><img src="https://cdn.getyourguide.com/img/tour/a1a23c26ff9f53d69fcd1f482f69183cb021e2389adce4fefaf3551080e14962.jpg/148.jpg" alt="Wageni wakifurahia kuogelea na kupiga mbizi baharini" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Kuogelea na kupiga mbizi</figcaption></figure>
+        <div className="experience-gallery-track">
+          <div className="experience-gallery-group">
+          <figure className="experience-photo"><img src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D720/QwRY54Li1HMwD7oNfprWybOmhZxPvIEE0EieoCnGoh" alt="Mwonekano wa angani wa Mbudya Island na maji ya bahari ya turquoise" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Mbudya Island</figcaption></figure>
+          <figure className="experience-photo"><img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/13/ca/4e/b6.jpg" alt="Wageni wakifurahia sherehe ya boti wakati wa machweo" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Sherehe za boti na muziki</figcaption></figure>
+          <figure className="experience-photo"><img src="https://images.squarespace-cdn.com/content/v1/63f4313e6c4950456ac058ef/2378859f-5b66-45ef-9b5f-83f997f0dce2/Tanya%2BIvanova.png" alt="Chakula cha baharini kikiwa kimeandaliwa kwenye meza ya yacht" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Chakula ndani ya boti</figcaption></figure>
+          <figure className="experience-photo"><img src="https://book.holidaypackages.co.za/images/upload/HotelImages/Zanzibar/ZnzBay/7.jpg" alt="Michezo ya mpira wa wavu ufukweni Zanzibar" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Michezo ya ufukweni</figcaption></figure>
+          <figure className="experience-photo"><img src="https://cdn.getyourguide.com/img/tour/a1a23c26ff9f53d69fcd1f482f69183cb021e2389adce4fefaf3551080e14962.jpg/148.jpg" alt="Wageni wakifurahia kuogelea na kupiga mbizi baharini" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Kuogelea na kupiga mbizi</figcaption></figure>
+        </div>
+          <div className="experience-gallery-group" aria-hidden="true">
+            <figure className="experience-photo"><img src="https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D720/QwRY54Li1HMwD7oNfprWybOmhZxPvIEE0EieoCnGoh" alt="" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Mbudya Island</figcaption></figure>
+            <figure className="experience-photo"><img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/13/ca/4e/b6.jpg" alt="" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Sherehe za boti na muziki</figcaption></figure>
+            <figure className="experience-photo"><img src="https://images.squarespace-cdn.com/content/v1/63f4313e6c4950456ac058ef/2378859f-5b66-45ef-9b5f-83f997f0dce2/Tanya%2BIvanova.png" alt="" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Chakula ndani ya boti</figcaption></figure>
+            <figure className="experience-photo"><img src="https://book.holidaypackages.co.za/images/upload/HotelImages/Zanzibar/ZnzBay/7.jpg" alt="" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Michezo ya ufukweni</figcaption></figure>
+            <figure className="experience-photo"><img src="https://cdn.getyourguide.com/img/tour/a1a23c26ff9f53d69fcd1f482f69183cb021e2389adce4fefaf3551080e14962.jpg/148.jpg" alt="" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Kuogelea na kupiga mbizi</figcaption></figure>
+          </div>
+        </div>
       </div>
     </div></section>
 

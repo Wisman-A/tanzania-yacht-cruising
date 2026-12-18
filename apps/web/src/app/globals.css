@@ -827,3 +827,27 @@ html{scroll-behavior:auto!important;scroll-padding-top:86px}
   .hero-copy .hero-kicker,.hero-copy h1,.hero-copy .hero-subtitle,.hero-copy .hero-tagline{opacity:1;animation:none!important;filter:none!important}
   .hero-arc-item,.hero-arc-item img{transition:none!important}
 }
+
+/* Keep the full-screen yacht intro, while allowing normal page scrolling below it. */
+html,body{
+  min-height:100%;
+  height:auto!important;
+  overflow-x:clip!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:auto;
+}
+.ocean-site{
+  min-height:100svh;
+  height:auto!important;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+}
+.hero{
+  flex:none!important;
+  height:100svh!important;
+  min-height:620px!important;
+  max-height:none!important;
+}
+@media(max-width:760px){
+  .hero{height:100svh!important;min-height:680px!important}
+}

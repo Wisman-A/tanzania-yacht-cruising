@@ -304,3 +304,19 @@ html{scroll-behavior:auto!important;scroll-padding-top:86px}
 .company-sidebar-links>button:hover{background:var(--accent-hover)}
 /* Lugha ya tovuti ni Kiswahili; maandishi yabaki na nafasi ya kusomeka */
 .hero-buttons a,.nav-actions button,.book-now,.submit-enquiry{font-family:inherit}
+
+
+/* Compact English navigation and company menu */
+.company-sidebar{width:min(100%,320px);padding-bottom:8px}
+.company-sidebar .fleet-menu-heading{padding:18px 20px 12px}
+.company-sidebar .fleet-menu-heading .section-kicker{margin-bottom:5px}
+.company-sidebar-links{gap:0;padding:4px 20px 18px}
+.company-sidebar-links>a{display:block;padding:14px 2px;font-size:13px;font-weight:600;line-height:1.3;color:#e7edf4;border-bottom:1px solid rgba(255,255,255,.1)}
+.company-sidebar-links>a b,.company-sidebar-links>a span{display:none}
+.company-sidebar-links>button{margin-top:14px;padding:12px 14px}
+@media(max-width:760px){
+ .company-sidebar{width:min(100%,320px);max-height:calc(100svh - 78px)}
+ .company-sidebar-links>a{padding:13px 2px;font-size:12px}
+}
+/* Keep the primary navigation short and avoid duplicate fleet links */
+.nav-compare{display:none!important}

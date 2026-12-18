@@ -1762,3 +1762,89 @@ body { overflow-x:hidden; }
   :root { --nav-h:66px; }
   .nav,.nav.scrolled { min-height:66px!important; }
 }
+
+
+/* Final visual correction: preserve the lower part of the yacht photo,
+   separate the vessel name from booking details, and float the navigation. */
+.hero { overflow:hidden!important; }
+.hero-bg .hero-slide-image,
+.hero-bg .hero-slide-current,
+.hero-bg .hero-slide-previous {
+  object-fit:cover!important;
+  object-position:center bottom!important;
+  filter:brightness(.96) saturate(1.06) contrast(1.02)!important;
+}
+.hero-overlay {
+  background:linear-gradient(0deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.20) 27%,rgba(0,0,0,0) 58%)!important;
+}
+.hero-name-backdrop {
+  bottom:clamp(190px,25vh,270px)!important;
+  color:rgba(255,255,255,.42)!important;
+  mix-blend-mode:normal!important;
+  opacity:1!important;
+  text-shadow:0 2px 18px rgba(0,0,0,.28)!important;
+}
+.hero-content {
+  left:50%!important; right:auto!important;
+  bottom:clamp(58px,8vh,88px)!important;
+  width:min(1200px,100%)!important; max-width:1200px!important;
+  padding:0 clamp(22px,5vw,64px)!important;
+  transform:translateX(-50%)!important;
+}
+.hero-copy {
+  width:min(100%,420px)!important; max-width:420px!important;
+  padding:clamp(12px,1.5vw,18px)!important;
+  background:rgba(0,0,0,.22)!important;
+  border-left:2px solid rgba(255,255,255,.55)!important;
+  backdrop-filter:blur(2px);
+}
+.hero-details { display:flex!important; flex-direction:column!important; gap:7px!important; }
+.hero-copy .hero-subtitle,.hero-copy .hero-tagline {
+  margin:0!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.75)!important;
+}
+.hero-buttons { margin-top:12px!important; }
+.hero-manual-controls { bottom:28px!important; }
+
+/* Floating navigation, with the blue-tinted bar removed. */
+.nav,.nav.scrolled {
+  position:fixed!important; top:12px!important; left:50%!important; right:auto!important;
+  width:calc(100% - 40px)!important; max-width:1200px!important; min-height:64px!important;
+  padding:10px clamp(16px,3vw,34px)!important;
+  transform:translateX(-50%)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:999px!important;
+  background:rgba(8,12,17,.30)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.12)!important;
+  backdrop-filter:blur(8px)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+}
+@media (min-width:1025px) {
+  .hero-name-backdrop { bottom:clamp(205px,27vh,290px)!important; }
+  .hero-content { bottom:clamp(62px,8vh,92px)!important; }
+}
+@media (min-width:641px) and (max-width:1024px) {
+  .hero-bg .hero-slide-image { object-position:center 82%!important; }
+  .hero-name-backdrop { bottom:clamp(180px,23vh,230px)!important; }
+  .hero-content { bottom:clamp(64px,9vh,92px)!important; padding:0 28px!important; }
+}
+@media (max-width:640px) {
+  .nav,.nav.scrolled {
+    top:8px!important; width:calc(100% - 20px)!important; min-height:58px!important;
+    padding:7px 12px!important; border-radius:24px!important;
+  }
+  .hero-bg .hero-slide-image,.hero-bg .hero-slide-current,.hero-bg .hero-slide-previous {
+    object-position:center 82%!important; filter:brightness(.98) saturate(1.05)!important;
+  }
+  .hero-overlay { background:linear-gradient(0deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.22) 30%,transparent 62%)!important; }
+  .hero-name-backdrop {
+    bottom:clamp(178px,24vh,220px)!important; width:94%!important;
+    font-size:clamp(25px,7vw,42px)!important; line-height:.98!important;
+  }
+  .hero-content {
+    left:0!important; bottom:clamp(54px,8vh,78px)!important; width:100%!important;
+    padding:0 16px!important; transform:none!important;
+  }
+  .hero-copy { width:min(100%,370px)!important; max-width:370px!important; padding:10px 12px!important; }
+  .hero-manual-controls { bottom:22px!important; }
+}

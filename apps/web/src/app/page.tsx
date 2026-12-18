@@ -52,29 +52,30 @@ const experienceDetails = {
 } as const;
 
 function AfricanCircleArt() {
+  const positions = ["art-a","art-b","art-c","art-d","art-e","art-f","art-g"];
   return <div className="african-circle-art" aria-hidden="true">
-    <svg viewBox="0 0 520 520" role="presentation">
+    {positions.map((position,index)=><svg key={position} className={position} viewBox="0 0 520 520" role="presentation">
       <g className="african-art-outer">
-        <circle cx="260" cy="260" r="244" fill="none" stroke="#c99a58" strokeWidth="1.5" strokeOpacity=".48"/>
-        <circle cx="260" cy="260" r="229" fill="none" stroke="#e6c58c" strokeWidth="2" strokeDasharray="2 9" strokeOpacity=".62"/>
-        <circle cx="260" cy="260" r="210" fill="none" stroke="#c99a58" strokeWidth="1" strokeOpacity=".58"/>
-        <circle cx="260" cy="260" r="195" fill="none" stroke="#e6c58c" strokeWidth="5" strokeDasharray="1 13" strokeLinecap="round" strokeOpacity=".58"/>
+        <circle cx="260" cy="260" r="244" fill="none" stroke="#168bd2" strokeWidth="2" strokeOpacity=".85"/>
+        <circle cx="260" cy="260" r="229" fill="none" stroke="#54c5ff" strokeWidth="3" strokeDasharray="2 9" strokeOpacity=".95"/>
+        <circle cx="260" cy="260" r="210" fill="none" stroke="#0877bd" strokeWidth="2" strokeOpacity=".9"/>
+        <circle cx="260" cy="260" r="195" fill="none" stroke="#7bd5ff" strokeWidth="5" strokeDasharray="1 13" strokeLinecap="round" strokeOpacity=".9"/>
       </g>
       <g className="african-art-middle">
-        <circle cx="260" cy="260" r="174" fill="none" stroke="#c99a58" strokeWidth="2" strokeOpacity=".55"/>
-        <circle cx="260" cy="260" r="158" fill="none" stroke="#e6c58c" strokeWidth="1.5" strokeDasharray="12 8" strokeOpacity=".55"/>
-        {Array.from({length:24},(_,i)=><path key={i} d="M260 76l-9 15 9 15 9-15Z" transform={`rotate(${i*15} 260 260)`} fill="#c99a58" fillOpacity=".58"/>)}
-        <circle cx="260" cy="260" r="135" fill="none" stroke="#c99a58" strokeWidth="2" strokeOpacity=".6"/>
+        <circle cx="260" cy="260" r="174" fill="none" stroke="#168bd2" strokeWidth="3" strokeOpacity=".9"/>
+        <circle cx="260" cy="260" r="158" fill="none" stroke="#54c5ff" strokeWidth="2" strokeDasharray="12 8" strokeOpacity=".9"/>
+        {Array.from({length:24},(_,i)=><path key={i} d="M260 76l-9 15 9 15 9-15Z" transform={`rotate(${i*15} 260 260)`} fill="#168bd2" fillOpacity=".95"/>)}
+        <circle cx="260" cy="260" r="135" fill="none" stroke="#0877bd" strokeWidth="3" strokeOpacity=".95"/>
       </g>
       <g className="african-art-inner">
-        <circle cx="260" cy="260" r="116" fill="none" stroke="#e6c58c" strokeWidth="5" strokeDasharray="3 10" strokeLinecap="round" strokeOpacity=".66"/>
-        <circle cx="260" cy="260" r="96" fill="none" stroke="#c99a58" strokeWidth="2" strokeOpacity=".7"/>
-        <circle cx="260" cy="260" r="78" fill="none" stroke="#e6c58c" strokeWidth="1.5" strokeDasharray="5 7" strokeOpacity=".65"/>
-        <path d="M260 196 274 246 324 260 274 274 260 324 246 274 196 260 246 246Z" fill="none" stroke="#c99a58" strokeWidth="2" strokeOpacity=".72"/>
-        <circle cx="260" cy="260" r="18" fill="none" stroke="#e6c58c" strokeWidth="2" strokeOpacity=".72"/>
-        <circle cx="260" cy="260" r="5" fill="#c99a58" fillOpacity=".8"/>
+        <circle cx="260" cy="260" r="116" fill="none" stroke="#7bd5ff" strokeWidth="5" strokeDasharray="3 10" strokeLinecap="round" strokeOpacity=".95"/>
+        <circle cx="260" cy="260" r="96" fill="none" stroke="#168bd2" strokeWidth="3" strokeOpacity=".95"/>
+        <circle cx="260" cy="260" r="78" fill="none" stroke="#54c5ff" strokeWidth="2" strokeDasharray="5 7" strokeOpacity=".95"/>
+        <path d="M260 196 274 246 324 260 274 274 260 324 246 274 196 260 246 246Z" fill="none" stroke="#168bd2" strokeWidth="3" strokeOpacity=".95"/>
+        <circle cx="260" cy="260" r="18" fill="none" stroke="#7bd5ff" strokeWidth="3" strokeOpacity=".95"/>
+        <circle cx="260" cy="260" r="5" fill="#54c5ff" fillOpacity="1"/>
       </g>
-    </svg>
+    </svg>)}
   </div>;
 }
 

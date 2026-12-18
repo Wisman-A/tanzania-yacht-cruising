@@ -2516,8 +2516,8 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
   width:58px; height:58px; padding:3px; border-radius:50%;
   border:1px solid rgba(255,255,255,.58);
   background:rgba(8,22,36,.7); overflow:hidden;
-  transform:rotate(var(--orbit-angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--orbit-angle))) translate(-50%,-50%);
-  transform-origin:0 0;
+  transform:translate(-50%,-50%) rotate(var(--orbit-angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--orbit-angle)));
+  transform-origin:center;
   pointer-events:auto; cursor:pointer;
   opacity:.78; transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease,border-color .4s ease,box-shadow .4s ease;
   box-shadow:0 5px 18px rgba(0,0,0,.28);

@@ -2633,3 +2633,22 @@ html, body { max-width:100%; overflow-x:clip; }
 @media(prefers-reduced-motion:reduce) {
   .hero-orbit-item { transition: none !important; filter: none !important; }
 }
+
+
+/* Hard-stop native page scrolling when the pointer is over the yacht orbit. */
+.hero-orbit {
+  overscroll-behavior: none !important;
+  overscroll-behavior-y: none !important;
+  touch-action: none !important;
+  -ms-touch-action: none !important;
+  contain: layout paint;
+}
+.hero-orbit,
+.hero-orbit * {
+  overscroll-behavior: none !important;
+}
+.hero-orbit-item {
+  touch-action: none !important;
+  -webkit-user-select: none;
+  user-select: none;
+}

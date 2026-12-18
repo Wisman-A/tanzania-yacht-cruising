@@ -129,6 +129,7 @@ export default function HomePage() {
     <div id="home" />
     <section className="hero" id="yachts" onTouchStart={e=>{touchStartX.current=e.changedTouches[0]?.clientX ?? 0;}} onTouchEnd={e=>{const delta=(e.changedTouches[0]?.clientX ?? 0)-touchStartX.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);}}>
       <div className="hero-bg">
+        <img key={`backdrop-${slide}`} className="hero-slide-image hero-slide-backdrop" src={current.image} alt="" aria-hidden="true"/>
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true"/>}
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht cruising on the Indian Ocean"/>
       </div><div className="hero-overlay"/>

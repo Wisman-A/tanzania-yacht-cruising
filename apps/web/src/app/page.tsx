@@ -125,7 +125,7 @@ export default function HomePage() {
     </nav>
 
     <section className="hero" id="home">
-      <div className="hero-bg">
+      <div className="hero-bg" style={{ backgroundImage: `url("${current.image}")` }}>
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true"/>}
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt="Yacht cruising on the Indian Ocean"/>
       </div><div className="hero-overlay"/>

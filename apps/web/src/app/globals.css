@@ -2235,3 +2235,16 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
     z-index: 10000 !important;
   }
 }
+
+/* Keep replacement yacht photography framed consistently on desktop and mobile. */
+.hero-bg .hero-slide-image {
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center 55% !important;
+}
+@media (max-width:640px) {
+  .hero-bg .hero-slide-image {
+    object-position:center 58% !important;
+  }
+}

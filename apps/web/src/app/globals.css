@@ -2469,3 +2469,32 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 @media (prefers-reduced-motion: reduce) {
   .hero-copy { animation: none !important; }
 }
+
+
+/* Staggered editorial text entrance for each yacht slide. */
+.hero-yacht-title {
+  animation: yachtTitleEnter .95s cubic-bezier(.2,.75,.25,1) both !important;
+}
+.hero-details .hero-subtitle {
+  animation: heroTextRise .72s .16s cubic-bezier(.2,.75,.25,1) both !important;
+  will-change: opacity, transform;
+}
+.hero-details .hero-tagline {
+  animation: heroTextRise .82s .32s cubic-bezier(.2,.75,.25,1) both !important;
+  will-change: opacity, transform;
+}
+.hero-buttons {
+  animation: heroTextRise .82s .48s cubic-bezier(.2,.75,.25,1) both !important;
+  will-change: opacity, transform;
+}
+@keyframes heroTextRise {
+  from { opacity: 0; transform: translate3d(0,22px,0); filter: blur(3px); }
+  70% { filter: blur(0); }
+  to { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-yacht-title,
+  .hero-details .hero-subtitle,
+  .hero-details .hero-tagline,
+  .hero-buttons { animation: none !important; filter: none !important; }
+}

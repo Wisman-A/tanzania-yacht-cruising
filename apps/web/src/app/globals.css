@@ -874,3 +874,114 @@ html,body{
 .hero-arc-item.active{flex:1.75 1 0!important;height:64px!important;transform:translate3d(0,-5px,30px) scale(1.03)!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-arc-item{transition:none!important}}
+
+
+/* Yacht hero poster composition: full-bleed photography, oversized animated title,
+   compact foreground details and a direct booking-icon action. */
+.hero-bg .hero-slide-image{
+  object-fit:cover!important;
+  object-position:center center!important;
+  filter:brightness(.88) saturate(1.08) contrast(1.03)!important;
+}
+.hero-overlay{
+  background:
+    linear-gradient(180deg,rgba(3,11,19,.12) 0%,rgba(3,11,19,.02) 35%,rgba(3,11,19,.52) 70%,rgba(3,11,19,.88) 100%)!important;
+}
+.hero-content{
+  left:50%!important;
+  bottom:clamp(150px,19vh,205px)!important;
+  transform:translateX(-50%)!important;
+  width:min(1440px,100%)!important;
+  padding:0 clamp(20px,5vw,76px)!important;
+  text-align:center!important;
+}
+.hero-copy{max-width:100%!important;margin:0 auto!important}
+.hero-copy .hero-kicker{
+  margin:0 0 12px!important;
+  color:#f1c894!important;
+  font-size:10px!important;
+  letter-spacing:4px!important;
+}
+.hero-copy h1{
+  width:100%!important;
+  max-width:1400px!important;
+  margin:0 auto 12px!important;
+  color:#fff!important;
+  font-size:clamp(54px,10.2vw,158px)!important;
+  line-height:.88!important;
+  letter-spacing:-.065em!important;
+  font-weight:900!important;
+  text-align:center!important;
+  text-wrap:balance!important;
+  text-shadow:0 5px 24px rgba(0,0,0,.42),0 18px 60px rgba(0,0,0,.35)!important;
+}
+.hero-details{
+  width:fit-content!important;
+  max-width:min(680px,92%)!important;
+  margin:14px auto 0!important;
+  padding:11px 20px!important;
+  background:rgba(4,15,25,.48)!important;
+  border:1px solid rgba(255,255,255,.19)!important;
+  border-radius:3px!important;
+  backdrop-filter:blur(8px)!important;
+}
+.hero-copy .hero-subtitle{
+  font-size:clamp(9px,.9vw,12px)!important;
+  line-height:1.5!important;
+  letter-spacing:1.9px!important;
+  font-weight:800!important;
+}
+.hero-copy .hero-tagline{
+  margin:4px 0 0!important;
+  max-width:none!important;
+  font-size:clamp(11px,1vw,14px)!important;
+  line-height:1.5!important;
+  color:rgba(255,255,255,.9)!important;
+}
+.hero-buttons{
+  justify-content:center!important;
+  margin-top:15px!important;
+}
+.hero-booking{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-height:43px!important;
+  padding:0 20px!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+  border-radius:2px!important;
+  background:rgba(232,85,45,.94)!important;
+  color:#fff!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:2px!important;
+  box-shadow:0 8px 25px rgba(0,0,0,.22)!important;
+  transition:background .25s ease,transform .25s ease,border-color .25s ease!important;
+}
+.hero-booking svg{
+  width:17px!important;height:17px!important;
+  fill:none!important;stroke:currentColor!important;
+  stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.hero-booking:hover{background:#ff6b3d!important;transform:translateY(-2px)!important;border-color:#fff!important}
+.hero-arc{bottom:38px!important}
+@media(max-width:760px){
+  .hero-bg .hero-slide-image{object-position:center 50%!important;filter:brightness(.83) saturate(1.05)!important}
+  .hero-overlay{background:linear-gradient(180deg,rgba(3,11,19,.08) 0%,rgba(3,11,19,.08) 25%,rgba(3,11,19,.46) 58%,rgba(3,11,19,.92) 100%)!important}
+  .hero-content{bottom:clamp(145px,20vh,185px)!important;padding:0 16px!important}
+  .hero-copy .hero-kicker{font-size:8px!important;letter-spacing:2.5px!important;margin-bottom:10px!important}
+  .hero-copy h1{font-size:clamp(43px,11.5vw,76px)!important;line-height:.92!important;letter-spacing:-.055em!important;margin-bottom:8px!important}
+  .hero-details{max-width:94%!important;margin-top:10px!important;padding:9px 12px!important}
+  .hero-copy .hero-subtitle{font-size:8px!important;letter-spacing:1.2px!important}
+  .hero-copy .hero-tagline{font-size:11px!important;line-height:1.45!important}
+  .hero-buttons{margin-top:12px!important}
+  .hero-booking{min-height:39px!important;padding:0 17px!important;font-size:9px!important}
+  .hero-arc{bottom:38px!important}
+}
+@media(max-width:390px){
+  .hero-content{bottom:148px!important;padding:0 12px!important}
+  .hero-copy h1{font-size:clamp(38px,10.8vw,50px)!important}
+  .hero-details{padding:8px 10px!important}
+  .hero-arc{bottom:35px!important}
+}

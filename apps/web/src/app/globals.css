@@ -1392,3 +1392,35 @@ html{
     object-position:center center!important;
   }
 }
+
+
+/* Final correction: size the image by its natural aspect ratio, not by a
+   cropped full-screen box. This guarantees the whole yacht frame is visible. */
+@media (min-width:761px) {
+  .hero-bg {
+    display:block!important;
+    overflow:hidden!important;
+    background:#071a22!important;
+  }
+  .hero-bg .hero-slide-backdrop { display:none!important; }
+  .hero-bg .hero-slide-image,
+  .hero-bg .hero-slide-current,
+  .hero-bg .hero-slide-previous {
+    position:absolute!important;
+    left:50%!important;
+    top:50%!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:auto!important;
+    height:auto!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    object-fit:initial!important;
+    object-position:center!important;
+    transform:translate(-50%,-50%)!important;
+    animation:none!important;
+    filter:none!important;
+  }
+  .hero-bg .hero-slide-current { z-index:2!important; }
+  .hero-bg .hero-slide-previous { z-index:1!important; }
+}

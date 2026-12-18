@@ -1896,10 +1896,6 @@ body { overflow-x:hidden; }
   to { opacity: 1; transform: translate3d(-50%,0,0); }
 }
 
-  }
-}
-
-
 /* Hero viewport fit: keep every hero element inside the visible screen.
    Navbar remains floating over the hero; its height is only used as safe top padding. */
 .hero {
@@ -2894,4 +2890,64 @@ html, body, button, input, select, textarea,
 @keyframes hero-details-float {
   0%,100% { transform:translate3d(0,0,0); }
   50% { transform:translate3d(0,-6px,8px); }
+}
+
+
+/* PC-only: reliable overlapping yacht crossfade and gently floating typography. */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) {
+  #yachts .hero-bg { isolation:isolate !important; }
+  #yachts .hero-bg img.hero-slide-backdrop {
+    z-index:0 !important;
+    opacity:1 !important;
+    animation:none !important;
+  }
+  #yachts .hero-bg img.hero-slide-previous {
+    display:block !important;
+    z-index:2 !important;
+    opacity:1 !important;
+    animation:pcYachtFadeOut 1.65s cubic-bezier(.22,.61,.36,1) both !important;
+  }
+  #yachts .hero-bg img.hero-slide-current {
+    z-index:3 !important;
+    opacity:1 !important;
+    animation:pcYachtFadeIn 1.65s cubic-bezier(.22,.61,.36,1) both !important;
+  }
+  #yachts .hero-yacht-title {
+    transform-origin:50% 55% !important;
+    animation:pcYachtTitleFloat 6.8s ease-in-out infinite,
+              pcYachtTitleArrive .9s cubic-bezier(.2,.75,.25,1) both !important;
+    will-change:transform,opacity !important;
+  }
+  #yachts .hero-details {
+    animation:pcYachtDetailsFloat 7.5s ease-in-out infinite !important;
+    will-change:transform !important;
+  }
+}
+@keyframes pcYachtFadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes pcYachtFadeOut {
+  from { opacity:1; }
+  to { opacity:0; }
+}
+@keyframes pcYachtTitleArrive {
+  from { opacity:0; transform:translate(-50%,calc(-50% + 22px)) rotateX(5deg); filter:blur(3px); }
+  to { opacity:1; transform:translate(-50%,-50%) rotateX(0); filter:blur(0); }
+}
+@keyframes pcYachtTitleFloat {
+  0%,100% { transform:translate(-50%,-50%) translate3d(0,0,0) rotateX(0) rotateY(0); }
+  25% { transform:translate(-50%,-50%) translate3d(0,-5px,0) rotateX(1deg) rotateY(-.7deg); }
+  50% { transform:translate(-50%,-50%) translate3d(0,-9px,0) rotateX(0) rotateY(0); }
+  75% { transform:translate(-50%,-50%) translate3d(0,-4px,0) rotateX(-.6deg) rotateY(.7deg); }
+}
+@keyframes pcYachtDetailsFloat {
+  0%,100% { transform:translate3d(0,0,0); }
+  50% { transform:translate3d(0,-5px,0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #yachts .hero-bg img.hero-slide-current,
+  #yachts .hero-bg img.hero-slide-previous,
+  #yachts .hero-yacht-title,
+  #yachts .hero-details { animation:none !important; }
 }

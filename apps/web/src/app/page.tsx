@@ -136,7 +136,7 @@ export default function HomePage() {
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer" loading="eager" fetchPriority="high" decoding="async"/>
       </div><div className="hero-overlay"/>
 
-      <div className="hero-name-backdrop" aria-hidden="true" key={"backdrop-"+current.name}>{current.name}</div>
+      <div className={`hero-name-backdrop ${current.name.length > 13 ? "hero-name-long" : ""}`} aria-hidden="true" key={"backdrop-"+current.name}>{current.name}</div>
       <img className="hero-yacht-foreground" key={"foreground-"+current.name} src={current.cutout} alt="" aria-hidden="true" decoding="async" />
       <div className="hero-content"><div className="hero-copy" key={current.name}>
         <div className="hero-details"><p className="hero-subtitle">{current.subtitle}</p><p className="hero-tagline">{current.tagline}</p></div>

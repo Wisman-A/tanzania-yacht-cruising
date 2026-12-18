@@ -2767,8 +2767,7 @@ html, body, button, input, select, textarea,
 #yachts .hero-bg img.hero-slide-current,
 #yachts .hero-bg img.hero-slide-previous {
   display:block !important;
-  will-change:opacity !important;
-  transform:none !important;
+  will-change:opacity,transform !important;
 }
 #yachts .hero-bg img.hero-slide-current {
   z-index:2 !important;
@@ -2885,17 +2884,16 @@ html, body, button, input, select, textarea,
   #yachts .hero-bg { isolation:isolate !important; }
   #yachts .hero-bg img.hero-slide-backdrop { z-index:0 !important; opacity:1 !important; animation:none !important; }
   #yachts .hero-bg img.hero-slide-previous {
-    display:block !important; z-index:2 !important; opacity:1 !important;
+    display:block !important; z-index:2 !important;
     animation:pcYachtExitUp 1.05s cubic-bezier(.55,.05,.75,.4) both !important;
   }
   #yachts .hero-bg img.hero-slide-current {
-    z-index:3 !important; opacity:1 !important;
+    z-index:3 !important;
     animation:pcYachtEnterUp 1.05s cubic-bezier(.2,.7,.25,1) both !important;
   }
   #yachts .hero-yacht-title {
     transform-origin:50% 55% !important;
-    animation:pcYachtTitleFloat 6.8s ease-in-out infinite,
-              pcYachtTitleArrive .9s cubic-bezier(.2,.75,.25,1) both !important;
+    animation:pcYachtTitleMotion 6.8s cubic-bezier(.45,0,.55,1) both !important;
     will-change:transform,opacity !important;
   }
   #yachts .hero-details { animation:pcYachtDetailsFloat 7.5s ease-in-out infinite !important; will-change:transform !important; }
@@ -2908,15 +2906,13 @@ html, body, button, input, select, textarea,
   from { opacity:1; transform:translate3d(0,0,0) scale(1); }
   to { opacity:0; transform:translate3d(0,-9vh,0) scale(.99); }
 }
-@keyframes pcYachtTitleArrive {
-  from { opacity:0; transform:translate(-50%,calc(-50% + 22px)) rotateX(5deg); filter:blur(3px); }
-  to { opacity:1; transform:translate(-50%,-50%) rotateX(0); filter:blur(0); }
-}
-@keyframes pcYachtTitleFloat {
-  0%,100% { transform:translate(-50%,-50%) translate3d(0,0,0) rotateX(0) rotateY(0); }
-  25% { transform:translate(-50%,-50%) translate3d(0,-5px,0) rotateX(1deg) rotateY(-.7deg); }
-  50% { transform:translate(-50%,-50%) translate3d(0,-9px,0) rotateX(0) rotateY(0); }
-  75% { transform:translate(-50%,-50%) translate3d(0,-4px,0) rotateX(-.6deg) rotateY(.7deg); }
+@keyframes pcYachtTitleMotion {
+  0% { opacity:0; transform:translate(-50%,calc(-50% + 22px)) rotateX(5deg); filter:blur(3px); }
+  13% { opacity:1; transform:translate(-50%,-50%) rotateX(0); filter:blur(0); }
+  25% { opacity:1; transform:translate(-50%,-50%) translate3d(0,-5px,0) rotateX(1deg) rotateY(-.7deg); }
+  50% { opacity:1; transform:translate(-50%,-50%) translate3d(0,-9px,0) rotateX(0) rotateY(0); }
+  75% { opacity:1; transform:translate(-50%,-50%) translate3d(0,-4px,0) rotateX(-.6deg) rotateY(.7deg); }
+  100% { opacity:1; transform:translate(-50%,-50%) translate3d(0,0,0) rotateX(0) rotateY(0); filter:blur(0); }
 }
 @keyframes pcYachtDetailsFloat {
   0%,100% { transform:translate3d(0,0,0); }

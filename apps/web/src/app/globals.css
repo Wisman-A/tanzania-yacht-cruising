@@ -2702,3 +2702,79 @@ html, body { max-width:100%; overflow-x:clip; }
 @media(max-width:760px){.experience-gallery{height:230px}.experience-gallery-group{gap:9px;padding-right:9px}.experience-photo{flex-basis:250px;border-radius:12px}.experience-photo figcaption{font-size:10px;left:11px;bottom:11px}}
 @media(max-width:420px){.experience-gallery{height:205px}.experience-photo{flex-basis:225px;border-radius:10px}}
 @media(prefers-reduced-motion:reduce){.experience-gallery-track{animation-duration:90s}}
+
+
+/* Desktop and mobile: use the same calm crossfade for yacht changes.
+   Avoid the desktop-only 3D movement that can look like a sudden jump. */
+.hero-bg {
+  perspective: none !important;
+  transform-style: flat !important;
+}
+.hero-bg .hero-slide-current,
+.hero-bg .hero-slide-previous {
+  backface-visibility: visible !important;
+  transform-style: flat !important;
+  will-change: opacity !important;
+}
+.hero-bg .hero-slide-current {
+  animation: yachtSmoothFadeIn 1.8s cubic-bezier(.22,.61,.36,1) both !important;
+}
+.hero-bg .hero-slide-previous {
+  animation: yachtSmoothFadeOut 1.8s cubic-bezier(.22,.61,.36,1) both !important;
+}
+@keyframes yachtSmoothFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes yachtSmoothFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Re-trigger gentle text motion whenever the selected yacht changes. */
+.hero-yacht-title {
+  animation: yachtHeadingMotion 1.05s cubic-bezier(.2,.75,.25,1) both !important;
+  will-change: opacity, transform;
+}
+.hero-details .hero-subtitle {
+  animation: yachtDescriptionMotion .85s .12s cubic-bezier(.2,.75,.25,1) both !important;
+  will-change: opacity, transform;
+}
+.hero-details .hero-tagline {
+  animation: yachtDescriptionMotion .95s .25s cubic-bezier(.2,.75,.25,1) both !important;
+  will-change: opacity, transform;
+}
+.hero-buttons {
+  animation: yachtDescriptionMotion .9s .38s cubic-bezier(.2,.75,.25,1) both !important;
+  will-change: opacity, transform;
+}
+@keyframes yachtHeadingMotion {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 18px)); filter: blur(2px); }
+  to { opacity: 1; transform: translate(-50%, -50%); filter: blur(0); }
+}
+@keyframes yachtDescriptionMotion {
+  from { opacity: 0; transform: translate3d(0,16px,0); filter: blur(2px); }
+  to { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
+}
+@media (max-width:760px) {
+  .hero-bg .hero-slide-current { animation-duration: 1.55s !important; }
+  .hero-bg .hero-slide-previous { animation-duration: 1.55s !important; }
+  .hero-yacht-title {
+    animation-name: yachtHeadingMotionMobile !important;
+  }
+  @keyframes yachtHeadingMotionMobile {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 14px)); filter: blur(2px); }
+    to { opacity: 1; transform: translate(-50%, -50%); filter: blur(0); }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-bg .hero-slide-current,
+  .hero-bg .hero-slide-previous,
+  .hero-yacht-title,
+  .hero-details .hero-subtitle,
+  .hero-details .hero-tagline,
+  .hero-buttons {
+    animation: none !important;
+    filter: none !important;
+  }
+}

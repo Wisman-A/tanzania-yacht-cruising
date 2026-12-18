@@ -3804,3 +3804,42 @@ html, body, button, input, select, textarea,
   from {opacity:0;translate:0 28px}
   to {opacity:1;translate:0 0}
 }
+
+
+/* Opening screen: show only the Mbudya photograph, keep it viewport-locked. */
+.cinematic-intro {
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+  overscroll-behavior:none !important;
+  touch-action:none !important;
+  background:#10100e !important;
+  background-image:none !important;
+}
+.cinematic-intro-blue-layer {
+  display:none !important;
+  background:none !important;
+}
+.cinematic-intro-photo {
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center 48% !important;
+  background:transparent !important;
+  transform:none !important;
+  filter:none !important;
+}
+.cinematic-intro-shade {
+  background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.18) 42%,rgba(0,0,0,.48) 100%) !important;
+}
+html:has(.cinematic-intro:not(.is-leaving)),
+body:has(.cinematic-intro:not(.is-leaving)) {
+  overflow:hidden !important;
+  overscroll-behavior:none !important;
+}

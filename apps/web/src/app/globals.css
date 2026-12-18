@@ -3530,3 +3530,56 @@ html, body, button, input, select, textarea,
     filter: none !important;
   }
 }
+
+
+/* Final CTA and studio signature placement requested for the Mbudya intro. */
+.cinematic-intro-start {
+  position:fixed !important;
+  left:50% !important;
+  bottom:3.2vh !important;
+  z-index:100000 !important;
+  min-width:220px !important;
+  min-height:58px !important;
+  margin:0 !important;
+  padding:0 34px !important;
+  border:1px solid rgba(255,255,255,.42) !important;
+  border-radius:999px !important;
+  background:linear-gradient(135deg,#168fe5 0%,#075bb8 100%) !important;
+  color:#fff !important;
+  box-shadow:0 12px 32px rgba(0,48,110,.38),inset 0 1px 0 rgba(255,255,255,.24) !important;
+  transform:translateX(-50%) !important;
+  animation:getStartedBlueReveal .7s 1.1s ease both !important;
+}
+.cinematic-intro-start:hover {
+  background:linear-gradient(135deg,#35a8f5 0%,#0870d5 100%) !important;
+  transform:translateX(-50%) translateY(-3px) !important;
+  box-shadow:0 16px 38px rgba(0,48,110,.48),inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+.cinematic-intro-start:focus-visible {outline:2px solid #fff !important;outline-offset:4px !important}
+.cinematic-intro-signature {
+  position:fixed !important;
+  left:3.2vw !important;
+  bottom:4.5vh !important;
+  z-index:100000 !important;
+  margin:0 !important;
+  color:#101820 !important;
+  font-family:'DM Sans',sans-serif !important;
+  font-size:8px !important;
+  font-weight:700 !important;
+  letter-spacing:.13em !important;
+  line-height:1.2 !important;
+  text-shadow:0 1px 2px rgba(255,255,255,.28) !important;
+  opacity:.9 !important;
+  pointer-events:none !important;
+}
+@keyframes getStartedBlueReveal {
+  from {opacity:0;transform:translate(-50%,12px)}
+  to {opacity:1;transform:translate(-50%,0)}
+}
+@media(max-width:760px) {
+  .cinematic-intro-start {bottom:3.5vh !important;min-width:196px !important;min-height:53px !important;font-size:10px !important}
+  .cinematic-intro-signature {left:16px !important;bottom:5.1vh !important;max-width:115px !important;font-size:6.5px !important;letter-spacing:.08em !important}
+}
+@media(prefers-reduced-motion:reduce) {
+  .cinematic-intro-start {animation:none!important;opacity:1!important;transform:translateX(-50%)!important}
+}

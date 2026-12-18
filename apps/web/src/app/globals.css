@@ -2833,18 +2833,8 @@ html, body, button, input, select, textarea,
   animation-play-state:running !important;
 }
 
-  
-}
-
-  
-  .escape-section .experience-gallery-track {
-    animation-duration:44s !important;
-  }
-}
-
-  .escape-section .experience-gallery-track {
-    animation-duration:70s !important;
-  }
+.escape-section .experience-gallery-track {
+  animation-duration:34s !important;
 }
 
 

@@ -4000,3 +4000,28 @@ body:has(.cinematic-intro:not(.is-leaving)) {
     animation:tycUniversalIntroExit .65s ease-out both !important;
   }
 }
+
+
+/* Desktop logo correction: remove the dark square corners while preserving the complete circular logo. */
+@media (min-width:761px) {
+  .cinematic-intro-logo {
+    display:block !important;
+    width:clamp(230px,24vw,320px) !important;
+    height:clamp(230px,24vw,320px) !important;
+    max-width:38vw !important;
+    max-height:38vw !important;
+    object-fit:cover !important;
+    object-position:center !important;
+    border:0 !important;
+    outline:0 !important;
+    border-radius:50% !important;
+    clip-path:circle(50% at 50% 50%) !important;
+    -webkit-clip-path:circle(50% at 50% 50%) !important;
+    mask-image:radial-gradient(circle at center,#000 99.4%,transparent 100%) !important;
+    -webkit-mask-image:radial-gradient(circle at center,#000 99.4%,transparent 100%) !important;
+    box-shadow:none !important;
+    background:transparent !important;
+    filter:none !important;
+    overflow:hidden !important;
+  }
+}

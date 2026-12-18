@@ -272,6 +272,7 @@ export default function HomePage() {
           </div>
         </div>
       </div>
+      </div>
       {selectedExperience && (() => {
         const detail = experienceDetails[selectedExperience];
         const images: Record<string,string> = {
@@ -290,7 +291,7 @@ export default function HomePage() {
           </div>
         </section>;
       })()}
-    </div></section>
+    </section>
 
     <section className="interior-section" id="experiences"><img src="https://images.boatsgroup.com/resize/1/90/75/2025-fountaine-pajot-power-80-power-9589075-20250709074520170-1.jpg" alt="Luxury yacht interior" className="interior-image parallax-img"/><div className="interior-overlay"><div className="interior-content reveal"><p className="section-kicker">YOUR ESCAPE ON THE INDIAN OCEAN</p><h2>Discover <em>Exceptional</em> Luxury</h2><p>Step away from the everyday and experience the beauty of the Indian Ocean. Every journey begins with your idea of the perfect escape.</p><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>BOOK NOW ↗</button></div></div></section>
 

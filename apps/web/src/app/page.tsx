@@ -14,11 +14,11 @@ const slides = [
 ];
 const experienceDetails = {
   "Mbudya Island": {
-    eyebrow: "ISLAND ESCAPE",
-    title: "A day beyond the shoreline.",
-    description: "Turn your boat journey into an island escape. Explore the coastal scenery around Mbudya, slow down by the water and make space for swimming or time on the beach.",
-    highlights: ["Island and ocean scenery", "Time to relax by the shore", "A flexible escape for couples, friends or groups"],
-    planning: "Ask the team to confirm the island stop, transfer arrangements, access conditions and any applicable fees for your chosen date."
+    eyebrow: "MBUDYA ISLAND · DAR ES SALAAM MARINE RESERVE",
+    title: "A turquoise escape just beyond the city.",
+    description: "Cruise out to Mbudya Island, a protected marine reserve off the coast of Dar es Salaam. Step onto white-sand beaches, swim in clear Indian Ocean water, explore the shallow coral reef by snorkelling, or simply unwind beneath the island's shaded bandas. Make it a full island day with time for the shoreline and freshly prepared seafood.",
+    highlights: ["A scenic motorboat crossing from the mainland — commonly around 15–20 minutes, depending on departure point and conditions", "White-sand beaches, swimming and snorkelling around the reef", "Relax beneath beach bandas and enjoy local seafood", "A relaxed island escape for couples, families and groups"],
+    planning: "Tell us your preferred date and group size. Our team will confirm the departure point, boat arrangement, marine-reserve access requirements, available beach facilities and any applicable fees before your trip."
   },
   "Boat Parties & Music": {
     eyebrow: "ON-WATER CELEBRATION",
@@ -124,6 +124,21 @@ export default function HomePage() {
       if (visible) setActiveSection(visible.target.id);
     }, { rootMargin: "-28% 0px -48% 0px", threshold: [0, .15, .35, .6] });
     nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const section = document.querySelector(".escape-header");
+    if (!section) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          section.classList.add("is-in-view");
+          observer.unobserve(section);
+        }
+      });
+    }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
+    observer.observe(section);
     return () => observer.disconnect();
   }, []);
 

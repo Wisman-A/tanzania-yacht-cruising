@@ -136,15 +136,15 @@ export default function HomePage() {
         {transitionActive && previousSlide !== slide && <img key={`previous-${previousSlide}`} className="hero-slide-image hero-slide-previous" src={slides[previousSlide].image} alt="" aria-hidden="true" referrerPolicy="no-referrer" decoding="async"/>}
         <img key={slide} id="heroBg" className="hero-slide-image hero-slide-current" src={current.image} alt={`${current.name} cruising on the Indian Ocean`} referrerPolicy="no-referrer" loading="eager" fetchPriority="high" decoding="async"/>
       </div><div className="hero-overlay"/>
-      <nav className="hero-orbit" aria-label="Choose a yacht slide">
+      <div className="hero-orbit" aria-label="Scroll vertically to explore yachts" onWheel={e=>{e.preventDefault();e.stopPropagation();if(wheelLock.current || Math.abs(e.deltaY)<12)return;wheelLock.current=true;changeSlide(e.deltaY>0?1:-1);window.setTimeout(()=>{wheelLock.current=false;},700);}} onTouchStart={e=>{e.stopPropagation();touchStartY.current=e.changedTouches[0]?.clientY ?? 0;}} onTouchEnd={e=>{e.stopPropagation();const delta=(e.changedTouches[0]?.clientY ?? 0)-touchStartY.current;if(Math.abs(delta)>28)changeSlide(delta<0?1:-1);}}>
         <div className="hero-orbit-track" aria-hidden="true"/>
         {slides.map((item,index)=>{
           const angle = 135 + (90 * index / Math.max(1, slides.length - 1));
-          return <button key={item.name} type="button" className={index===slide?"hero-orbit-item active":"hero-orbit-item"} style={{"--orbit-angle":angle+"deg","--orbit-radius":"218px"} as React.CSSProperties} onClick={()=>setSlide(index)} aria-label={"Show "+item.name} aria-current={index===slide?"true":undefined}>
+          return <div key={item.name} className={index===slide?"hero-orbit-item active":"hero-orbit-item"} style={{"--orbit-angle":angle+"deg","--orbit-radius":"218px"} as React.CSSProperties} aria-hidden="true">
             <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer"/>
-          </button>;
+          </div>;
         })}
-      </nav>
+      </div>
 
       <div className="hero-content">
         <h1 className="hero-yacht-title" key={current.name}>{current.name}</h1>
@@ -154,7 +154,7 @@ export default function HomePage() {
         </div>
       </div>
       <div className="hero-footer-row">
-        <div className="hero-manual-controls" aria-label="Yacht slideshow controls"><button type="button" className="hero-slide-arrow" onClick={(e)=>{e.stopPropagation();changeSlide(-1);}} aria-label="Previous yacht">‹</button><div className="hero-slide-dots">{slides.map((item,index)=><button key={item.name} type="button" className={index===slide?"active":""} onClick={(e)=>{e.stopPropagation();setSlide(index);}} aria-label={"Show "+item.name} aria-current={index===slide?"true":undefined}/>)}</div><button type="button" className="hero-slide-arrow" onClick={(e)=>{e.stopPropagation();changeSlide(1);}} aria-label="Next yacht">›</button></div>
+
         <div className="scroll-indicator"><span>SCROLL TO EXPLORE</span><i/></div>
         <div className="hero-bottom"><span>01 / 03 — GUNDUA COAST</span><span>CHARTERS PRIVATE ZA YACHT · TANZANIA</span></div>
       </div>

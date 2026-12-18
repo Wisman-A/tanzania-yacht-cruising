@@ -97,19 +97,14 @@ export default function HomePage() {
   const current = slides[slide];
 
   useEffect(() => {
-    if (window.sessionStorage.getItem("tyc-intro-played-v2") === "1" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Show the opening animation on every fresh page load; do not suppress it
+    // because a previous visit in this browser tab already played it.
     setIntroVisible(true);
-    const finishTimer = window.setTimeout(() => {
-      window.sessionStorage.setItem("tyc-intro-played-v2", "1");
-      setIntroVisible(false);
-    }, 3150);
+    const finishTimer = window.setTimeout(() => setIntroVisible(false), 3150);
     return () => window.clearTimeout(finishTimer);
   }, []);
 
-  const finishIntro = () => {
-    window.sessionStorage.setItem("tyc-intro-played-v2", "1");
-    setIntroVisible(false);
-  };
+  const finishIntro = () => setIntroVisible(false);
 
   useEffect(() => {
     const handleOrbitWheel = (event: WheelEvent) => {

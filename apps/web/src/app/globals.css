@@ -2652,3 +2652,40 @@ html, body { max-width:100%; overflow-x:clip; }
   -webkit-user-select: none;
   user-select: none;
 }
+
+
+/* Directional vertical navigation: the featured yacht follows the wheel gesture. */
+@keyframes yachtEnterFromBottom {
+  from { opacity: 0; transform: translate3d(0, 100vh, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes yachtEnterFromTop {
+  from { opacity: 0; transform: translate3d(0, -100vh, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes yachtExitToTop {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, -100vh, 0) scale(.985); }
+}
+@keyframes yachtExitToBottom {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, 100vh, 0) scale(.985); }
+}
+.hero-bg .hero-slide-current {
+  z-index: 2 !important;
+  animation: yachtEnterFromBottom .9s cubic-bezier(.65,0,.25,1) both !important;
+}
+.hero-bg .hero-slide-current[data-direction="-1"] {
+  animation-name: yachtEnterFromTop !important;
+}
+.hero-bg .hero-slide-previous {
+  z-index: 3 !important;
+  animation: yachtExitToTop .9s cubic-bezier(.65,0,.25,1) both !important;
+}
+.hero-bg .hero-slide-previous[data-direction="-1"] {
+  animation-name: yachtExitToBottom !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-bg .hero-slide-current,
+  .hero-bg .hero-slide-previous { animation: none !important; }
+}

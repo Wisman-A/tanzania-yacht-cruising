@@ -100,7 +100,7 @@ export default function HomePage() {
     // Show the opening animation on every fresh page load; do not suppress it
     // because a previous visit in this browser tab already played it.
     setIntroVisible(true);
-    const finishTimer = window.setTimeout(() => setIntroVisible(false), 3150);
+    const finishTimer = window.setTimeout(() => setIntroVisible(false), 4200);
     return () => window.clearTimeout(finishTimer);
   }, []);
 
@@ -217,6 +217,7 @@ export default function HomePage() {
         <p className="cinematic-intro-eyebrow">TANZANIA YACHT CRUISING PRESENTS</p>
         <h1><span>LUXURY IN</span><strong>MBUDYA ISLAND</strong></h1>
         <p className="cinematic-intro-tagline">THE INDIAN OCEAN, REIMAGINED</p>
+        <small className="cinematic-intro-credit">Photo: Daniel Msirikale · Wikimedia Commons · CC BY-SA 4.0</small>
       </div>
     </div>}
     

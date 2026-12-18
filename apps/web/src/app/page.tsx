@@ -31,6 +31,23 @@ export default function HomePage() {
   const current = slides[slide];
 
   useEffect(() => {
+    const stopPageWheelOverOrbit = (event: WheelEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !target.closest(".hero-orbit")) return;
+      if (event.cancelable) event.preventDefault();
+      event.stopImmediatePropagation();
+      if (wheelLock.current || Math.abs(event.deltaY) < 8) return;
+      wheelLock.current = true;
+      const direction = event.deltaY > 0 ? 1 : -1;
+      setSlideDirection(direction);
+      setSlide(index => (index + direction + slides.length) % slides.length);
+      window.setTimeout(() => { wheelLock.current = false; }, 700);
+    };
+    window.addEventListener("wheel", stopPageWheelOverOrbit, { capture: true, passive: false });
+    return () => window.removeEventListener("wheel", stopPageWheelOverOrbit, true);
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => document.querySelector(".nav")?.classList.toggle("scrolled", window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

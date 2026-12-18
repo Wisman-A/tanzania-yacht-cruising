@@ -2805,3 +2805,48 @@ html, body { max-width:100%; overflow-x:clip; }
     height:56px !important;
   }
 }
+
+
+/* Desktop yacht navigation: keep every thumbnail mounted so the orbit glides
+   between positions instead of removing and recreating cards on each wheel step. */
+.hero-orbit-item {
+  transition:
+    transform 1.05s cubic-bezier(.22,.68,.22,1),
+    width .8s cubic-bezier(.22,.68,.22,1),
+    height .8s cubic-bezier(.22,.68,.22,1),
+    opacity .7s ease,
+    filter .7s ease,
+    border-color .7s ease,
+    box-shadow .7s ease !important;
+  will-change:transform,opacity;
+}
+.hero-orbit-item.orbit-hidden {
+  opacity:0 !important;
+  filter:blur(2px) saturate(.6) !important;
+  pointer-events:none !important;
+}
+.hero-orbit-item.active,
+.hero-orbit-item.adjacent {
+  pointer-events:auto !important;
+}
+@media (min-width:761px) {
+  .hero-bg .hero-slide-current {
+    transform:none !important;
+    animation:desktopYachtFadeIn 1.25s cubic-bezier(.22,.61,.36,1) both !important;
+  }
+  .hero-bg .hero-slide-previous {
+    transform:none !important;
+    animation:desktopYachtFadeOut 1.25s ease both !important;
+  }
+}
+@keyframes desktopYachtFadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes desktopYachtFadeOut {
+  from { opacity:1; }
+  to { opacity:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-orbit-item { transition:none !important; }
+}

@@ -2242,3 +2242,24 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 @media(prefers-reduced-motion:reduce) {
   .hero-name-backdrop { animation:none!important; }
 }
+
+
+/* Transparent yacht foreground sits above the outlined yacht name. */
+.hero-yacht-foreground {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+.hero-content { z-index: 4 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-yacht-foreground { animation: none !important; }
+}

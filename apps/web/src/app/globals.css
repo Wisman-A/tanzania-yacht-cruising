@@ -320,3 +320,49 @@ html{scroll-behavior:auto!important;scroll-padding-top:86px}
 }
 /* Keep the primary navigation short and avoid duplicate fleet links */
 .nav-compare{display:none!important}
+
+
+/* Interactive yacht booking carousel: centered active card, swipe, drag and auto-advance */
+.yacht-showcase{max-width:none!important;padding-left:0!important;padding-right:0!important;overflow:hidden}
+.yacht-showcase>.section-header{width:min(1320px,100% - 40px);margin:0 auto 8px}
+.yacht-showcase .section-header h2{color:#fff}
+.fleet-intro{margin:10px 0 0;color:var(--text-secondary);font-size:13px;line-height:1.6}
+.yacht-carousel-controls{width:min(1320px,100% - 40px);margin:18px auto -10px;display:flex;align-items:center;justify-content:flex-end;gap:13px;position:relative;z-index:2}
+.yacht-carousel-controls>span{font-size:10px;letter-spacing:1.5px;color:#dce6f0;font-weight:700;font-variant-numeric:tabular-nums}
+.yacht-carousel-controls>span i{font-style:normal;color:var(--accent);padding:0 5px}
+.yacht-carousel-controls>button{width:38px;height:38px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:#ffffff0b;color:#fff;font-size:20px;line-height:1;transition:background .2s,border-color .2s}
+.yacht-carousel-controls>button:hover{background:var(--accent);border-color:var(--accent)}
+.yachts-carousel{width:100%;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;cursor:grab;padding:36px 0 52px}
+.yachts-carousel::-webkit-scrollbar{display:none}
+.yachts-carousel.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.yachts-track{display:flex;align-items:stretch;gap:26px;width:max-content;padding:12px calc((100vw - min(78vw,430px))/2) 18px}
+.yachts-carousel .yacht-card{flex:0 0 min(78vw,430px);width:min(78vw,430px);height:auto;min-height:100%;scroll-snap-align:center;transform:scale(.84);transform-origin:center center;opacity:.55;filter:saturate(.72);transition:transform .55s cubic-bezier(.2,.75,.25,1),opacity .45s ease,filter .45s ease,box-shadow .45s ease;border:1px solid rgba(255,255,255,.1);background:#111e2f;box-shadow:0 14px 38px #0004;cursor:pointer}
+.yachts-carousel .yacht-card.is-active{transform:scale(1.045);opacity:1;filter:none;z-index:2;border-color:#e8552d99;box-shadow:0 28px 75px #0009,0 0 0 1px #e8552d22}
+.yachts-carousel .yacht-card-image{height:clamp(220px,27vw,310px)!important;padding:12px;background:#081522}
+.yachts-carousel .yacht-card-image img{object-fit:contain!important}
+.yachts-carousel .yacht-card-body{padding:22px 24px 24px;gap:0}
+.yachts-carousel .yacht-card-body h3{font-size:clamp(16px,1.5vw,21px);line-height:1.3;letter-spacing:.45px;margin:0 0 10px;color:#fff}
+.yachts-carousel .yacht-card-body>p{font-size:14px;line-height:1.65!important;color:#b7c7d7;margin:0 0 20px}
+.yachts-carousel .book-now{min-height:46px;padding:13px 16px;font-size:11px}
+.yachts-carousel .yacht-card-badge{font-size:10px;padding:6px 9px}
+@media(max-width:760px){
+ .yacht-showcase{padding-top:58px!important;padding-bottom:48px!important}
+ .yacht-showcase>.section-header{width:calc(100% - 36px);margin-bottom:6px}
+ .yacht-showcase .section-header h2{font-size:27px;line-height:1.2}
+ .fleet-intro{font-size:12px;max-width:290px}
+ .yacht-carousel-controls{width:calc(100% - 36px);margin-top:15px;gap:10px}
+ .yacht-carousel-controls>button{width:35px;height:35px}
+ .yachts-carousel{padding:30px 0 42px}
+ .yachts-track{gap:13px;padding:12px 9vw 16px}
+ .yachts-carousel .yacht-card{flex-basis:82vw;width:82vw;transform:scale(.86)}
+ .yachts-carousel .yacht-card.is-active{transform:scale(1.035)}
+ .yachts-carousel .yacht-card-image{height:clamp(205px,58vw,270px)!important;padding:9px}
+ .yachts-carousel .yacht-card-body{padding:18px 17px 19px}
+ .yachts-carousel .yacht-card-body h3{font-size:16px;min-height:0;margin-bottom:8px}
+ .yachts-carousel .yacht-card-body>p{font-size:13px;line-height:1.6!important;margin-bottom:16px}
+ .yachts-carousel .book-now{min-height:43px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .yachts-carousel{scroll-behavior:auto}
+ .yachts-carousel .yacht-card,.yachts-carousel .yacht-card.is-active{transition:none}
+}

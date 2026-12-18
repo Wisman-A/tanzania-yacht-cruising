@@ -97,17 +97,17 @@ export default function HomePage() {
   const current = slides[slide];
 
   useEffect(() => {
-    if (window.sessionStorage.getItem("tyc-intro-played") === "1" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.sessionStorage.getItem("tyc-intro-played-v2") === "1" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setIntroVisible(true);
     const finishTimer = window.setTimeout(() => {
-      window.sessionStorage.setItem("tyc-intro-played", "1");
+      window.sessionStorage.setItem("tyc-intro-played-v2", "1");
       setIntroVisible(false);
     }, 3150);
     return () => window.clearTimeout(finishTimer);
   }, []);
 
   const finishIntro = () => {
-    window.sessionStorage.setItem("tyc-intro-played", "1");
+    window.sessionStorage.setItem("tyc-intro-played-v2", "1");
     setIntroVisible(false);
   };
 

@@ -2943,3 +2943,28 @@ html, body, button, input, select, textarea,
     animation:pcYachtEnterUp 1.55s cubic-bezier(.2,.7,.25,1) both !important;
   }
 }
+
+/* On every yacht change, let the large yacht name smoothly zoom out. */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) {
+  #yachts .hero-content .hero-yacht-title {
+    transform-origin:50% 50% !important;
+    animation:pcYachtTitleZoomOut 1.45s cubic-bezier(.18,.72,.22,1) both !important;
+    will-change:transform,opacity,filter !important;
+  }
+}
+@keyframes pcYachtTitleZoomOut {
+  0% {
+    opacity:0;
+    transform:translate(-50%,-50%) scale(1.22);
+    filter:blur(3px);
+  }
+  18% {
+    opacity:1;
+    filter:blur(0);
+  }
+  100% {
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+    filter:blur(0);
+  }
+}

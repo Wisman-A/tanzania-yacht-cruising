@@ -3082,3 +3082,47 @@ html, body, button, input, select, textarea,
   }
   .escape-header.is-in-view > .escape-options article { animation:none; }
 }
+
+
+/* Mobile experience details should temporarily open as a centred modal,
+   while desktop keeps the existing inline detail layout. */
+@media (max-width:760px) {
+  .escape-container > .experience-inline-detail {
+    position:fixed !important;
+    z-index:10050 !important;
+    top:50% !important;
+    left:50% !important;
+    right:auto !important;
+    bottom:auto !important;
+    width:calc(100vw - 24px) !important;
+    max-width:560px !important;
+    max-height:88dvh !important;
+    margin:0 !important;
+    overflow-y:auto !important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    grid-template-columns:minmax(0,1fr) !important;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 0 100vmax rgba(2,9,15,.78),0 28px 75px rgba(0,0,0,.55) !important;
+    animation:mobileExperienceModalIn .42s cubic-bezier(.16,.78,.2,1) both !important;
+  }
+  .escape-container > .experience-inline-detail .experience-inline-visual,
+  .escape-container > .experience-inline-detail .experience-inline-visual img {
+    min-height:190px !important;
+    height:190px !important;
+  }
+  .escape-container > .experience-inline-detail .experience-inline-content {
+    padding:21px 18px 23px !important;
+  }
+  .escape-container > .experience-inline-detail .experience-detail-analysis {
+    grid-template-columns:1fr !important;
+    gap:15px !important;
+  }
+}
+@keyframes mobileExperienceModalIn {
+  from { opacity:0; transform:translate(-50%,-46%) scale(.96); filter:blur(6px); }
+  to { opacity:1; transform:translate(-50%,-50%) scale(1); filter:blur(0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .escape-container > .experience-inline-detail { animation:none !important; }
+}

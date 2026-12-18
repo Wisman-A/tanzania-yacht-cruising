@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 const slides = [
   { name: "MISSBEVIOUR CATAMARAN", image: "https://www.daressalaamrocktheyacht.com/__l5e/assets-v1/7573dd1a-4c73-4492-8e5d-da85f9b30545/cat-ms-behavior-01.jpg", subtitle: "PRIVATE CATAMARAN CHARTER · ZANZIBAR", tagline: "Up to 20 guests · Half-day, full-day or overnight charters" },
@@ -282,14 +283,14 @@ export default function HomePage() {
           "Beach Games":"https://book.holidaypackages.co.za/images/upload/HotelImages/Zanzibar/ZnzBay/7.jpg",
           "Swimming & Snorkelling":"https://cdn.getyourguide.com/img/tour/a1a23c26ff9f53d69fcd1f482f69183cb021e2389adce4fefaf3551080e14962.jpg/148.jpg"
         };
-        return <section className="experience-inline-detail" aria-live="polite" key={selectedExperience}>
+        return createPortal(<div className="experience-popup-backdrop" role="presentation" onClick={()=>setSelectedExperience(null)}><section className="experience-inline-detail" role="dialog" aria-modal="true" aria-label={`${selectedExperience} details`} aria-live="polite" key={selectedExperience} onClick={event=>event.stopPropagation()}>
           <div className="experience-inline-visual"><img src={images[selectedExperience]} alt={selectedExperience}/><div className="experience-inline-image-shade"/><div className="experience-inline-image-copy"><span>THE TANZANIAN COAST · EXPERIENCE GUIDE</span><h3>{selectedExperience}</h3></div></div>
           <div className="experience-inline-content"><button type="button" className="experience-inline-close" onClick={()=>setSelectedExperience(null)} aria-label="Close experience details">×</button>
             <p className="section-kicker">{detail.eyebrow}</p><h4>{detail.title}</h4><p className="experience-detail-description">{detail.description}</p>
             <div className="experience-detail-analysis"><div><span className="experience-detail-label">THE EXPERIENCE</span><ul>{detail.highlights.map(item=><li key={item}>{item}</li>)}</ul></div><div className="experience-detail-planning"><span className="experience-detail-label">PLAN WITH CONFIDENCE</span><p>{detail.planning}</p></div></div>
             <div className="experience-detail-actions"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>ENQUIRE ABOUT THIS EXPERIENCE ↗</button><span>Details and availability are confirmed with our team.</span></div>
           </div>
-        </section>;
+        </section></div>, document.body);
       })()}
     </section>
 

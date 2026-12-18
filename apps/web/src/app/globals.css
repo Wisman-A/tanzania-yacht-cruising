@@ -3984,3 +3984,19 @@ body:has(.cinematic-intro:not(.is-leaving)) {
     filter:none !important;
   }
 }
+
+
+/* Consistent Get Started dissolve on phones, tablets and desktop. */
+.cinematic-intro.is-leaving {
+  animation:tycUniversalIntroExit 1.05s cubic-bezier(.22,.72,.24,1) both !important;
+  pointer-events:none !important;
+}
+@keyframes tycUniversalIntroExit {
+  0% { opacity:1; visibility:visible; }
+  100% { opacity:0; visibility:hidden; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .cinematic-intro.is-leaving {
+    animation:tycUniversalIntroExit .65s ease-out both !important;
+  }
+}

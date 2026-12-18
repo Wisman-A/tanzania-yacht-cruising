@@ -2201,14 +2201,32 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
 }
 
 
-/* The title is now in normal flex flow, so remove the old centered absolute
-   transform from its animation while retaining a subtle opacity entrance. */
+/* Yacht names: oversized, understated watermark; yacht photography remains dominant. */
 .hero-name-backdrop {
-  transform: none !important;
-  animation: heroTitleFit .7s ease both !important;
+  position: relative !important;
+  z-index: 2 !important;
+  color: rgba(255,255,255,.22) !important;
+  -webkit-text-stroke: .7px rgba(255,255,255,.16) !important;
+  text-shadow: 0 5px 24px rgba(0,0,0,.18) !important;
+  font-size: clamp(2rem, min(8.5vw, 12vh), 7.5rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.065em !important;
+  line-height: .88 !important;
+  text-align: center !important;
+  max-width: 100% !important;
+  overflow-wrap: normal !important;
+  pointer-events: none !important;
+  animation: yachtTitleFit .7s ease both !important;
 }
-@keyframes heroTitleFit {
-  from { opacity: .45; }
+@media (max-width: 640px) {
+  .hero-name-backdrop {
+    font-size: clamp(1.8rem, min(8vw, 9vh), 3.6rem) !important;
+    line-height: .92 !important;
+    -webkit-text-stroke: .45px rgba(255,255,255,.14) !important;
+  }
+}
+@keyframes yachtTitleFit {
+  from { opacity: .35; }
   to { opacity: 1; }
 }
 
@@ -2244,7 +2262,5 @@ html, body, .ocean-site { max-width: 100% !important; overflow-x: clip !importan
   object-position:center 55% !important;
 }
 @media (max-width:640px) {
-  .hero-bg .hero-slide-image {
-    object-position:center 58% !important;
-  }
+  .hero-bg .hero-slide-image { object-position:center 58% !important; }
 }

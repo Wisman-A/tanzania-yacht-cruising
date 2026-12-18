@@ -1320,3 +1320,21 @@ html{
 @media(max-width:390px){
   .hero-name-backdrop{bottom:175px!important;font-size:clamp(23px,6.8vw,31px)!important}
 }
+
+
+/* Final hero layering: full-bleed photo, readable flyer-style yacht title,
+   and foreground booking copy. */
+@media (min-width:761px) {
+  .hero { position:relative!important; width:100vw!important; height:100vh!important; height:100svh!important; min-height:100vh!important; min-height:100svh!important; max-height:none!important; overflow:hidden!important; }
+  .hero-bg { position:absolute!important; inset:0!important; z-index:1!important; width:100%!important; height:100%!important; }
+  .hero-bg .hero-slide-image { position:absolute!important; inset:0!important; z-index:1!important; display:block!important; width:100%!important; height:100%!important; max-width:none!important; max-height:none!important; object-fit:cover!important; object-position:center center!important; }
+  .hero-overlay { position:absolute!important; inset:0!important; z-index:2!important; pointer-events:none!important; }
+  .hero-name-backdrop { position:absolute!important; z-index:4!important; left:50%!important; top:auto!important; bottom:clamp(175px,24vh,250px)!important; width:94%!important; transform:translateX(-50%)!important; color:rgba(255,255,255,.62)!important; font-size:clamp(40px,5.5vw,82px)!important; line-height:.95!important; font-weight:900!important; letter-spacing:-.05em!important; text-align:center!important; white-space:nowrap!important; text-shadow:0 3px 22px rgba(0,0,0,.55)!important; mix-blend-mode:normal!important; opacity:1!important; pointer-events:none!important; }
+  .hero-content { position:absolute!important; z-index:8!important; left:0!important; top:48%!important; bottom:auto!important; width:38%!important; max-width:500px!important; padding:0 0 0 5vw!important; transform:translateY(-50%)!important; text-align:left!important; }
+  .hero-copy,.hero-details { position:relative!important; z-index:8!important; max-width:440px!important; text-align:left!important; }
+  .hero-copy .hero-subtitle { color:#fff!important; font-size:clamp(11px,1vw,14px)!important; line-height:1.55!important; text-shadow:0 2px 10px rgba(0,0,0,.9)!important; }
+  .hero-copy .hero-tagline { color:#fff!important; font-size:clamp(14px,1.2vw,17px)!important; line-height:1.65!important; text-shadow:0 2px 10px rgba(0,0,0,.9)!important; }
+  .hero-buttons { position:relative!important; z-index:9!important; justify-content:flex-start!important; }
+  .hero-booking { position:relative!important; z-index:9!important; }
+  .hero-manual-controls { z-index:12!important; }
+}

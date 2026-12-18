@@ -51,33 +51,6 @@ const experienceDetails = {
   }
 } as const;
 
-function AfricanCircleArt() {
-  const positions = ["art-a","art-b","art-c","art-d","art-e","art-f","art-g"];
-  return <div className="african-circle-art" aria-hidden="true">
-    {positions.map((position,index)=><svg key={position} className={position} viewBox="0 0 520 520" role="presentation">
-      <g className="african-art-outer">
-        <circle cx="260" cy="260" r="244" fill="none" stroke="#168bd2" strokeWidth="2" strokeOpacity=".85"/>
-        <circle cx="260" cy="260" r="229" fill="none" stroke="#54c5ff" strokeWidth="3" strokeDasharray="2 9" strokeOpacity=".95"/>
-        <circle cx="260" cy="260" r="210" fill="none" stroke="#0877bd" strokeWidth="2" strokeOpacity=".9"/>
-        <circle cx="260" cy="260" r="195" fill="none" stroke="#7bd5ff" strokeWidth="5" strokeDasharray="1 13" strokeLinecap="round" strokeOpacity=".9"/>
-      </g>
-      <g className="african-art-middle">
-        <circle cx="260" cy="260" r="174" fill="none" stroke="#168bd2" strokeWidth="3" strokeOpacity=".9"/>
-        <circle cx="260" cy="260" r="158" fill="none" stroke="#54c5ff" strokeWidth="2" strokeDasharray="12 8" strokeOpacity=".9"/>
-        {Array.from({length:24},(_,i)=><path key={i} d="M260 76l-9 15 9 15 9-15Z" transform={`rotate(${i*15} 260 260)`} fill="#168bd2" fillOpacity=".95"/>)}
-        <circle cx="260" cy="260" r="135" fill="none" stroke="#0877bd" strokeWidth="3" strokeOpacity=".95"/>
-      </g>
-      <g className="african-art-inner">
-        <circle cx="260" cy="260" r="116" fill="none" stroke="#7bd5ff" strokeWidth="5" strokeDasharray="3 10" strokeLinecap="round" strokeOpacity=".95"/>
-        <circle cx="260" cy="260" r="96" fill="none" stroke="#168bd2" strokeWidth="3" strokeOpacity=".95"/>
-        <circle cx="260" cy="260" r="78" fill="none" stroke="#54c5ff" strokeWidth="2" strokeDasharray="5 7" strokeOpacity=".95"/>
-        <path d="M260 196 274 246 324 260 274 274 260 324 246 274 196 260 246 246Z" fill="none" stroke="#168bd2" strokeWidth="3" strokeOpacity=".95"/>
-        <circle cx="260" cy="260" r="18" fill="none" stroke="#7bd5ff" strokeWidth="3" strokeOpacity=".95"/>
-        <circle cx="260" cy="260" r="5" fill="#54c5ff" fillOpacity="1"/>
-      </g>
-    </svg>)}
-  </div>;
-}
 
 export default function HomePage() {
   const [slide, setSlide] = useState(0);
@@ -279,7 +252,7 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="escape-section" id="about"><AfricanCircleArt/><div className="escape-container">
+    <section className="escape-section" id="about"><div className="escape-container">
       <div className="escape-header"><p className="section-kicker">01 — THE INDIAN OCEAN, REIMAGINED</p><h2 className="reveal">DISCOVER THE OCEAN,<br/>EXPERIENCE <em>MORE.</em></h2><p className="section-description reveal">Discover Tanzania from the water. Enjoy private charters, island escapes and unforgettable sunsets, planned around you.</p>
         <div className="escape-options reveal"><article><div className="escape-option-icon">◷</div><h4>Private Boat Charters</h4><p>Enjoy time on the water with a charter tailored to your plans.</p></article><article><div className="escape-option-icon">⌖</div><h4>Plan Your Experience</h4><p>Tell us your preferred date and group size. Our team will help arrange your trip.</p></article></div>
       </div>
@@ -326,11 +299,11 @@ export default function HomePage() {
 
 
 
-    <section className="cta-section" id="contact"><AfricanCircleArt/><div className="cta-content reveal"><p className="section-kicker">04 — YOUR JOURNEY STARTS HERE</p><h2>Ready to <em>set sail?</em></h2><p>Tell us what you have in mind. Our team will help plan your perfect ocean experience in Tanzania.</p><div className="cta-buttons"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>BOOK NOW ↗</button><a href="#contact" className="btn-secondary">CONTACT US</a></div></div></section>
+    <section className="cta-section" id="contact"><div className="cta-content reveal"><p className="section-kicker">04 — YOUR JOURNEY STARTS HERE</p><h2>Ready to <em>set sail?</em></h2><p>Tell us what you have in mind. Our team will help plan your perfect ocean experience in Tanzania.</p><div className="cta-buttons"><button type="button" className="btn-primary" onClick={()=>setBookingOpen(true)}>BOOK NOW ↗</button><a href="#contact" className="btn-secondary">CONTACT US</a></div></div></section>
 
     {bookingOpen && <div className="booking-modal-backdrop" role="presentation" onClick={()=>setBookingOpen(false)}><section className="enquiry-section booking-modal" role="dialog" aria-modal="true" aria-label="Booking enquiry form" onClick={event=>event.stopPropagation()}><button type="button" className="booking-modal-close" aria-label="Close" onClick={()=>setBookingOpen(false)}>×</button><div className="enquiry-intro"><p className="section-kicker">PLAN YOUR EXPERIENCE</p><h2>Choose your <em>journey.</em></h2><p>Share your details and our team will confirm availability.</p><p className="enquiry-note"></p></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-title"><b>BOOKING ENQUIRY</b><small>* REQUIRED FIELDS</small></div><div className="form-grid">
       <label>Full name *<input name="name" placeholder="Enter your full name" required/></label><label>Phone number *<input name="phone" type="tel" placeholder="+255 ..." required/></label><label>Email address *<input name="email" type="email" placeholder="name@example.com" required/></label><label>Yacht *<select name="yacht" value={selectedYacht} onChange={e=>setSelectedYacht(e.target.value)} required><option value="">Select a yacht</option>{slides.map(y=><option key={y.name} value={y.name}>{y.name}</option>)}</select></label><label>Preferred date *<input name="date" type="date" required min={new Date().toISOString().slice(0,10)}/></label><label>Number of guests<select name="guests" defaultValue="2">{Array.from({length:25},(_,i)=>i+1).map(count=><option key={count} value={count}>{count}</option>)}</select></label><label className="full-field">Your message<textarea name="message" rows={4} placeholder="Tell us about your trip..."/></label></div><button className="submit-enquiry" type="submit" disabled={bookingBusy}>{bookingBusy ? "SENDING..." : "SUBMIT BOOKING REQUEST"} <span>↗</span></button>{status&&<p className="form-status" role="status">{status}</p>}<p className="form-footnote">Your request will be submitted through this website. Our team will confirm availability.</p></form></section></div>}
 
-    <footer className="footer"><AfricanCircleArt/><div className="footer-container"><div className="footer-top"><div className="footer-brand"><a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a><p>Explore Tanzania from a different perspective. Your ocean journey starts here.</p></div><div className="footer-col"><h4>Explore</h4><a href="#yachts">Our Yachts</a><a href="#experiences">Experiences</a><a href="#about">About Us</a></div><div className="footer-col"><h4>Company</h4><a href="#contact">Contact Us</a><button type="button" onClick={()=>setBookingOpen(true)}>Book Now</button></div><div className="footer-col"><h4>Discover</h4><a href="#home">The Tanzanian Coast</a><a href="#yachts">Private Charters</a><a href="#yachts">Island Escapes</a></div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} TANZANIA YACHT CRUISING. ALL RIGHTS RESERVED.</p><div className="footer-socials"><a href="#contact" aria-label="Contact">↗</a></div></div></div></footer>
+    <footer className="footer"><div className="footer-container"><div className="footer-top"><div className="footer-brand"><a href="#home" className="nav-logo"><img src="/brand/tanzania-yacht-cruising-logo.webp" alt="Tanzania Yacht Cruising" /></a><p>Explore Tanzania from a different perspective. Your ocean journey starts here.</p></div><div className="footer-col"><h4>Explore</h4><a href="#yachts">Our Yachts</a><a href="#experiences">Experiences</a><a href="#about">About Us</a></div><div className="footer-col"><h4>Company</h4><a href="#contact">Contact Us</a><button type="button" onClick={()=>setBookingOpen(true)}>Book Now</button></div><div className="footer-col"><h4>Discover</h4><a href="#home">The Tanzanian Coast</a><a href="#yachts">Private Charters</a><a href="#yachts">Island Escapes</a></div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} TANZANIA YACHT CRUISING. ALL RIGHTS RESERVED.</p><div className="footer-socials"><a href="#contact" aria-label="Contact">↗</a></div></div></div></footer>
   </main>
 }

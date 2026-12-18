@@ -3259,7 +3259,7 @@ html, body, button, input, select, textarea,
 
 
 /* Branded intro refinement: match the exact homepage logo scale and nav anchor on desktop and mobile. */
-.cinematic-intro{display:flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important}
+.cinematic-intro{display:flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1}
 .cinematic-intro-logo{z-index:3;width:52px!important;height:52px!important;object-fit:contain!important;border-radius:0!important;left:calc(5vw + 26px)!important;top:44px!important;animation:tycIntroLogoToNav 2.8s cubic-bezier(.18,.72,.2,1) both!important}
 .cinematic-intro-copy{position:relative;z-index:2;width:min(90vw,1000px);padding:24px;text-align:center;color:#fff;animation:tycIntroCopyReveal 2.8s cubic-bezier(.18,.72,.2,1) both}
 .cinematic-intro-eyebrow{margin:0 0 20px;color:#c6eaff;font-size:clamp(9px,1vw,12px);font-weight:700;letter-spacing:.34em}
@@ -4023,5 +4023,41 @@ body:has(.cinematic-intro:not(.is-leaving)) {
     background:transparent !important;
     filter:none !important;
     overflow:hidden !important;
+  }
+}
+
+
+/* Reliable intro fade and sequential headline animation. */
+.cinematic-intro.is-leaving {
+  animation:tycUniversalIntroExit 1.05s cubic-bezier(.22,.72,.24,1) both !important;
+  pointer-events:none !important;
+}
+.cinematic-intro-copy {
+  animation:none !important;
+}
+.cinematic-intro-eyebrow,
+.cinematic-intro-copy h1 span,
+.cinematic-intro-copy h1 strong,
+.cinematic-intro-tagline {
+  opacity:0;
+  animation:tycIntroLineReveal .85s cubic-bezier(.2,.72,.22,1) both;
+}
+.cinematic-intro-eyebrow { animation-delay:.35s; }
+.cinematic-intro-copy h1 span { animation-delay:.75s; }
+.cinematic-intro-copy h1 strong { animation-delay:1.05s; }
+.cinematic-intro-tagline { animation-delay:1.4s; }
+@keyframes tycIntroLineReveal {
+  from { opacity:0; transform:translateY(18px); filter:blur(5px); }
+  to { opacity:1; transform:translateY(0); filter:blur(0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cinematic-intro-eyebrow,
+  .cinematic-intro-copy h1 span,
+  .cinematic-intro-copy h1 strong,
+  .cinematic-intro-tagline {
+    animation:none !important;
+    opacity:1 !important;
+    filter:none !important;
+    transform:none !important;
   }
 }
